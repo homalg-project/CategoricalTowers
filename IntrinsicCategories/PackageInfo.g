@@ -10,9 +10,9 @@ SetPackageInfo( rec(
 
 PackageName := "IntrinsicCategories",
 Subtitle := "Intrinsic categories for CAP",
-Version := "2026.06-01",
-Date := "2026-06-30",
-Date := "2026-06-30",
+Version := "2026.12-01",
+Date := "2026-12-01",
+Date := "2026-12-01",
 License := "GPL-2.0-or-later",
 
 Persons := [
