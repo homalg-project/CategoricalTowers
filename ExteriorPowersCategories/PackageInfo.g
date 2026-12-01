@@ -10,8 +10,8 @@ SetPackageInfo( rec(
 
 PackageName := "ExteriorPowersCategories",
 Subtitle := "The graded category of exterior powers of objects of a given Ab-category",
-Version := "2026.06-01",
-Date := "2026-06-30",
+Version := "2026.12-01",
+Date := "2026-12-01",
 License := "GPL-2.0-or-later",
 
 
