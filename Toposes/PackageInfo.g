@@ -10,9 +10,9 @@ SetPackageInfo( rec(
 
 PackageName := "Toposes",
 Subtitle := "Elementary toposes",
-Version := "2026.11-01",
-Date := "2026-11-26",
-Date := "2026-11-26",
+Version := "2026.12-01",
+Date := "2026-12-01",
+Date := "2026-12-01",
 License := "GPL-2.0-or-later",
 
 Persons := [
