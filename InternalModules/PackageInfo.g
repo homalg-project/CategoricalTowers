@@ -10,9 +10,9 @@ SetPackageInfo( rec(
 
 PackageName := "InternalModules",
 Subtitle := "Modules over internal algebras",
-Version := "2026.11-01",
+Version := "2026.12-01",
 
-Date := "2026-11-20",
+Date := "2026-12-01",
 License := "GPL-2.0-or-later",
 
 
