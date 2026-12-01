@@ -6,10 +6,10 @@
          [1X Construct an equivalent lazy category out of a CAP category [101X
   
   
-                                   2026.11-01
+                                   2026.12-01
   
   
-                                20 November 2026
+                                1 December 2026
   
   
                                 Mohamed Barakat
