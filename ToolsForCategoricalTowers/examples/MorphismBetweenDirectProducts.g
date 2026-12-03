@@ -5,7 +5,7 @@ LoadPackage( "ToolsForCategoricalTowers" );
 #! true
 LoadPackage( "Toposes", ">= 2024.02-08", false );
 #! true
-LoadPackage( "FinSetsForCAP", ">= 2026.11-01", false );
+LoadPackage( "FinSetsForCAP", ">= 2026.12-01", false );
 #! true
 sFinSets := SkeletalCategoryOfFiniteSets( );
 #! SkeletalFinSets
@@ -14,6 +14,7 @@ Display( sFinSets );
 #! 
 #! 68 primitive operations were used to derive 399 operations for this category \
 #! which algorithmically
+#! * IsLocallyFiniteCategory
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
 #! * IsEquippedWithHomomorphismStructure
@@ -49,6 +50,7 @@ Display( W );
 #! 
 #! 370 primitive operations were used to derive 389 operations for this category \
 #! which algorithmically
+#! * IsLocallyFiniteCategory
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
 #! * IsEquippedWithHomomorphismStructure
@@ -83,6 +85,7 @@ Display( O );
 #! 
 #! 294 primitive operations were used to derive 324 operations for this category \
 #! which algorithmically
+#! * IsLocallyFiniteCategory
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
 #! * IsEquippedWithHomomorphismStructure
