@@ -10,9 +10,9 @@ SetPackageInfo( rec(
 
 PackageName := "ToolsForCategoricalTowers",
 Subtitle := "Tools for CategoricalTowers",
-Version := "2026.12-01",
-Date := "2026-12-01",
-Date := "2026-12-01",
+Version := "2026.12-02",
+Date := "2026-12-04",
+Date := "2026-12-04",
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -70,7 +70,7 @@ PackageDoc := rec(
 Dependencies := rec(
   GAP := ">= 4.13.0",
   NeededOtherPackages := [
-                   [ "CAP", ">= 2026.05-02" ],
+                   [ "CAP", ">= 2026.12-03" ],
                    [ "MonoidalCategories", ">= 2026.06-01" ],
                    [ "CartesianCategories", ">= 2026.06-01" ],
                    [ "ToolsForHomalg", ">= 2026.04-01" ],
