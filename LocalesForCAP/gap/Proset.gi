@@ -8,6 +8,8 @@ SetInfoLevel( InfoLocales, 1 );
 
 InstallTrueMethod( IsThinCategory, IsDiscreteCategory );
 
+InstallTrueMethod( IsLocallyFiniteCategory, IsThinCategory );
+
 #= comment for Julia
 InstallTrueMethod( IsFiniteCategory, IsThinCategory and IsObjectFiniteCategory );
 # =#
