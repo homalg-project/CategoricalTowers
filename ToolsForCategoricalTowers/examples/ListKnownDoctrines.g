@@ -1,7 +1,7 @@
 #! @Chunk ListKnownDoctrines
 
 #! @Example
-LoadPackage( "FunctorCategories", false );
+LoadPackage( "FunctorCategories", ">= 2026.12-03", false );
 #! true
 ListKnownDoctrines( );
 #! [ "IsCapCategory", "IsEnrichedOverCommutativeRegularSemigroup",

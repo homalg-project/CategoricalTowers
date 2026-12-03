@@ -5,7 +5,7 @@ LoadPackage( "ToolsForCategoricalTowers" );
 #! true
 LoadPackage( "Toposes", ">= 2024.02-08", false );
 #! true
-LoadPackage( "FinSetsForCAP", ">= 2026.12-01", false );
+LoadPackage( "FinSetsForCAP", ">= 2026.12-02", false );
 #! true
 sFinSets := SkeletalCategoryOfFiniteSets( );
 #! SkeletalFinSets
