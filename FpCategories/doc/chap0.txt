@@ -6,10 +6,10 @@
       [1X Finitely presented categories by generating quivers and relations [101X
   
   
-                                   2026.12-01
+                                   2026.12-02
   
   
-                                1 December 2026
+                                4 December 2026
   
   
                                 Mohamed Barakat
@@ -120,20 +120,19 @@
     4.1 [33X[0;0YAttributes[133X
       4.1-1 Size
     4.2 [33X[0;0YOperations[133X
-      4.2-1 DefiningTripleOfUnderlyingQuiver
-      4.2-2 DataTablesOfCategory
-      4.2-3 NerveTruncatedInDegree2Data
-      4.2-4 NerveTruncatedInDegree2AsFunctor
-      4.2-5 IndicesOfGeneratingMorphismsFromHomStructure
-      4.2-6 OppositeFiniteCategory
-      4.2-7 YonedaFibrationAsNaturalTransformation
-      4.2-8 YonedaProjectionAsNaturalEpimorphism
-      4.2-9 YonedaCompositionAsNaturalEpimorphism
-      4.2-10 SieveFunctor
-      4.2-11 TruthMorphismOfTrueToSieveFunctor
-      4.2-12 EmbeddingOfSieveFunctor
-      4.2-13 NaturalTransformation
-      4.2-14 QuiverStringOfDigraph
+      4.2-1 DataTablesOfCategory
+      4.2-2 NerveTruncatedInDegree2Data
+      4.2-3 NerveTruncatedInDegree2AsFunctor
+      4.2-4 IndicesOfGeneratingMorphismsFromHomStructure
+      4.2-5 OppositeFiniteCategory
+      4.2-6 YonedaFibrationAsNaturalTransformation
+      4.2-7 YonedaProjectionAsNaturalEpimorphism
+      4.2-8 YonedaCompositionAsNaturalEpimorphism
+      4.2-9 SieveFunctor
+      4.2-10 TruthMorphismOfTrueToSieveFunctor
+      4.2-11 EmbeddingOfSieveFunctor
+      4.2-12 NaturalTransformation
+      4.2-13 QuiverStringOfDigraph
   5 [33X[0;0YPrecompilation[133X
     5.1 [33X[0;0YPrecompileCategoryFromNerveData[133X
     5.2 [33X[0;0YPrecompileCategoryFromDataTables[133X

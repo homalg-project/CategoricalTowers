@@ -22,16 +22,15 @@
   [2XCreateObject[102X, for IsCategoryFromDataTables, IsBigInt 3.2-5 
       for IsCategoryFromNerveData, IsBigInt 6.3-3 
   [2XDataTables[102X, for IsCapCategory 3.1-1 
-  [2XDataTablesOfCategory[102X, for IsCapCategory 4.2-2 
+  [2XDataTablesOfCategory[102X, for IsCapCategory 4.2-1 
   [2XDefiningRelations[102X, for IsQuotientOfPathCategory 7.2-3 
-  [2XDefiningTripleOfUnderlyingQuiver[102X, for IsCapCategory 4.2-1 
-  [2XEmbeddingOfSieveFunctor[102X, for IsCapCategory 4.2-12 
+  [2XEmbeddingOfSieveFunctor[102X, for IsCapCategory 4.2-11 
   [2XExternalHoms[102X, for IsFinQuiver 1.2-14 
   [2XFinQuiver[102X, for IsList 1.1-1 
   [2XGroebnerBasis[102X, for IsPathCategory, IsDenseList 2.4-1 
   [2XGroebnerBasisOfDefiningRelations[102X, for IsQuotientOfPathCategory 7.2-4 
   [2XHasFiniteNumberOfMacaulayMorphisms[102X, for IsPathCategory, IsDenseList 2.2-10 
-  [2XIndicesOfGeneratingMorphismsFromHomStructure[102X, for IsCapCategory 4.2-5 
+  [2XIndicesOfGeneratingMorphismsFromHomStructure[102X, for IsCapCategory 4.2-4 
   [2XIndicesOfSources[102X, for IsFinQuiver 1.2-9 
   [2XIndicesOfTargets[102X, for IsFinQuiver 1.2-10 
   [2XIndicesPairsOfCompatibleMorphisms[102X, for IsFinQuiver 1.2-11 
@@ -66,11 +65,11 @@
       for IsPathCategoryMorphism 2.2-9 
   [2XMorphismLength[102X, for IsPathCategoryMorphism 2.2-6 
   [2XMorphismSupport[102X, for IsPathCategoryMorphism 2.2-7 
-  [2XNaturalTransformation[102X, for IsCapFunctor, IsList, IsCapFunctor 4.2-13 
-      for IsRecord, IsCapFunctor, IsCapFunctor 4.2-13 
+  [2XNaturalTransformation[102X, for IsCapFunctor, IsList, IsCapFunctor 4.2-12 
+      for IsRecord, IsCapFunctor, IsCapFunctor 4.2-12 
   [2XNerveData[102X, for IsCategoryFromNerveData 6.2-1 
-  [2XNerveTruncatedInDegree2AsFunctor[102X, for IsCapCategory 4.2-4 
-  [2XNerveTruncatedInDegree2Data[102X, for IsCapCategory 4.2-3 
+  [2XNerveTruncatedInDegree2AsFunctor[102X, for IsCapCategory 4.2-3 
+  [2XNerveTruncatedInDegree2Data[102X, for IsCapCategory 4.2-2 
   [2XNumberOfMorphisms[102X, for IsFinQuiver 1.2-6 
   [2XNumberOfObjects[102X, for IsFinQuiver 1.2-3 
   [2XObjectConstructor[102X, for IsFinQuiver, IsInt 1.1-2 
@@ -80,31 +79,31 @@
       for IsQuotientOfPathCategoryObject 7.2-5 
   [2XObjectLabel[102X, for IsFinQuiverObject 1.2-17 
       for IsPathCategoryObject 2.2-5 
-  [2XOppositeFiniteCategory[102X, for IsCapCategory 4.2-6 
+  [2XOppositeFiniteCategory[102X, for IsCapCategory 4.2-5 
   [2XOppositeOfObjectFiniteCategory[102X, for IsCapCategory 2.2-1 
   [2XOppositeQuiver[102X, for IsFinQuiver 1.2-15 
   [2XOppositeQuotientOfPathCategory[102X, for IsQuotientOfPathCategory 7.2-1 
   [2XPathCategory[102X, for IsFinQuiver 2.1-1 
   [2XQuiverDatum[102X, for IsFinQuiver 1.2-1 
   [2XQuiverName[102X, for IsFinQuiver 1.2-2 
-  [2XQuiverStringOfDigraph[102X, for IsDigraph, IsString, IsString 4.2-14 
+  [2XQuiverStringOfDigraph[102X, for IsDigraph, IsString, IsString 4.2-13 
   [2XQuotientCategory[102X, for IsPathCategory, IsDenseList 7.3-1 
   [2XRandomFinQuiver[102X, for IsInt, IsInt, IsBool 1.1-4 
   [2XReducedGroebnerBasis[102X, for IsPathCategory, IsDenseList 2.4-3 
   [2XReducedGroebnerBasisWithGivenGroebnerBasis[102X, for IsPathCategory, IsDenseList 2.4-2 
   [2XSetOfMorphisms[102X, for IsFinQuiver 1.2-13 
   [2XSetOfObjects[102X, for IsFinQuiver 1.2-12 
-  [2XSieveFunctor[102X, for IsCapCategory 4.2-10 
+  [2XSieveFunctor[102X, for IsCapCategory 4.2-9 
   [2XSimplicialCategoryTruncatedInDegree[102X 8.1-1 
   [2XSize[102X, for IsCapCategory 4.1-1 
       for IsCategoryFromDataTables 3.1-2 
       for IsCategoryFromNerveData 6.2-2 
   [2XTensorProductOfFinQuivers[102X, for IsFinQuiver, IsFinQuiver 1.1-5 
-  [2XTruthMorphismOfTrueToSieveFunctor[102X, for IsCapCategory 4.2-11 
+  [2XTruthMorphismOfTrueToSieveFunctor[102X, for IsCapCategory 4.2-10 
   [2XUnderlyingQuiver[102X, for IsPathCategory 2.2-3 
-  [2XYonedaCompositionAsNaturalEpimorphism[102X, for IsCapCategory 4.2-9 
-  [2XYonedaFibrationAsNaturalTransformation[102X, for IsCapCategory 4.2-7 
-  [2XYonedaProjectionAsNaturalEpimorphism[102X, for IsCapCategory 4.2-8 
+  [2XYonedaCompositionAsNaturalEpimorphism[102X, for IsCapCategory 4.2-8 
+  [2XYonedaFibrationAsNaturalTransformation[102X, for IsCapCategory 4.2-6 
+  [2XYonedaProjectionAsNaturalEpimorphism[102X, for IsCapCategory 4.2-7 
   
   
   -------------------------------------------------------
