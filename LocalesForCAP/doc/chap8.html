@@ -100,6 +100,8 @@
 <div class="example"><pre>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "LocalesForCAP", false );</span>
 true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FpCategories", false );</span>
+true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">q := FinQuiver( "q(a,b)[f:a-&gt;b,g:b-&gt;a]" );</span>
 FinQuiver( "q(a,b)[f:a→b,g:b→a]" )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">F := PathCategory( q );</span>
@@ -149,6 +151,8 @@ false
 <div class="example"><pre>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "LocalesForCAP", false );</span>
 true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FpCategories", false );</span>
+true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">q := FinQuiver( "q(a,b)[f:a-&gt;b,g:b-&gt;a]" );</span>
 FinQuiver( "q(a,b)[f:a→b,g:b→a]" )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">F := PathCategory( q );</span>
@@ -168,8 +172,8 @@ PosetOfCategory( PathCategory( FinQuiver( "q(a,b)[f:a→b,g:b→a]" ) )
 which algorithmically
 * IsCategoryWithDecidableColifts
 * IsCategoryWithDecidableLifts
-* IsFiniteCategory
 * IsPosetCategory
+* IsFiniteCategory
 * IsEquippedWithHomomorphismStructure
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfObjects( P );</span>
 [ An object in the poset given by: (a) ]
