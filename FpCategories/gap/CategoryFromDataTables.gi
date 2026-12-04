@@ -738,18 +738,22 @@ InstallMethodForCompilerForCAP( ExtendFunctorToFpCategoryData,
     end;
     
     extended_functor_on_morphisms :=
-      function( source, morFQ, range )
-        local s, t, arrows;
+      function( source, morFQ, target )
+        local s, t, m, arrows;
         
         s := ObjectDatum( FQ, Source( morFQ ) );
-        t := ObjectDatum( FQ, Range( morFQ ) );
+        t := ObjectDatum( FQ, Target( morFQ ) );
         
-        arrows := DecompositionIndicesOfAllMorphisms( FQ )[1 + s][1 + t][1 + DataTables( FQ )[2][7][1 + MorphismDatum( FQ, morFQ )][1]];
+        ## the position of morFQ in Hom(s,t)
+        m := DataTables( FQ )[2][7][1 + MorphismDatum( FQ, morFQ )][1];
+        
+        ## the table is indexed by the target first
+        arrows := DecompositionIndicesOfAllMorphisms( FQ )[1 + t][1 + s][1 + m];
         
         return PreComposeList( category,
                        source,
                        List( arrows, morQ -> functor_on_morphisms( 1 + morQ ) ),
-                       range );
+                       target );
         
     end;
     
