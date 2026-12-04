@@ -38,4 +38,5 @@ Size( P );
 Display( SetOfGeneratingMorphisms( P ) );
 #! [ A morphism in the proset given by: [f]:(a) → (b),
 #!   A morphism in the proset given by: [g]:(b) → (a) ]
+# @drop_example_in_Julia
 #! @EndExample
