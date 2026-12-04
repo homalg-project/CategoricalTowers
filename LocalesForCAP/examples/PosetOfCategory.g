@@ -3,6 +3,8 @@
 #! @Example
 LoadPackage( "LocalesForCAP", false );
 #! true
+LoadPackage( "FpCategories", false );
+#! true
 q := FinQuiver( "q(a,b)[f:a->b,g:b->a]" );
 #! FinQuiver( "q(a,b)[f:a→b,g:b→a]" )
 F := PathCategory( q );
@@ -22,8 +24,8 @@ Display( P );
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
-#! * IsFiniteCategory
 #! * IsPosetCategory
+#! * IsFiniteCategory
 #! * IsEquippedWithHomomorphismStructure
 SetOfObjects( P );
 #! [ An object in the poset given by: (a) ]

@@ -102,13 +102,12 @@ Dependencies := rec(
   NeededOtherPackages := [
                 [ "GAPDoc", ">= 1.5" ],
                 [ "ToolsForHomalg", ">= 2021.12-02" ],
-                [ "CAP", ">= 2026.12-03" ],
+                [ "CAP", ">= 2026.12-05" ],
                 [ "CompilerForCAP", ">= 2022.08-10" ],
                 [ "MonoidalCategories", ">= 2026.06-01" ],
                 [ "CartesianCategories", ">= 2026.06-01" ],
                 [ "ToolsForCategoricalTowers", ">= 2026.09-01" ],
                 [ "Toposes", ">= 2025.03-02" ],
-                [ "FpCategories", ">= 2026.03-02" ],
                 ],
   SuggestedOtherPackages := [
                    [ "Digraphs", ">= 1.3.1" ],

@@ -3,6 +3,8 @@
 #! @Example
 LoadPackage( "LocalesForCAP", false );
 #! true
+LoadPackage( "FpCategories", false );
+#! true
 q := FinQuiver( "q(a,b)[f:a->b,g:b->a]" );
 #! FinQuiver( "q(a,b)[f:a→b,g:b→a]" )
 F := PathCategory( q );
