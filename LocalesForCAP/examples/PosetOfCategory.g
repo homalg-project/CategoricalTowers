@@ -37,5 +37,5 @@ Size( P );
 #! 1
 SetOfGeneratingMorphisms( P );
 #! [  ]
-# @drop_in_Julia (the operation SetOfGeneratingMorphisms requires Digraphs)
+# @drop_example_in_Julia (the operation SetOfGeneratingMorphisms requires Digraphs)
 #! @EndExample
