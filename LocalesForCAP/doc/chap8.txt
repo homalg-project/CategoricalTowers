@@ -57,6 +57,7 @@
     [4X[25Xgap>[125X [27XDisplay( SetOfGeneratingMorphisms( P ) );[127X[104X
     [4X[28X[ A morphism in the proset given by: [f]:(a) → (b),[128X[104X
     [4X[28X  A morphism in the proset given by: [g]:(b) → (a) ][128X[104X
+    [4X[25Xgap>[125X [27X# @drop_example_in_Julia[127X[104X
   [4X[32X[104X
   
   [1X8.2-3 StableProsetOfCategory[101X
@@ -104,7 +105,7 @@
     [4X[28X1[128X[104X
     [4X[25Xgap>[125X [27XSetOfGeneratingMorphisms( P );[127X[104X
     [4X[28X[  ][128X[104X
-    [4X[25Xgap>[125X [27X# @drop_in_Julia (the operation SetOfGeneratingMorphisms requires Digraphs)[127X[104X
+    [4X[25Xgap>[125X [27X# @drop_example_in_Julia (the operation SetOfGeneratingMorphisms requires Digraphs)[127X[104X
   [4X[32X[104X
   
   [1X8.2-5 StablePosetOfCategory[101X
