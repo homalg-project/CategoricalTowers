@@ -42,6 +42,7 @@ Display( Lhat );
 #! 10 primitive operations were used to derive 111 operations for this category which not yet algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
+#! * IsFinitelyGeneratedCategory
 #! * IsFiniteCategory
 #! * IsEquippedWithHomomorphismStructure
 #! * IsJoinSemiLattice

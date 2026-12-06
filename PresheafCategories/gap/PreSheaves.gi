@@ -1078,8 +1078,32 @@ InstallMethodWithCache( PreSheaves,
         
     end, OperationWeight( PSh_I_I, "IdentityMorphism" ) );
     
+    ##
+    AddSetOfGeneratingMorphismsOfCategory( PSh_I_I,
+      function( PSh_I_I )
+        
+        return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_morphisms", PSh_I_I ) );
+        
+    end, 1 );
+    
+    ##
+    AddSetOfDefiningRelationsOfCategory( PSh_I_I,
+      function( PSh_I_I )
+        
+        return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_for_defining_relations", PSh_I_I ) );
+        
+    end, 1 );
+    
+    ##
+    AddSetOfDefiningLinearRelationsOfLinearCategory( PSh_I_I,
+      function( PSh_I_I )
+        
+        return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_morphisms", PSh_I_I ) );
+        
+    end, 1 );
+    
     if CAP_NAMED_ARGUMENTS.FinalizeCategory then
-      Finalize( PSh_I_I );
+        Finalize( PSh_I_I );
     fi;
     
     return PSh_I_I;

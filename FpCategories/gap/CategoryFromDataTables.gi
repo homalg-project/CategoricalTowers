@@ -70,7 +70,7 @@ InstallMethod( CategoryFromDataTables,
     
     SetIndicesOfGeneratingMorphisms( C, input_record.indices_of_generating_morphisms );
     SetDecompositionIndicesOfAllMorphisms( C, input_record.decomposition_of_all_morphisms );
-    SetRelationsAmongGeneratingMorphisms( C, input_record.relations );
+    SetSetOfDefiningRelationsAsUnresolvableAttribute( C, input_record.relations );
     
     C!.labels := input_record.labels;
     
@@ -100,7 +100,7 @@ InstallMethod( CategoryFromDataTables,
            [ "DefiningTripleOfUnderlyingQuiver",
              "IndicesOfGeneratingMorphisms",
              "DecompositionIndicesOfAllMorphisms",
-             "RelationsAmongGeneratingMorphisms",
+             "SetOfDefiningRelationsAsUnresolvableAttribute",
              "DataTables",
              ] );
     
@@ -111,6 +111,7 @@ InstallMethod( CategoryFromDataTables,
        rec( DefiningTripleOfUnderlyingQuiver := { } -> EvalString( DefiningTripleOfUnderlyingQuiverAsENHANCED_SYNTAX_TREE( DefiningTripleOfUnderlyingQuiver( C ) ) ),
             IndicesOfGeneratingMorphisms := { } -> EvalString( IndicesOfGeneratingMorphismsAsENHANCED_SYNTAX_TREE( IndicesOfGeneratingMorphisms( C ) ) ),
             DecompositionIndicesOfAllMorphisms := { } -> EvalString( DecompositionIndicesOfAllMorphismsAsENHANCED_SYNTAX_TREE( DecompositionIndicesOfAllMorphisms( C ) ) ),
+            SetOfDefiningRelationsAsUnresolvableAttribute := {} -> EvalString( DecompositionIndicesOfAllMorphismsAsENHANCED_SYNTAX_TREE( SetOfDefiningRelationsAsUnresolvableAttribute( C ) ) ),
             DataTables := { } -> EvalString( DataTablesAsENHANCED_SYNTAX_TREE( DataTables( C ) ) ),
             );
         
@@ -182,6 +183,14 @@ InstallMethod( CategoryFromDataTables,
         mors := SetOfMorphismsOfFiniteCategory( C );
         
         return List( IndicesOfGeneratingMorphisms( C ), i -> mors[1 + i] );
+        
+    end );
+    
+    ##
+    AddSetOfDefiningRelationsOfCategory( C,
+      function( C )
+        
+        return SetOfDefiningRelationsAsUnresolvableAttribute( C );
         
     end );
     
@@ -364,7 +373,7 @@ InstallMethod( CategoryFromDataTables,
                         data_tables := DataTablesOfCategory( C ),
                         indices_of_generating_morphisms := IndicesOfGeneratingMorphismsFromHomStructure( C ),
                         decomposition_of_all_morphisms := DecompositionIndicesOfAllMorphismsFromHomStructure( C ),
-                        relations := RelationsAmongGeneratingMorphisms( C ),
+                        relations := SetOfDefiningRelations( C ),
                         labels := [ List( SetOfObjects( C ), ObjectLabel ), List( SetOfGeneratingMorphisms( C ), MorphismLabel ) ],
                         properties := ListKnownCategoricalProperties( C ) )
                    : no_precompiled_code := CAP_NAMED_ARGUMENTS.no_precompiled_code,
@@ -392,7 +401,7 @@ InstallMethod( CategoryFromDataTables,
                         data_tables := DataTablesOfCategory( C ),
                         indices_of_generating_morphisms := IndicesOfGeneratingMorphismsFromHomStructure( C ),
                         decomposition_of_all_morphisms := DecompositionIndicesOfAllMorphismsFromHomStructure( C ),
-                        relations := RelationsAmongGeneratingMorphisms( C ),
+                        relations := SetOfDefiningRelations( C ),
                         labels := [ List( SetOfObjects( C ), o -> ObjectLabel( UnderlyingCell( o ) ) ),
                                 List( SetOfGeneratingMorphisms( C ), m -> MorphismLabel( CanonicalRepresentative( m ) ) ) ],
                         properties := ListKnownCategoricalProperties( C ) )
@@ -421,7 +430,7 @@ InstallMethod( CategoryFromDataTables,
                         data_tables := DataTablesOfCategory( C ),
                         indices_of_generating_morphisms := IndicesOfGeneratingMorphisms( C ),
                         decomposition_of_all_morphisms := DecompositionIndicesOfAllMorphisms( C ),
-                        relations := RelationsAmongGeneratingMorphisms( C ),
+                        relations := SetOfDefiningRelations( C ),
                         labels := C!.labels,
                         properties := ListKnownCategoricalProperties( C ) )
                    : no_precompiled_code := CAP_NAMED_ARGUMENTS.no_precompiled_code,
@@ -449,6 +458,17 @@ InstallMethodForCompilerForCAP( SetOfGeneratingMorphisms,
   function( cat )
     
     return SetOfGeneratingMorphismsOfCategory( cat );
+    
+end );
+
+##
+InstallMethodForCompilerForCAP( SetOfDefiningRelations,
+        "for a category from data tabels",
+        [ IsCategoryFromDataTables ],
+        
+  function( cat )
+    
+    return SetOfDefiningRelationsOfCategory( cat );
     
 end );
 
@@ -573,7 +593,7 @@ InstallOtherMethod( CategoryFromNerveData,
                         nerve_data := NerveTruncatedInDegree2Data( C ),
                         indices_of_generating_morphisms := IndicesOfGeneratingMorphismsFromHomStructure( C ),
                         decomposition_of_all_morphisms := DecompositionIndicesOfAllMorphisms( C ),
-                        relations := RelationsAmongGeneratingMorphisms( C ),
+                        relations := SetOfDefiningRelations( C ),
                         labels := C!.labels,
                         properties := ListKnownCategoricalProperties( C ) )
                    : no_precompiled_code := CAP_NAMED_ARGUMENTS.no_precompiled_code,

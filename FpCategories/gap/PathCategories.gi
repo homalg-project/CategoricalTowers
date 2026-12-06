@@ -42,14 +42,14 @@ InstallMethod( PathCategory,
     
     C!.admissible_order := CAP_NAMED_ARGUMENTS.admissible_order;
     
-    SetIsFinitelyPresentedCategory( C, true );
-    
     SetUnderlyingQuiver( C, q );
     
     SetDefiningTripleOfUnderlyingQuiver( C,
             Triple( NumberOfObjects( q ),
                     NumberOfMorphisms( q ),
                     ListN( IndicesOfSources( q ), IndicesOfTargets( q ), { s, t } -> Pair( -1 + s, -1 + t ) ) ) );
+    
+    SetIsFinitelyPresentedCategory( C, true );
     
     if CAP_NAMED_ARGUMENTS.skeletal = true then
         SetIsSkeletalCategory( C, true );
@@ -61,6 +61,7 @@ InstallMethod( PathCategory,
              "DefiningTripleOfUnderlyingQuiver",
              "SetOfObjectsAsUnresolvableAttribute",
              "SetOfGeneratingMorphismsAsUnresolvableAttribute",
+             "SetOfDefiningRelationsAsUnresolvableAttribute",
              "ExternalHoms",
              ],
            );
@@ -206,6 +207,14 @@ InstallMethod( PathCategory,
     end );
     
     ##
+    AddSetOfDefiningRelationsOfCategory( C,
+      function ( C )
+        
+        return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_for_defining_relations", C ) );
+        
+    end );
+    
+    ##
     AddRandomObjectByInteger( C,
       function ( C, n )
         
@@ -321,6 +330,17 @@ InstallMethodForCompilerForCAP( SetOfGeneratingMorphisms,
   function( cat )
     
     return SetOfGeneratingMorphismsAsUnresolvableAttribute( cat );
+    
+end );
+
+##
+InstallMethodForCompilerForCAP( SetOfDefiningRelations,
+        "for a path category",
+        [ IsPathCategory ],
+        
+  function( cat )
+    
+    return SetOfDefiningRelationsAsUnresolvableAttribute( cat );
     
 end );
 
@@ -1310,17 +1330,6 @@ InstallMethod( DecompositionIndicesOfAllMorphismsFromHomStructure,
 end );
 
 ##
-InstallMethod( RelationsAmongGeneratingMorphisms,
-        "for a path category",
-        [ IsPathCategory ],
-        
-  function( C )
-    
-    return [ ];
-    
-end );
-
-##
 InstallMethod( CategoryFromNerveData,
         "for a path category",
         [ IsPathCategory ],
@@ -1341,7 +1350,7 @@ InstallMethod( CategoryFromNerveData,
                         nerve_data := NerveTruncatedInDegree2Data( C ),
                         indices_of_generating_morphisms := IndicesOfGeneratingMorphismsFromHomStructure( C ),
                         decomposition_of_all_morphisms := DecompositionIndicesOfAllMorphismsFromHomStructure( C ),
-                        relations := RelationsAmongGeneratingMorphisms( C ),
+                        relations := SetOfDefiningRelations( C ),
                         labels := [ List( SetOfObjects( C ), ObjectLabel ), List( SetOfGeneratingMorphisms( C ), MorphismLabel ) ],
                         properties := ListKnownCategoricalProperties( C ) )
                    : no_precompiled_code := CAP_NAMED_ARGUMENTS.no_precompiled_code,

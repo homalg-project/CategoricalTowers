@@ -1,6 +1,6 @@
 #! @BeginChunk CategoryFromNerveData
 
-LoadPackage( "FunctorCategories" );
+LoadPackage( "FunctorCategories", false );
 
 #! We compute the nerve of the full subcategory of the simplicial category $\Delta$ on the objects $[0], [1], [2]$.
 

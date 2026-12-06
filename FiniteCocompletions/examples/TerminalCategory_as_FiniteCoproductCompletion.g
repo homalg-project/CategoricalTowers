@@ -1,19 +1,20 @@
 #! @Chunk TerminalCategory_as_FiniteStrictCoproductCompletion
 
 #! @Example
-LoadPackage( "FiniteCocompletions" );
+LoadPackage( "FunctorCategories", false );
 #! true
 T := FiniteStrictCoproductCompletion( InitialCategory( ) );
 #! FiniteStrictCoproductCompletion( InitialCategory( ) )
 Display( T );
 #! A CAP category with name FiniteStrictCoproductCompletion( InitialCategory( ) ):
 #! 
-#! 130 primitive operations were used to derive 731 operations for this category
+#! 133 primitive operations were used to derive 733 operations for this category
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
-#! * IsFinitelyGeneratedCategory
 #! * IsFiniteCategory
+#! * IsFinitelyPresentedCategory
+#! * IsFinitelyPresentedLinearCategory
 #! * IsEquippedWithHomomorphismStructure
 #! * IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms
 #! * IsLeftClosedMonoidalCategory
@@ -27,9 +28,6 @@ Display( T );
 #! * IsSymmetricCoclosedMonoidalLattice
 #! * IsBooleanAlgebra
 #! * IsElementaryTopos
-#! and not yet algorithmically
-#! * IsFinitelyPresentedCategory
-#! * IsFinitelyPresentedLinearCategory
 #! and furthermore mathematically
 #! * IsLinearClosureOfACategory
 #! * IsLocallyOfFiniteInjectiveDimension

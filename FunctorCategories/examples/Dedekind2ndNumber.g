@@ -26,6 +26,7 @@ Display( Dist );
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
+#! * IsFinitelyGeneratedCategory
 #! * IsFiniteCategory
 #! * IsEquippedWithHomomorphismStructure
 #! * IsHeytingAlgebra

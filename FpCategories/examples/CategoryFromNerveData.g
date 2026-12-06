@@ -26,15 +26,13 @@ Display( C );
 #! PathCategory( FinQuiver( "Delta(C0,C1)[id:C1→C0,s:C0→C1,t:C0→C1]" ) )
 #! / [ s⋅id = id(C0), t⋅id = id(C0) ]:
 #! 
-#! 19 primitive operations were used to derive 55 operations for this category
+#! 20 primitive operations were used to derive 56 operations for this category
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
-#! * IsFinitelyGeneratedCategory
 #! * IsFiniteCategory
-#! * IsEquippedWithHomomorphismStructure
-#! and not yet algorithmically
 #! * IsFinitelyPresentedCategory
+#! * IsEquippedWithHomomorphismStructure
 C0 := CreateObject( C, 0 );
 #! <(C0)>
 IsWellDefined( C0 );

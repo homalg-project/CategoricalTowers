@@ -258,6 +258,17 @@ end
     ;
     
     ##
+    AddSetOfDefiningRelationsOfCategory( cat,
+        
+########
+function ( cat_1 )
+    return SetOfDefiningRelationsAsUnresolvableAttribute( cat_1 );
+end
+########
+        
+    , 100 );
+    
+    ##
     AddSetOfGeneratingMorphismsOfCategory( cat,
         
 ########

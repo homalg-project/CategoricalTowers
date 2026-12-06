@@ -556,30 +556,24 @@ InstallMethod( WellDefinednessForObjectsCheckDataOrFail,
   function ( B )
     local relations, is_respected;
     
-    if HasRelationsAmongGeneratingMorphisms( B ) then
+    if HasSetOfDefiningRelationsAsUnresolvableAttribute( B ) then
         
-        relations := RelationsAmongGeneratingMorphisms( B );
+        relations := SetOfDefiningRelationsAsUnresolvableAttribute( B );
         
         is_respected := function ( PSh, F, relations )
-            local D, on_mors, is_equal;
+            local D, values, on_objs, on_mors, is_equal;
             
             D := Target( PSh );
-            on_mors := ValuesOfPreSheaf( F )[2];
+            values := ValuesOfPreSheaf( F );
+            on_objs := values[1];
+            on_mors := values[2];
             
             is_equal :=
             function( pair )
               
-              if IsEmpty( pair[1] ) and IsEmpty( pair[2] ) then
-                Error( "both lists in the relation are empty\n" );
-              elif IsEmpty( pair[2] ) then
-                return IsOne( PreComposeList( D, List( Reversed( pair[1] ), i -> on_mors[1 + i] ) ) );
-              elif IsEmpty( pair[1] ) then
-                return IsOne( PreComposeList( D, List( Reversed( pair[2] ), i -> on_mors[1 + i] ) ) );
-              fi;
-              
               return IsCongruentForMorphisms( D,
-                     PreComposeList( D, List( Reversed( pair[1] ), i -> on_mors[1 + i] ) ),
-                     PreComposeList( D, List( Reversed( pair[2] ), i -> on_mors[1 + i] ) ) );
+                       PreComposeList( D, on_objs[1 + pair[2]], List( Reversed( pair[3] ), i -> on_mors[1 + i] ), on_objs[1 + pair[1]] ),
+                       PreComposeList( D, on_objs[1 + pair[2]], List( Reversed( pair[4] ), i -> on_mors[1 + i] ), on_objs[1 + pair[1]] ) );
               
             end;
             
@@ -1915,6 +1909,14 @@ InstallMethodWithCache( PreSheavesOfFpEnrichedCategory,
             Add( properties, "IsSkeletalCategory" );
             # Locales/gap/Poset.gi: InstallTrueMethod( IsPosetCategory, IsThinCategory and IsSkeletalCategory ) is commented out in Julia
             Add( properties, "IsPosetCategory" );
+            
+            if HasIsFiniteCategory( B ) and IsFiniteCategory( B ) then
+                
+                ## the corresponding derivations for SetOfGeneratingMorphismsOfCategory in LocalesForCAP/gap/PosetDerivedMethods.gi
+                Add( properties, "IsFinitelyGeneratedCategory" );
+                
+            fi;
+            
         fi;
         
     fi;
@@ -2794,23 +2796,31 @@ InstallMethodWithCache( PreSheaves,
     end, OperationWeight( PSh_I_I, "IdentityMorphism" ) );
     
     ##
-    AddBasisOfExternalHom( PSh_I_I,
-      function( PSh_I_I, object1, object2 )
+    AddSetOfGeneratingMorphismsOfCategory( PSh_I_I,
+      function( PSh_I_I )
         
-        return [ ];
+        return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_morphisms", PSh_I_I ) );
         
     end, 1 );
     
     ##
-    AddCoefficientsOfMorphism( PSh_I_I,
-      function( PSh_I_I, morphism )
+    AddSetOfDefiningRelationsOfCategory( PSh_I_I,
+      function( PSh_I_I )
         
-        return [ ];
+        return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_for_defining_relations", PSh_I_I ) );
+        
+    end, 1 );
+    
+    ##
+    AddSetOfDefiningLinearRelationsOfLinearCategory( PSh_I_I,
+      function( PSh_I_I )
+        
+        return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_morphisms", PSh_I_I ) );
         
     end, 1 );
     
     if CAP_NAMED_ARGUMENTS.FinalizeCategory then
-      Finalize( PSh_I_I );
+        Finalize( PSh_I_I );
     fi;
     
     return PSh_I_I;

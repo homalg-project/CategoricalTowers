@@ -194,9 +194,6 @@ DeclareOperation( "AssignSetOfGeneratingMorphisms",
 DeclareAttribute( "RelationsOfFpCategoryDefinedByQuiverAlgebra",
         IsFpCategoryDefinedByQuiverAlgebra );
 
-DeclareAttribute( "RelationsAmongGeneratingMorphisms",
-        IsFpCategoryDefinedByQuiverAlgebra );
-
 CapJitAddTypeSignature( "OppositeOfObjectFiniteCategory", [ IsFpCategoryDefinedByQuiverAlgebra ],
   function ( input_types )
     

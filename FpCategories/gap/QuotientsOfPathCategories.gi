@@ -56,7 +56,19 @@ InstallOtherMethod( QuotientCategory,
               # =#
               );
     
+    q := UnderlyingQuiver( C );
+    
+    SetUnderlyingQuiver( quo_C, q );
+    
+    SetDefiningTripleOfUnderlyingQuiver( quo_C, DefiningTripleOfUnderlyingQuiver( C ) );
+    
+    SetDefiningRelations( quo_C, relations );
+    
+    SetGroebnerBasisOfDefiningRelations( quo_C, reduced_gb );
+    
     SetIsFinitelyPresentedCategory( quo_C, true );
+    
+    leading_monomials := List( reduced_gb, g -> g[1] );
     
     ##
     AddSetOfGeneratingMorphismsOfCategory( quo_C,
@@ -73,17 +85,18 @@ InstallOtherMethod( QuotientCategory,
         
     end );
     
-    q := UnderlyingQuiver( C );
-    
-    SetUnderlyingQuiver( quo_C, q );
-    
-    SetDefiningTripleOfUnderlyingQuiver( quo_C, DefiningTripleOfUnderlyingQuiver( C ) );
-    
-    SetDefiningRelations( quo_C, relations );
-    
-    SetGroebnerBasisOfDefiningRelations( quo_C, reduced_gb );
-    
-    leading_monomials := List( reduced_gb, g -> g[1] );
+    ##
+    AddSetOfDefiningRelationsOfCategory( quo_C,
+      function( quo_C )
+        
+        return List( DefiningRelations( quo_C ), pair ->
+                     NTuple( 4,
+                             -1 + ObjectIndex( Source( pair[1] ) ),
+                             -1 + ObjectIndex( Target( pair[1] ) ),
+                             List( MorphismIndices( pair[1] ), i -> -1 + i ),
+                             List( MorphismIndices( pair[2] ), i -> -1 + i ) ) );
+        
+    end );
     
     if HasFiniteNumberOfMacaulayMorphisms( C, leading_monomials ) then
         
@@ -120,6 +133,7 @@ InstallOtherMethod( QuotientCategory,
     quo_C!.compiler_hints.category_attribute_names :=
       [ "UnderlyingQuiver",
         "DefiningTripleOfUnderlyingQuiver",
+        "DefiningRelations",
         ];
     
     if CAP_NAMED_ARGUMENTS.FinalizeCategory then
@@ -129,6 +143,17 @@ InstallOtherMethod( QuotientCategory,
     return quo_C;
     
 end ) );
+
+##
+InstallMethodForCompilerForCAP( SetOfDefiningRelations,
+        "for a path category",
+        [ IsQuotientOfPathCategory ],
+        
+  function( quo_C )
+    
+    return SetOfDefiningRelationsAsUnresolvableAttribute( quo_C );
+    
+end );
 
 ##
 InstallOtherMethod( ExternalHoms,
@@ -442,19 +467,6 @@ InstallMethod( DecompositionIndicesOfAllMorphismsFromHomStructure,
 end );
 
 ##
-InstallMethod( RelationsAmongGeneratingMorphisms,
-        "for a quotient of a path category",
-        [ IsQuotientOfPathCategory ],
-        
-  function( C )
-    
-    return List( DefiningRelations( C ), pair ->
-                 Pair( List( MorphismIndices( pair[1] ), i -> -1 + i ),
-                       List( MorphismIndices( pair[2] ), i -> -1 + i ) ) );
-    
-end );
-
-##
 InstallMethod( CategoryFromNerveData,
         "for a quotient of a path category",
         [ IsQuotientOfPathCategory ],
@@ -475,7 +487,7 @@ InstallMethod( CategoryFromNerveData,
                         nerve_data := NerveTruncatedInDegree2Data( C ),
                         indices_of_generating_morphisms := IndicesOfGeneratingMorphismsFromHomStructure( C ),
                         decomposition_of_all_morphisms := DecompositionIndicesOfAllMorphismsFromHomStructure( C ),
-                        relations := RelationsAmongGeneratingMorphisms( C ),
+                        relations := SetOfDefiningRelations( C ),
                         labels := [ List( SetOfObjects( C ), o -> ObjectLabel( UnderlyingCell( o ) ) ),
                                 List( SetOfGeneratingMorphisms( C ), m -> MorphismLabel( CanonicalRepresentative( m ) ) ) ],
                         properties := ListKnownCategoricalProperties( C ) )

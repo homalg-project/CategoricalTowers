@@ -25,6 +25,7 @@ Display( P );
 #! * IsThinCategory
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
+#! * IsFinitelyGeneratedCategory
 #! * IsFiniteCategory
 #! * IsEquippedWithHomomorphismStructure
 Display( SetOfObjects( P ) );

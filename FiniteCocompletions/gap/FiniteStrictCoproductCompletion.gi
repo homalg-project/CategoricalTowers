@@ -1688,6 +1688,30 @@ InstallMethod( FiniteStrictCoproductCompletion,
         
     end );
     
+    ##
+    AddSetOfGeneratingMorphismsOfCategory( UI,
+      function( UI )
+        
+        return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_morphisms", UI ) );
+        
+    end );
+    
+    ##
+    AddSetOfDefiningRelationsOfCategory( UI,
+      function( UI )
+        
+        return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_for_defining_relations", UI ) );
+        
+    end, 1 );
+    
+    ##
+    AddSetOfDefiningLinearRelationsOfLinearCategory( UI,
+      function( UI )
+        
+        return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_morphisms", UI ) );
+        
+    end, 1 );
+    
     if CAP_NAMED_ARGUMENTS.FinalizeCategory then
         Finalize( UI );
     fi;

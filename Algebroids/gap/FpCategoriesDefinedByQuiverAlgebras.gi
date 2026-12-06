@@ -132,7 +132,7 @@ InstallOtherMethod( AssignSetOfGeneratingMorphisms,
 end );
 
 ##
-InstallMethod( RelationsAmongGeneratingMorphisms,
+InstallMethod( SetOfDefiningRelationsAsUnresolvableAttribute,
         "for a f.p category",
         [ IsFpCategoryDefinedByQuiverAlgebra ],
         
@@ -160,7 +160,8 @@ InstallMethod( RelationsAmongGeneratingMorphisms,
         return List( ArrowList( path ), g -> -1 + SafePosition( mors, g ) );
     end;
     
-    return List( relations, pair -> Pair( func( pair[1] ), func( pair[2] ) ) );
+    return List( relations, pair ->
+                 NTuple( 4, -1 + SafePosition( objs, Source( pair[1] ) ), -1 + SafePosition( objs, Target( pair[1] ) ), func( pair[1] ), func( pair[2] ) ) );
     
 end );
 
@@ -279,7 +280,7 @@ InstallMethod( CategoryFromDataTables,
                         data_tables := DataTablesOfCategory( C ),
                         indices_of_generating_morphisms := IndicesOfGeneratingMorphismsFromHomStructure( C ),
                         decomposition_of_all_morphisms := DecompositionIndicesOfAllMorphismsFromHomStructure( C ),
-                        relations := RelationsAmongGeneratingMorphisms( C ),
+                        relations := SetOfDefiningRelations( C ),
                         labels := [ List( SetOfObjects( C ), Label ), List( SetOfGeneratingMorphisms( C ), Label ) ],
                         properties := ListKnownCategoricalProperties( C ) ) );
     
@@ -353,6 +354,14 @@ InstallGlobalFunction( ADD_FUNCTIONS_FOR_FP_CATEGORY,
       function( category )
         
         return List( Arrows( UnderlyingQuiver( category ) ), o -> category.(String( o ) ) );
+        
+    end );
+    
+    ##
+    AddSetOfDefiningRelationsOfCategory( category,
+      function ( category )
+        
+        return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_for_defining_relations", category ) );
         
     end );
     
@@ -521,6 +530,17 @@ InstallMethodForCompilerForCAP( SetOfGeneratingMorphisms,
   function( cat )
     
     return SetOfGeneratingMorphismsAsUnresolvableAttribute( cat );
+    
+end );
+
+##
+InstallMethodForCompilerForCAP( SetOfDefiningRelations,
+        "for a f.p category",
+        [ IsFpCategoryDefinedByQuiverAlgebra ],
+        
+  function( cat )
+    
+    return SetOfDefiningRelationsAsUnresolvableAttribute( cat );
     
 end );
 
@@ -850,6 +870,7 @@ InstallMethodWithCache( Category,
              "UnderlyingQuiverAlgebra",
              "SetOfObjectsAsUnresolvableAttribute",
              "SetOfGeneratingMorphismsAsUnresolvableAttribute",
+             "SetOfDefiningRelationsAsUnresolvableAttribute",
              "BasisPathsByVertexIndex",
              "BasisMorphismsByVertexIndex",
              "HomStructureOnBasisPaths",
@@ -1657,7 +1678,7 @@ InstallMethod( CategoryFromNerveData,
                         nerve_data := NerveTruncatedInDegree2Data( C ),
                         indices_of_generating_morphisms := IndicesOfGeneratingMorphismsFromHomStructure( C ),
                         decomposition_of_all_morphisms := DecompositionIndicesOfAllMorphismsFromHomStructure( C ),
-                        relations := RelationsAmongGeneratingMorphisms( C ),
+                        relations := SetOfDefiningRelations( C ),
                         labels := [ List( SetOfObjects( C ), Label ), List( SetOfGeneratingMorphisms( C ), Label ) ],
                         properties := ListKnownCategoricalProperties( C ) ) );
     

@@ -24,6 +24,7 @@ Display( P );
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
+#! * IsFinitelyGeneratedCategory
 #! * IsPosetCategory
 #! * IsFiniteCategory
 #! * IsEquippedWithHomomorphismStructure

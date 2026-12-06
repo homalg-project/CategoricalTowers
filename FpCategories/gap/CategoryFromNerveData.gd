@@ -89,19 +89,6 @@ DeclareAttribute( "DecompositionIndicesOfAllMorphisms",
 #    
 #end );
 
-DeclareAttribute( "RelationsAmongGeneratingMorphisms",
-        IsCategoryFromNerveData );
-
-#CapJitAddTypeSignature( "RelationsAmongGeneratingMorphisms", [ IsCategoryFromNerveData ],
-#  function ( input_types )
-#    
-#    return CapJitDataTypeOfListOf(
-#                   CapJitDataTypeOfNTupleOf( 2,
-#                           CapJitDataTypeOfListOf( IsInt ),
-#                           CapJitDataTypeOfListOf( IsInt ) ) );
-#    
-#end );
-
 #! @Description
 #!  The number of morphisms in the category <A>C</A> created from nerve data.
 #! @Arguments C
