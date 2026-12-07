@@ -113,10 +113,8 @@
     [4X[28XA CAP category with name PathCategory( FinQuiver( "q(0,1,2,3,4,5)[x:0→0,s:0→1,[128X[104X
     [4X[28Xa:1→2,c:1→3,e:1→4,b:2→4,d:3→4,t:4→5,y:5→5]" ) ):[128X[104X
     [4X[28X[128X[104X
-    [4X[28X17 primitive operations were used to derive 32 operations for this category[128X[104X
+    [4X[28X18 primitive operations were used to derive 33 operations for this category[128X[104X
     [4X[28Xwhich algorithmically[128X[104X
-    [4X[28X* IsFinitelyGeneratedCategory[128X[104X
-    [4X[28Xand not yet algorithmically[128X[104X
     [4X[28X* IsFinitelyPresentedCategory[128X[104X
     [4X[25Xgap>[125X [27XDisplay( SetOfObjects( C ) );[127X[104X
     [4X[28X[ (0), (1), (2), (3), (4), (5) ][128X[104X
@@ -158,15 +156,13 @@
     [4X[28XA CAP category with name PathCategory( FinQuiver( "q(0,1,2,3,4,5)[x:0→0,s:0→1,[128X[104X
     [4X[28Xa:1→2,c:1→3,e:1→4,b:2→4,d:3→4,t:4→5,y:5→5]" ) ) / [ x^5 = x, y^5 = y^2 ]:[128X[104X
     [4X[28X[128X[104X
-    [4X[28X24 primitive operations were used to derive 65 operations for this category[128X[104X
+    [4X[28X25 primitive operations were used to derive 66 operations for this category[128X[104X
     [4X[28Xwhich algorithmically[128X[104X
     [4X[28X* IsCategoryWithDecidableColifts[128X[104X
     [4X[28X* IsCategoryWithDecidableLifts[128X[104X
-    [4X[28X* IsFinitelyGeneratedCategory[128X[104X
     [4X[28X* IsFiniteCategory[128X[104X
-    [4X[28X* IsEquippedWithHomomorphismStructure[128X[104X
-    [4X[28Xand not yet algorithmically[128X[104X
     [4X[28X* IsFinitelyPresentedCategory[128X[104X
+    [4X[28X* IsEquippedWithHomomorphismStructure[128X[104X
     [4X[25Xgap>[125X [27X"0" / qC;[127X[104X
     [4X[28X(0)[128X[104X
     [4X[25Xgap>[125X [27XObjectIndex( qC.("0") );[127X[104X
@@ -253,15 +249,13 @@
     [4X[28XA CAP category with name PathCategory( FinQuiver( "q(0,1,2,3,4,5)[s:0→1,a:1→2,[128X[104X
     [4X[28Xc:1→3,e:1→4,b:2→4,d:3→4,t:4→5]" ) ):[128X[104X
     [4X[28X[128X[104X
-    [4X[28X18 primitive operations were used to derive 65 operations for this category[128X[104X
+    [4X[28X19 primitive operations were used to derive 66 operations for this category[128X[104X
     [4X[28Xwhich algorithmically[128X[104X
     [4X[28X* IsCategoryWithDecidableColifts[128X[104X
     [4X[28X* IsCategoryWithDecidableLifts[128X[104X
-    [4X[28X* IsFinitelyGeneratedCategory[128X[104X
     [4X[28X* IsFiniteCategory[128X[104X
-    [4X[28X* IsEquippedWithHomomorphismStructure[128X[104X
-    [4X[28Xand not yet algorithmically[128X[104X
     [4X[28X* IsFinitelyPresentedCategory[128X[104X
+    [4X[28X* IsEquippedWithHomomorphismStructure[128X[104X
     [4X[25Xgap>[125X [27XHomStructure( "0" / P, "5" / P );[127X[104X
     [4X[28X|3|[128X[104X
     [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );[127X[104X

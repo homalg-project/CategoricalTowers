@@ -10,7 +10,7 @@ SetPackageInfo( rec(
 
 PackageName := "FpCategories",
 Subtitle := "Finitely presented categories by generating quivers and relations",
-Version := "2026.12-04",
+Version := "2026.12-05",
 Date := "2026-12-07",
 License := "GPL-2.0-or-later",
 
