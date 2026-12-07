@@ -10,10 +10,9 @@ SetPackageInfo( rec(
 
 PackageName := "FunctorCategories",
 Subtitle := "Categories of functors",
-Version := "2026.12-03",
-
-Date := "2026-12-04",
-Date := "2026-12-04",
+Version := "2026.12-04",
+Date := "2026-12-07",
+Date := "2026-12-07",
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -90,7 +89,7 @@ Dependencies := rec(
                    [ "GAPDoc", ">= 1.5" ],
                    [ "ToolsForHomalg", ">= 2026.04-01" ],
                    [ "RingsForHomalg", ">= 2020.02.04" ],
-                   [ "CAP", ">= 2026.12-03" ],
+                   [ "CAP", ">= 2026.12-14" ],
                    [ "MonoidalCategories", ">= 2026.06-01" ],
                    [ "CartesianCategories", ">= 2026.06-01" ],
                    [ "LinearAlgebraForCAP", ">= 2026.04-02" ],
@@ -98,8 +97,8 @@ Dependencies := rec(
                    [ "ToolsForCategoricalTowers", ">= 2026.09-01" ],
                    [ "Toposes", ">= 2025.12-02" ],
                    [ "FinSetsForCAP", ">= 2026.12-02" ],
-                   [ "FpCategories", ">= 2026.09-03" ],
-                   [ "LocalesForCAP", ">= 2026.12-03" ],
+                   [ "FpCategories", ">= 2026.12-04" ],
+                   [ "LocalesForCAP", ">= 2026.12-06" ],
                    [ "PresheafCategories", ">= 2026.09-02" ],
                    [ "FiniteCocompletions", ">= 2026.09-01" ],
                    [ "Algebroids", ">= 2026.09-02" ],
