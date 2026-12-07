@@ -74,15 +74,13 @@ Display( P );
 #! A CAP category with name PathCategory( FinQuiver( "q(0,1,2,3,4,5)[s:0→1,a:1→2,
 #! c:1→3,e:1→4,b:2→4,d:3→4,t:4→5]" ) ):
 #!
-#! 18 primitive operations were used to derive 65 operations for this category
+#! 19 primitive operations were used to derive 66 operations for this category
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
-#! * IsFinitelyGeneratedCategory
 #! * IsFiniteCategory
-#! * IsEquippedWithHomomorphismStructure
-#! and not yet algorithmically
 #! * IsFinitelyPresentedCategory
+#! * IsEquippedWithHomomorphismStructure
 HomStructure( "0" / P, "5" / P );
 #! |3|
 k := HomalgFieldOfRationals( );

@@ -278,6 +278,7 @@ InstallMethod( CreateProsetOrPosetOfCategory,
                  ) );
     
     if HasIsObjectFiniteCategory( C ) and IsObjectFiniteCategory( C ) then
+        SetIsFinitelyGeneratedCategory( P, true );
         SetIsFiniteCategory( P, true );
     fi;
     

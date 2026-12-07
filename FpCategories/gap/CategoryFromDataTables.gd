@@ -113,19 +113,6 @@ DeclareAttribute( "DecompositionIndicesOfAllMorphisms",
 #    
 #end );
 
-DeclareAttribute( "RelationsAmongGeneratingMorphisms",
-        IsCategoryFromDataTables );
-
-#CapJitAddTypeSignature( "RelationsAmongGeneratingMorphisms", [ IsCategoryFromDataTables ],
-#  function ( input_types )
-#    
-#    return CapJitDataTypeOfListOf(
-#                   CapJitDataTypeOfNTupleOf( 2,
-#                           CapJitDataTypeOfListOf( IsInt ),
-#                           CapJitDataTypeOfListOf( IsInt ) ) );
-#    
-#end );
-
 #! @Description
 #!  The number of morphisms in the category <A>C</A> created from data tables.
 #! @Arguments C

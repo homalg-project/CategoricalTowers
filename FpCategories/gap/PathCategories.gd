@@ -176,9 +176,6 @@ KeyDependentOperation( "ExternalHomsWithGivenLengthData", IsPathCategory, IsBigI
 KeyDependentOperation( "ExternalHomsWithGivenLength", IsCapCategory, IsBigInt, ReturnTrue );
 DeclareAttribute( "ExternalHoms", IsPathCategory );
 
-DeclareAttribute( "RelationsAmongGeneratingMorphisms",
-        IsPathCategory );
-
 ####################################
 #
 #! @Section Operations
