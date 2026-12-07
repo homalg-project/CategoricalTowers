@@ -735,7 +735,8 @@
   objects  of  [3XA[103X  in  [3XC[103X,  a list [3Ximgs_of_gmors[103X of the images of the generating
   morphisms of [3XA[103X in [3XC[103X, and a CAP category [3XC[103X. The output is the functor [3XA[103X [23X\to[123X [3XC[103X
   determined by these images. Declared centrally here since it is installed on
-  unrelated filters by several packages (e.g. Locales, FpLinearCategories).[133X
+  unrelated    filters    by    several    packages    (e.g.    LocalesForCAP,
+  FpLinearCategories).[133X
   
   
   [1X2.10 [33X[0;0YAdd-methods[133X[101X
