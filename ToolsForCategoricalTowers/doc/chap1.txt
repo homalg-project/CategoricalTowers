@@ -41,48 +41,8 @@
   [4X[32X  Example  [32X[104X
     [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", ">= 2026.12-03", false );[127X[104X
     [4X[28Xtrue[128X[104X
-    [4X[25Xgap>[125X [27XListKnownDoctrines( );[127X[104X
-    [4X[28X[ "IsCapCategory", "IsEnrichedOverCommutativeRegularSemigroup",[128X[104X
-    [4X[28X  "IsAbCategory", "IsCategoryWithTerminalObject", "IsCartesianCategory",[128X[104X
-    [4X[28X  "IsCategoryWithInitialObject", "IsCocartesianCategory",[128X[104X
-    [4X[28X  "IsBicartesianCategory", "IsCategoryWithZeroObject", "IsAdditiveCategory",[128X[104X
-    [4X[28X  "IsCategoryWithCoequalizersOfIdentityAndAutomorphisms",[128X[104X
-    [4X[28X  "IsCategoryWithCoequalizers", "IsCategoryWithCokernels",[128X[104X
-    [4X[28X  "IsCategoryWithEqualizers", "IsCategoryWithKernels",[128X[104X
-    [4X[28X  "IsFiniteCocompleteCategory", "IsFiniteCompleteCategory",[128X[104X
-    [4X[28X  "IsFiniteBicompleteCategory", "IsPreAbelianCategory", "IsAbelianCategory",[128X[104X
-    [4X[28X  "IsAbelianCategoryWithEnoughInjectives",[128X[104X
-    [4X[28X  "IsAbelianCategoryWithEnoughProjectives", "IsMonoidalCategory",[128X[104X
-    [4X[28X  "IsAdditiveMonoidalCategory", "IsCartesianClosedCategory",[128X[104X
-    [4X[28X  "IsDistributiveCategory", "IsBicartesianClosedCategory",[128X[104X
-    [4X[28X  "IsCocartesianCoclosedCategory", "IsCodistributiveCategory",[128X[104X
-    [4X[28X  "IsBicartesianCoclosedCategory", "IsLocallyFiniteCategory",[128X[104X
-    [4X[28X  "IsThinCategory", "IsCartesianProset", "IsCocartesianProset",[128X[104X
-    [4X[28X  "IsBicartesianProset", "IsDistributiveBicartesianProset",[128X[104X
-    [4X[28X  "IsCoHeytingAlgebroid", "IsHeytingAlgebroid", "IsBiHeytingAlgebroid",[128X[104X
-    [4X[28X  "IsPosetCategory", "IsJoinSemiLattice", "IsMeetSemiLattice", "IsLattice",[128X[104X
-    [4X[28X  "IsDistributiveLattice", "IsCoHeytingAlgebra", "IsHeytingAlgebra",[128X[104X
-    [4X[28X  "IsBiHeytingAlgebra", "IsBooleanAlgebroid", "IsBooleanAlgebra",[128X[104X
-    [4X[28X  "IsSymmetricMonoidalCategory", "IsCategoryWithDecidableColifts",[128X[104X
-    [4X[28X  "IsCategoryWithDecidableLifts", "IsClosedMonoidalCategory",[128X[104X
-    [4X[28X  "IsMonoidalProset", "IsClosedMonoidalProset", "IsMonoidalPoset",[128X[104X
-    [4X[28X  "IsClosedMonoidalPoset", "IsMonoidalLattice", "IsClosedMonoidalLattice",[128X[104X
-    [4X[28X  "IsCoclosedMonoidalCategory", "IsCoclosedMonoidalProset",[128X[104X
-    [4X[28X  "IsCoclosedMonoidalPoset", "IsCoclosedMonoidalLattice", "IsElementaryTopos",[128X[104X
-    [4X[28X  "IsEquippedWithHomomorphismStructure", "IsObjectFiniteCategory",[128X[104X
-    [4X[28X  "IsFinitelyPresentedCategory", "IsFiniteCategory",[128X[104X
-    [4X[28X  "IsLeftClosedMonoidalCategory", "IsLeftCoclosedMonoidalCategory",[128X[104X
-    [4X[28X  "IsLinearCategoryOverCommutativeSemiring",[128X[104X
-    [4X[28X  "IsLinearCategoryOverCommutativeRing",[128X[104X
-    [4X[28X  "IsLinearCategoryOverCommutativeSemiringWithFinitelyGeneratedFreeExternalHoms",[128X[104X
-    [4X[28X  "IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms",[128X[104X
-    [4X[28X  "IsSymmetricClosedMonoidalCategory", "IsRigidSymmetricClosedMonoidalCategory",[128X[104X
-    [4X[28X  "IsSymmetricCoclosedMonoidalCategory",[128X[104X
-    [4X[28X  "IsRigidSymmetricCoclosedMonoidalCategory", "IsSymmetricMonoidalProset",[128X[104X
-    [4X[28X  "IsSymmetricClosedMonoidalProset", "IsSymmetricMonoidalPoset",[128X[104X
-    [4X[28X  "IsSymmetricClosedMonoidalPoset", "IsSymmetricMonoidalLattice",[128X[104X
-    [4X[28X  "IsSymmetricClosedMonoidalLattice", "IsSymmetricCoclosedMonoidalProset",[128X[104X
-    [4X[28X  "IsSymmetricCoclosedMonoidalPoset", "IsSymmetricCoclosedMonoidalLattice" ][128X[104X
+    [4X[25Xgap>[125X [27XLength( ListKnownDoctrines( ) );[127X[104X
+    [4X[28X89[128X[104X
     [4X[25Xgap>[125X [27X# @drop_example_in_Julia[127X[104X
   [4X[32X[104X
   
