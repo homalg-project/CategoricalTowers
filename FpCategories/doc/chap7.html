@@ -183,6 +183,8 @@ a:1→2,c:1→3,e:1→4,b:2→4,d:3→4,t:4→5,y:5→5]" ) ):
 
 17 primitive operations were used to derive 32 operations for this category
 which algorithmically
+* IsFinitelyGeneratedCategory
+and not yet algorithmically
 * IsFinitelyPresentedCategory
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Display( SetOfObjects( C ) );</span>
 [ (0), (1), (2), (3), (4), (5) ]
@@ -228,8 +230,11 @@ a:1→2,c:1→3,e:1→4,b:2→4,d:3→4,t:4→5,y:5→5]" ) ) / [ x^5 = x, y^5 =
 which algorithmically
 * IsCategoryWithDecidableColifts
 * IsCategoryWithDecidableLifts
+* IsFinitelyGeneratedCategory
 * IsFiniteCategory
 * IsEquippedWithHomomorphismStructure
+and not yet algorithmically
+* IsFinitelyPresentedCategory
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">"0" / qC;</span>
 (0)
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ObjectIndex( qC.("0") );</span>
@@ -322,8 +327,11 @@ c:1→3,e:1→4,b:2→4,d:3→4,t:4→5]" ) ):
 which algorithmically
 * IsCategoryWithDecidableColifts
 * IsCategoryWithDecidableLifts
+* IsFinitelyGeneratedCategory
 * IsFiniteCategory
 * IsEquippedWithHomomorphismStructure
+and not yet algorithmically
+* IsFinitelyPresentedCategory
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">HomStructure( "0" / P, "5" / P );</span>
 |3|
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );</span>
