@@ -10,8 +10,8 @@ SetPackageInfo( rec(
 
 PackageName := "QuotientCategories",
 Subtitle := "Quotient categories",
-Version := "2026.12-01",
-Date := "2026-12-01",
+Version := "2026.12-02",
+Date := "2026-12-07",
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -72,7 +72,7 @@ Dependencies := rec(
   GAP := ">= 4.13.0",
   NeededOtherPackages := [
                 [ "MatricesForHomalg", ">= 2026.04-01" ],
-                [ "CAP", ">= 2026.04-02" ],
+                [ "CAP", ">= 2026.12-12" ],
                 [ "ToolsForCategoricalTowers", ">= 2026.05-01" ]
                 ],
   SuggestedOtherPackages := [ ],
