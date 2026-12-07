@@ -1,5 +1,5 @@
 name: FunctorCategories
-version: "2026.12-04"
+version: "2026.12-05"
 license: "GPL-2.0-or-later"
 date: 2026-12-07
 description: |
@@ -53,20 +53,20 @@ needed-pkgs:
     - name: "FinSetsForCAP"
       version: ">= 2026.12-02"
       url: "https://homalg-project.github.io/pkg/FinSetsForCAP"
-    - name: "FpCategories"
-      version: ">= 2026.12-04"
-      url: "https://homalg-project.github.io/pkg/FpCategories"
     - name: "LocalesForCAP"
-      version: ">= 2026.12-06"
+      version: ">= 2026.12-07"
       url: "https://homalg-project.github.io/pkg/LocalesForCAP"
+    - name: "FpCategories"
+      version: ">= 2026.12-05"
+      url: "https://homalg-project.github.io/pkg/FpCategories"
     - name: "PresheafCategories"
-      version: ">= 2026.09-02"
+      version: ">= 2026.12-03"
       url: "https://homalg-project.github.io/pkg/PresheafCategories"
     - name: "FiniteCocompletions"
-      version: ">= 2026.09-01"
+      version: ">= 2026.12-03"
       url: "https://homalg-project.github.io/pkg/FiniteCocompletions"
     - name: "Algebroids"
-      version: ">= 2026.09-02"
+      version: ">= 2026.12-02"
       url: "https://homalg-project.github.io/pkg/Algebroids"
     - name: "SubcategoriesForCAP"
       version: ">= 2026.04-01"
@@ -81,11 +81,11 @@ packageinfo: https://homalg-project.github.io/CategoricalTowers/FunctorCategorie
 
 downloads:
     - name: .tar.gz
-      url: https://github.com/homalg-project/CategoricalTowers/releases/download/FunctorCategories-2026.12-04/FunctorCategories-2026.12-04.tar.gz
+      url: https://github.com/homalg-project/CategoricalTowers/releases/download/FunctorCategories-2026.12-05/FunctorCategories-2026.12-05.tar.gz
     - name: .zip
-      url: https://github.com/homalg-project/CategoricalTowers/releases/download/FunctorCategories-2026.12-04/FunctorCategories-2026.12-04.zip
+      url: https://github.com/homalg-project/CategoricalTowers/releases/download/FunctorCategories-2026.12-05/FunctorCategories-2026.12-05.zip
 
-pdf: https://github.com/homalg-project/CategoricalTowers/releases/download/FunctorCategories-2026.12-04/FunctorCategories-2026.12-04-manual.pdf
+pdf: https://github.com/homalg-project/CategoricalTowers/releases/download/FunctorCategories-2026.12-05/FunctorCategories-2026.12-05-manual.pdf
 
 abstract: |
 
@@ -98,7 +98,7 @@ citeas: |
     <p class='BibEntry'>
     [<span class='BibKey'>BS07</span>]   <b class='BibAuthor'>Barakat, M. and Saleh, K.</b>,
      <i class='BibTitle'>FunctorCategories, Categories of functors,
-             Version 2026.12-04</i>
+             Version 2026.12-05</i>
      (<span class='BibYear'>2-07</span>)<br />
     (<span class='BibNote'>GAP package</span>),
     <span class='BibHowpublished'><a href="https://homalg-project.github.io/pkg/FunctorCategories">https://homalg-project.github.io/pkg/FunctorCategories</a></span>.
@@ -109,7 +109,7 @@ bibtex: |
     @misc{ FunctorCategories,
       author =           {Barakat, M. and Saleh, K.},
       title =            {{FunctorCategories},    {Categories    of   functors},
-                          {V}ersion 2026.12\texttt{\symbol{45}}04},
+                          {V}ersion 2026.12\texttt{\symbol{45}}05},
       month =            {6\texttt{\symbol{45}}},
       year =             {2\texttt{\symbol{45}}07},
       note =             {GAP package},
