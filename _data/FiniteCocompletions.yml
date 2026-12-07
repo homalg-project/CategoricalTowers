@@ -1,5 +1,5 @@
 name: FiniteCocompletions
-version: "2026.12-02"
+version: "2026.12-03"
 license: "GPL-2.0-or-later"
 date: 2026-12-07
 description: |
@@ -51,13 +51,13 @@ needed-pkgs:
       version: ">= 2026.12-02"
       url: "https://homalg-project.github.io/pkg/QuotientCategories"
     - name: "LocalesForCAP"
-      version: ">= 2026.12-06"
+      version: ">= 2026.12-07"
       url: "https://homalg-project.github.io/pkg/LocalesForCAP"
     - name: "FpCategories"
-      version: ">= 2026.12-04"
+      version: ">= 2026.12-05"
       url: "https://homalg-project.github.io/pkg/FpCategories"
     - name: "PresheafCategories"
-      version: ">= 2026.12-02"
+      version: ">= 2026.12-03"
       url: "https://homalg-project.github.io/pkg/PresheafCategories"
 
 www: https://homalg-project.github.io/pkg/FiniteCocompletions
@@ -66,11 +66,11 @@ packageinfo: https://homalg-project.github.io/CategoricalTowers/FiniteCocompleti
 
 downloads:
     - name: .tar.gz
-      url: https://github.com/homalg-project/CategoricalTowers/releases/download/FiniteCocompletions-2026.12-02/FiniteCocompletions-2026.12-02.tar.gz
+      url: https://github.com/homalg-project/CategoricalTowers/releases/download/FiniteCocompletions-2026.12-03/FiniteCocompletions-2026.12-03.tar.gz
     - name: .zip
-      url: https://github.com/homalg-project/CategoricalTowers/releases/download/FiniteCocompletions-2026.12-02/FiniteCocompletions-2026.12-02.zip
+      url: https://github.com/homalg-project/CategoricalTowers/releases/download/FiniteCocompletions-2026.12-03/FiniteCocompletions-2026.12-03.zip
 
-pdf: https://github.com/homalg-project/CategoricalTowers/releases/download/FiniteCocompletions-2026.12-02/FiniteCocompletions-2026.12-02-manual.pdf
+pdf: https://github.com/homalg-project/CategoricalTowers/releases/download/FiniteCocompletions-2026.12-03/FiniteCocompletions-2026.12-03-manual.pdf
 
 abstract: |
 
@@ -83,7 +83,7 @@ citeas: |
     <p class='BibEntry'>
     [<span class='BibKey'>BT07</span>]   <b class='BibAuthor'>Barakat, M. and Talleux, M.</b>,
      <i class='BibTitle'>FiniteCocompletions, Finite (co)product/(co)limit (co)completions,
-             Version 2026.12-02</i>
+             Version 2026.12-03</i>
      (<span class='BibYear'>2-07</span>)<br />
     (<span class='BibNote'>GAP package</span>),
     <span class='BibHowpublished'><a href="https://homalg-project.github.io/pkg/FiniteCocompletions">https://homalg-project.github.io/pkg/FiniteCocompletions</a></span>.
@@ -95,7 +95,7 @@ bibtex: |
       author =           {Barakat, M. and Talleux, M.},
       title =            {{FiniteCocompletions},  {Finite  (co)product/(co)limit
                           (co)completions},                            {V}ersion
-                          2026.12\texttt{\symbol{45}}02},
+                          2026.12\texttt{\symbol{45}}03},
       month =            {6\texttt{\symbol{45}}},
       year =             {2\texttt{\symbol{45}}07},
       note =             {GAP package},

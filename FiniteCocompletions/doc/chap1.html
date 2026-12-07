@@ -124,19 +124,20 @@
 
 
 <div class="example"><pre>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FiniteCocompletions" );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories", false );</span>
 true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">T := FiniteStrictCoproductCompletion( InitialCategory( ) );</span>
 FiniteStrictCoproductCompletion( InitialCategory( ) )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Display( T );</span>
 A CAP category with name FiniteStrictCoproductCompletion( InitialCategory( ) ):
 
-130 primitive operations were used to derive 731 operations for this category
+133 primitive operations were used to derive 733 operations for this category
 which algorithmically
 * IsCategoryWithDecidableColifts
 * IsCategoryWithDecidableLifts
-* IsFinitelyGeneratedCategory
 * IsFiniteCategory
+* IsFinitelyPresentedCategory
+* IsFinitelyPresentedLinearCategory
 * IsEquippedWithHomomorphismStructure
 * IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms
 * IsLeftClosedMonoidalCategory
@@ -150,9 +151,6 @@ which algorithmically
 * IsSymmetricCoclosedMonoidalLattice
 * IsBooleanAlgebra
 * IsElementaryTopos
-and not yet algorithmically
-* IsFinitelyPresentedCategory
-* IsFinitelyPresentedLinearCategory
 and furthermore mathematically
 * IsLinearClosureOfACategory
 * IsLocallyOfFiniteInjectiveDimension
