@@ -10,7 +10,7 @@ SetPackageInfo( rec(
 
 PackageName := "PresheafCategories",
 Subtitle := "Categories of (co)presheaves",
-Version := "2026.12-02",
+Version := "2026.12-03",
 Date := "2026-12-07",
 Date := "2026-12-07",
 License := "GPL-2.0-or-later",
