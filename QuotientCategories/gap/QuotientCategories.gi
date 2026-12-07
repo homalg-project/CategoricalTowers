@@ -465,9 +465,20 @@ InstallMethodForCompilerForCAP( SetOfObjects,
         "for a quotient category",
         [ IsQuotientCategory ],
         
-  function( cat )
+  function( quotient_cat )
     
-    return SetOfObjectsOfCategory( cat );
+    return SetOfObjectsOfCategory( quotient_cat );
+    
+end );
+
+##
+InstallMethodForCompilerForCAP( SetOfGeneratingMorphisms,
+        "for a quotient category",
+        [ IsQuotientCategory ],
+        
+  function( quotient_cat )
+    
+    return SetOfGeneratingMorphismsOfCategory( quotient_cat );
     
 end );
 

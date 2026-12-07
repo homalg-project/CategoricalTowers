@@ -14,13 +14,13 @@ IsTerminalCategory( T );
 Display( T );
 #! A CAP category with name PreSheaves( InitialCategory( ), InitialCategory( ) ):
 #! 
-#! 127 primitive operations were used to derive 662 operations for this category \
+#! 129 primitive operations were used to derive 677 operations for this category \
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
 #! * IsFiniteCategory
 #! * IsEquippedWithHomomorphismStructure
-#! * IsLinearCategoryOverCommutativeRing
+#! * IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms
 #! * IsLeftClosedMonoidalCategory
 #! * IsLeftCoclosedMonoidalCategory
 #! * IsBicartesianCoclosedCategory
@@ -32,7 +32,7 @@ Display( T );
 #! * IsElementaryTopos
 #! and not yet algorithmically
 #! * IsFinitelyPresentedCategory
-#! * IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms
+#! * IsFinitelyPresentedLinearCategory
 #! and furthermore mathematically
 #! * IsLocallyOfFiniteInjectiveDimension
 #! * IsLocallyOfFiniteProjectiveDimension

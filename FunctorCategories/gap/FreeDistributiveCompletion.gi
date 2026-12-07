@@ -162,25 +162,3 @@ INSTALL_DOT_METHOD( IsFreeDistributiveCompletion );
 INSTALL_DOT_METHOD( IsObjectInFreeDistributiveCompletion );
 INSTALL_DOT_METHOD( IsMorphismInFreeDistributiveCompletion );
 # =#
-
-##
-InstallMethodForCompilerForCAP( SetOfObjects,
-        "for a free distributive completion category",
-        [ IsFreeDistributiveCompletion ],
-        
-  function( free_distributive_completion )
-    
-    return SetOfObjectsOfCategory( free_distributive_completion );
-    
-end );
-
-##
-InstallMethodForCompilerForCAP( SetOfGeneratingMorphisms,
-        "for a free distributive completion category",
-        [ IsFreeDistributiveCompletion ],
-        
-  function( free_distributive_completion )
-    
-    return SetOfGeneratingMorphismsOfCategory( free_distributive_completion );
-    
-end );

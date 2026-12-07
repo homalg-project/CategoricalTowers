@@ -4,42 +4,6 @@
 # Implementations
 #
 
-
-##
-InstallTrueMethod( IsObjectFiniteCategory, IsFinitelyPresentedCategory );
-InstallTrueMethod( IsFinitelyPresentedCategory, IsFiniteCategory );
-
-##
-InstallMethodForCompilerForCAP( SetOfGeneratingMorphisms,
-        [ WasCreatedAsOppositeCategory ],
-        
-  function( cat_op )
-    
-    return List( SetOfGeneratingMorphisms( OppositeCategory( cat_op ) ), mor ->
-                 MorphismConstructor( cat_op,
-                         ObjectConstructor( cat_op, Target( mor ) ),
-                         mor,
-                         ObjectConstructor( cat_op, Source( mor ) ) ) );
-    
-end );
-
-##
-InstallMethodForCompilerForCAP( SetOfGeneratingMorphisms,
-        "for a quotient category",
-        [ IsQuotientCategory ],
-        
-  function( cat )
-    
-    return SetOfGeneratingMorphismsOfCategory( cat );
-    
-end );
-
-##
-InstallMethod( SetOfGeneratingMorphismsAsUnresolvableAttribute,
-        [ IsCapCategory ],
-        
-  SetOfGeneratingMorphismsOfCategory );
-
 ## using InstallMethodForCompilerForCAP with IsFinitelyPresentedCategory
 ## leads to a no-method-found-error when executing
 ## FunctorCategories/examples/PrecompilePreSheavesOfAlgebroidFromDataTablesInCategoryOfRows.g

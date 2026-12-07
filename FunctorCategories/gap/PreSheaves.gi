@@ -1903,7 +1903,6 @@ InstallMethodWithCache( PreSheavesOfFpEnrichedCategory,
        HasIsFiniteCategory( D ) and IsFiniteCategory( D ) then
         
         Add( properties, "IsFiniteCategory" );
-        Add( properties, "IsFinitelyPresentedCategory" );
         
     fi;
     
