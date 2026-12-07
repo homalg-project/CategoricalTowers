@@ -78,8 +78,11 @@ Display( P );
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
+#! * IsFinitelyGeneratedCategory
 #! * IsFiniteCategory
 #! * IsEquippedWithHomomorphismStructure
+#! and not yet algorithmically
+#! * IsFinitelyPresentedCategory
 HomStructure( "0" / P, "5" / P );
 #! |3|
 k := HomalgFieldOfRationals( );

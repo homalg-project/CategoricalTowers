@@ -139,25 +139,3 @@ InstallMethod( \.,
     
 end );
 # =#
-
-##
-InstallMethodForCompilerForCAP( SetOfObjects,
-        "for a finite completion category",
-        [ IsFiniteCompletion ],
-        
-  function( finite_completion )
-    
-    return SetOfObjectsOfCategory( finite_completion );
-    
-end );
-
-##
-InstallMethodForCompilerForCAP( SetOfGeneratingMorphisms,
-        "for a finite completion category",
-        [ IsFiniteCompletion ],
-        
-  function( finite_completion )
-    
-    return SetOfGeneratingMorphismsOfCategory( finite_completion );
-    
-end );

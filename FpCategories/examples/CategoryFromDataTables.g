@@ -44,8 +44,11 @@ Display( C );
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
+#! * IsFinitelyGeneratedCategory
 #! * IsFiniteCategory
 #! * IsEquippedWithHomomorphismStructure
+#! and not yet algorithmically
+#! * IsFinitelyPresentedCategory
 C0 := CreateObject( C, 0 );
 #! <(C0)>
 IsWellDefined( C0 );
