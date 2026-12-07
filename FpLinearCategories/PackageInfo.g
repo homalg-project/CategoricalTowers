@@ -10,8 +10,8 @@ SetPackageInfo( rec(
 
 PackageName := "FpLinearCategories",
 Subtitle := "Finitely presented linear categories by generating quivers and relations",
-Version := "2026.12-01",
-Date := "2026-12-01",
+Version := "2026.12-02",
+Date := "2026-12-07",
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -84,25 +84,16 @@ PackageDoc := rec(
 
 Dependencies := rec(
   GAP := ">= 4.13.0",
-  NeededOtherPackages := [ [ "CAP", ">= 2026.07-03" ],
+  NeededOtherPackages := [ [ "CAP", ">= 2026.12-07" ],
                            [ "FpCategories", ">= 2026.09-02" ],
                            [ "QuotientCategories", ">= 2026.04-01" ],
                            [ "LinearClosuresForCAP", ">= 2026.06-01" ],
                            [ "AdditiveClosuresForCAP", ">= 2026.04-02" ],
                            [ "FreydCategoriesForCAP", ">= 2026.04-01" ],
                          ],
-  SuggestedOtherPackages := [
-#    [ "PresheafCategories", ">= 2026.05-01" ],
-   ],
+  SuggestedOtherPackages := [ ],
   ExternalConditions := [ ],
 ),
-
-Extensions := [
-#  rec(
-#    needed := [ [ "FinSetsForCAP", ">= 2023.07-03" ] ],
-#    filename := "gap/HomomorphismStructure.gi",
-#  ),
-],
 
 AvailabilityTest := function()
         return true;
