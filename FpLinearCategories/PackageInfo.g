@@ -91,18 +91,9 @@ Dependencies := rec(
                            [ "AdditiveClosuresForCAP", ">= 2026.04-02" ],
                            [ "FreydCategoriesForCAP", ">= 2026.04-01" ],
                          ],
-  SuggestedOtherPackages := [
-#    [ "PresheafCategories", ">= 2026.05-01" ],
-   ],
+  SuggestedOtherPackages := [ ],
   ExternalConditions := [ ],
 ),
-
-Extensions := [
-#  rec(
-#    needed := [ [ "FinSetsForCAP", ">= 2023.07-03" ] ],
-#    filename := "gap/HomomorphismStructure.gi",
-#  ),
-],
 
 AvailabilityTest := function()
         return true;
