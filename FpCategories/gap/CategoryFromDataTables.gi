@@ -611,9 +611,9 @@ InstallMethod( OppositeOfObjectFiniteCategory,
     
     C_from_nerve := CategoryFromNerveData( C );
     
-    Cop := OppositeOfObjectFiniteCategory( C_from_nerve );
+    Cop := CallFuncListAtRuntime( OppositeOfObjectFiniteCategory, [ C_from_nerve ] );
     
-    C_op := CategoryFromDataTables( Cop );
+    C_op := CallFuncListAtRuntime( CategoryFromDataTables, [ Cop ] );
     
     SetOppositeOfObjectFiniteCategory( C_op, C );
 
