@@ -91,10 +91,10 @@ InstallOtherMethod( QuotientCategory,
         
         return List( DefiningRelations( quo_C ), pair ->
                      NTuple( 4,
-                             -1 + ObjectIndex( Source( pair[1] ) ),
-                             -1 + ObjectIndex( Target( pair[1] ) ),
-                             List( MorphismIndices( pair[1] ), i -> -1 + i ),
-                             List( MorphismIndices( pair[2] ), i -> -1 + i ) ) );
+                             -1 + Int( ObjectIndex( Source( pair[1] ) ) ),
+                             -1 + Int( ObjectIndex( Target( pair[1] ) ) ),
+                             List( MorphismIndices( pair[1] ), i -> -1 + Int( i ) ),
+                             List( MorphismIndices( pair[2] ), i -> -1 + Int( i ) ) ) );
         
     end );
     
@@ -502,8 +502,11 @@ InstallMethod( DataTablesOfCategory,
         [ IsQuotientOfPathCategory ],
         
   function( C )
+    local C_nerv_data;
     
-    return DataTablesOfCategory( CategoryFromNerveData( C ) );
+    C_nerv_data := CallFuncListAtRuntime( CategoryFromNerveData, [ C ] );
+    
+    return CallFuncListAtRuntime( DataTablesOfCategory, [ C_nerv_data ] );
     
 end );
 
