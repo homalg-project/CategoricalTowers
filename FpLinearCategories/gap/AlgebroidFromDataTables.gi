@@ -803,10 +803,14 @@ InstallOtherMethod( AlgebroidFromDataTables,
     [ "range_of_HomStructure", fail ],
     [ "eager", false ],
     [ "FinalizeCategory", true ],
+    [ "keep_zero_generating_morphisms", false ],
   ],
   function ( CAP_NAMED_ARGUMENTS, C )
+    local data_tables;
     
-    return AlgebroidFromDataTables( DataTablesOfLinearCategory( C )
+    data_tables := DataTablesOfLinearCategory( C : keep_zero_generating_morphisms := CAP_NAMED_ARGUMENTS.keep_zero_generating_morphisms );
+    
+    return AlgebroidFromDataTables( data_tables
               : colors := CAP_NAMED_ARGUMENTS.colors,
                 range_of_HomStructure := CAP_NAMED_ARGUMENTS.range_of_HomStructure,
                 eager := CAP_NAMED_ARGUMENTS.eager,

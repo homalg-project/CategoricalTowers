@@ -129,15 +129,23 @@ DeclareOperation( "AlgebroidFromDataTables", [ IsDenseList ] );
 #! @Description
 #!  Returns the 7-tuple data tables of a linear category.
 #! The output can be passed to the constructor <C>AlgebroidFromDataTables</C>.
+#! The objects which are zero do not occur in the data tables.
+#! By default the generating morphisms which are zero do not occur in the data tables either.
+#! If the option <C>keep_zero_generating_morphisms</C> is set to <C>true</C>,
+#! then the generating morphisms which are zero are kept,
+#! except those starting or ending at an object which is zero.
 #! The 6th entry is <C>true</C> or <C>false</C> if <C>HasIsAdmissibleAlgebroid</C> holds
 #! for the category, and <C>fail</C> otherwise.
 #! The 7th entry consists of the defining linear relations of the category
 #! (see <C>SetOfDefiningLinearRelationsOfLinearCategory</C>), rewritten in terms of
-#! the objects and generating morphisms which are not zero,
+#! the objects and generating morphisms which occur in the data tables,
 #! if the category can compute them, and is <C>fail</C> otherwise.
+#! The option <C>keep_zero_generating_morphisms</C> is also accepted by <C>AlgebroidFromDataTables</C>
+#! when applied to a linear category.
 #! @Arguments A
 #! @Returns a list
-DeclareAttribute( "DataTablesOfLinearCategory", IsCapCategory );
+DeclareOperation( "DataTablesOfLinearCategory", [ IsCapCategory ] );
+#! @InsertChunk DataTablesOfLinearCategory
 
 ####################################
 #

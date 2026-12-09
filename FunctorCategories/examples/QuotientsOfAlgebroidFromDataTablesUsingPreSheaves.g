@@ -50,6 +50,17 @@ Perform( BasisOfExternalHom( D.("3"), D.("3") ), Display );
 #! <1*id(3):(3) → (3)>
 #! <1*e:(3) → (3)>
 #! <1*e^2:(3) → (3)>
+qA_a := QuotientCategory( A, [ A.a ] );;
+AlgebroidFromDataTables( qA_a );
+#! Q-algebroid( {0,1,2,3}[b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
+#! 4 objects and 4 generating morphisms
+D_a := AlgebroidFromDataTables( qA_a : keep_zero_generating_morphisms := true );
+#! Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
+#! 4 objects and 5 generating morphisms
+D_a.a;
+#! <0:(0) → (1)>
+SetOfDefiningLinearRelations( D_a );
+#! [ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ], [ 0, 1, [ 1 ], [ [ 0 ] ] ] ]
 data_tables := DataTablesOfLinearCategory( quo_kC );;
 data_tables_Z := ShallowCopy( data_tables );;
 data_tables_Z[1] := HomalgRingOfIntegers();;

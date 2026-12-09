@@ -2490,7 +2490,11 @@ InstallMethod( CellAsEvaluatableString,
 InstallMethod( DataTablesOfLinearCategory,
           [ IsFpAlgebroidDefinedByQuiverAlgebra ],
   
-  function ( B )
+  FunctionWithNamedArguments(
+  [
+    [ "keep_zero_generating_morphisms", false ],
+  ],
+  function ( CAP_NAMED_ARGUMENTS, B )
     local all_objs, support_objs, objs, all_gmors, support_gmors, gmors, is_admissible;
     
     all_objs := SetOfObjects( B );
@@ -2498,7 +2502,14 @@ InstallMethod( DataTablesOfLinearCategory,
     objs := all_objs{support_objs};
     
     all_gmors := SetOfGeneratingMorphisms( B );
-    support_gmors := PositionsProperty( all_gmors, m -> not IsZero( m ) );
+    
+    if CAP_NAMED_ARGUMENTS.keep_zero_generating_morphisms then
+        ## only the generating morphisms starting or ending at a zero object are removed
+        support_gmors := PositionsProperty( all_gmors, m -> Position( objs, Source( m ) ) <> fail and Position( objs, Target( m ) ) <> fail );
+    else
+        support_gmors := PositionsProperty( all_gmors, m -> not IsZero( m ) );
+    fi;
+    
     gmors := all_gmors{support_gmors};
     
     if HasIsAdmissibleAlgebroid( B ) then
@@ -2524,7 +2535,7 @@ InstallMethod( DataTablesOfLinearCategory,
                 List( gmors, m -> SafePosition( objs, Source( m ) ) ),
                 List( gmors, m -> SafePosition( objs, Target( m ) ) ),
                 List( gmors, m -> Label( m ) ),
-                List( gmors, m -> LabelAsLaTeXString( First( Paths( UnderlyingQuiverAlgebraElement( m ) ) ) ) ) ) ) ),
+                List( Arrows( UnderlyingQuiver( B ) ){support_gmors}, arrow -> LabelAsLaTeXString( arrow ) ) ) ) ),
         
         List( objs, s -> List( objs, t -> List( BasisOfExternalHom( B, s, t ), m ->
           Concatenation( List( DecompositionOfMorphismInFinitelyGeneratedLinearCategory( B, m )[2],
@@ -2540,7 +2551,7 @@ InstallMethod( DataTablesOfLinearCategory,
         
         DEFINING_LINEAR_RELATIONS_FOR_DATA_TABLES_OF_LINEAR_CATEGORY( B, support_objs, support_gmors ) );
         
-end );
+end ) );
 
 ##
 InstallMethod( IsomorphismOntoAlgebroidFromDataTables,
