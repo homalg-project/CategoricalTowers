@@ -116,6 +116,15 @@ InstallMethod( AlgebroidFromDataTables,
     local ring, q, name, A, ranks, hom_structure_objs_gmors, hom_structure_objs_mors, hom_structure_gmors_objs, hom_structure_mors_objs,
     hom_structure_matrices, range_category_of_hom_structure, is_matrix, s, h, relations, sources, targets, is_path, value_of_word, pos;
     
+    if not Length( input_data ) in [ 5, 6, 7 ] then
+        Error( "the data tables must consist of 7 entries, where the last two entries may be omitted\n" );
+    fi;
+    
+    ## the 6th and the 7th entry may be omitted, in this case they are set to `fail`
+    if Length( input_data ) < 7 then
+        input_data := Concatenation( input_data, ListWithIdenticalEntries( 7 - Length( input_data ), fail ) );
+    fi;
+    
     ring := input_data[1];
     
     q := input_data[2];
@@ -373,7 +382,7 @@ InstallMethod( AlgebroidFromDataTables,
         
     end );
     
-    if Length( input_data ) >= 7 and input_data[7] <> fail then
+    if input_data[7] <> fail then
         
         ## a presentation of the defining linear relations is part of the data tables
         relations := input_data[7];
@@ -772,7 +781,7 @@ InstallMethod( AlgebroidFromDataTables,
         
     end );
     
-    if Length( input_data ) >= 6 and input_data[6] <> fail then
+    if input_data[6] <> fail then
         SetIsAdmissibleAlgebroid( A, input_data[6] );
     fi;
     
@@ -1379,7 +1388,7 @@ InstallMethod( OppositeOfObjectFiniteCategory,
         is_admissible := CategoryDatum( A )[6];
     fi;
     
-    if Length( CategoryDatum( A ) ) >= 7 and CategoryDatum( A )[7] <> fail then
+    if CategoryDatum( A )[7] <> fail then
         ## passing to the opposite category swaps sources and targets and reverses the words
         relations := List( CategoryDatum( A )[7], r -> NTuple( 4, r[2], r[1], r[3], List( r[4], word -> Reversed( word ) ) ) );
     else
@@ -1425,7 +1434,7 @@ InstallMethodWithCache( TensorProductOfAlgebroids,
     q1 := UnderlyingQuiver( A_1 );
     q2 := UnderlyingQuiver( A_2 );
     
-    data_tables := NTuple( 6,
+    data_tables := NTuple( 7,
         ring,
         ## quiver
         TensorProductOfFinQuivers( q1, q2 ),
@@ -1510,6 +1519,10 @@ InstallMethodWithCache( TensorProductOfAlgebroids,
                                                 IdentityMat( HomomorphismStructureOnObjectsRanks( A_2 )[q][p], ring ),
                                                 HomomorphismStructureOnObjectsRanks( A_2 )[q][p] ) ) ) ) ] ) ) ) ),
         
+        ## is_admissible
+        fail,
+        
+        ## defining_linear_relations
         fail );
     
     labels_of_bases_elements := LazyHList( [ 1 .. NumberOfObjects( q1 ) * NumberOfObjects( q2 ) ],

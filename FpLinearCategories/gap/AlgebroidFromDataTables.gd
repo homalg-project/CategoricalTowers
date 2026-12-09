@@ -54,8 +54,9 @@ DeclareCategory( "IsMorphismInFpAlgebroidFromDataTables",
 ####################################
 
 #! @Description
-#!  Construct an enriched algebroid $A$ out of the <A>data_tables</A> consisting of $7$ entries,
-#!  where the last two entries are optional.
+#!  Construct an enriched algebroid $A$ out of the <A>data_tables</A> consisting of $7$ entries.
+#!  The last two entries may be omitted, in which case the constructor sets them to <C>fail</C>,
+#!  so <C>CategoryDatum</C> of the resulting algebroid always consists of $7$ entries.
 #!  The idea behind the data tables is the following:
 #!  each external hom of $A$ is a free $k$-module with a chosen basis,
 #!  a morphism in $A$ is stored as the list of its coefficients with respect to this basis
@@ -186,6 +187,7 @@ DeclareOperation( "QuotientCategory",
 
 #! @Description
 #!  The data tables used to define $A$.
+#!  They always consist of $7$ entries, see <C>AlgebroidFromDataTables</C>.
 #! @Arguments A
 #! @Returns a record
 DeclareAttribute( "CategoryDatum",

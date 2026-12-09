@@ -205,6 +205,12 @@ Perform( SetOfDefiningLinearRelations( A_fail ), Display );
 #! [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ]
 SetOfDefiningLinearRelations( OppositeOfObjectFiniteCategory( A ) );
 #! [ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ] ]
+A_5 := AlgebroidFromDataTables( data_tables{[ 1 .. 5 ]} );;
+CategoryDatum( A_5 ){[ 6, 7 ]};
+#! [ fail, fail ]
+OppositeOfObjectFiniteCategory( A_5 );
+#! Q-algebroid( {0,1,2,3}[a:1→0,b:3→1,c:2→0,d:3→2,e:3→3] ) defined by
+#! 4 objects and 5 generating morphisms
 AA := TensorProductOfAlgebroids( A, A );
 #! Q-algebroid( {0⊗0,0⊗1,0⊗2,..,3⊗1,3⊗2,3⊗3}[0⊗a:0⊗0→0⊗1,0⊗b:0⊗1→0⊗3,
 #! 0⊗c:0⊗0→0⊗2,..,e⊗1:3⊗1→3⊗1,e⊗2:3⊗2→3⊗2,e⊗3:3⊗3→3⊗3] ) defined
