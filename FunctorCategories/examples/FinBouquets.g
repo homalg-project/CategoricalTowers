@@ -1,10 +1,10 @@
 #! @BeginChunk FinBouquets
 
-LoadPackage( "FunctorCategories" );
-
 #! In the following we construct the category of finite bouquets (or finite multisets or finite maps):
 
 #! @Example
+LoadPackage( "FunctorCategories", false );
+#! true
 FinBouquets;
 #! FinBouquets
 C := UnderlyingCategory( FinBouquets );

@@ -1,4 +1,4 @@
-LoadPackage( "FunctorCategories" );
+LoadPackage( "FunctorCategories", false );
 
 k := HomalgFieldOfRationals( );
 

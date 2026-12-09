@@ -1,7 +1,7 @@
 #! @BeginChunk FreeElementaryToposOnOneObject
 
 #! @Example
-LoadPackage( "FunctorCategories" );
+LoadPackage( "FunctorCategories", false );
 #! true
 SkeletalFinBool := Opposite( SkeletalFinSets );
 #! Opposite( SkeletalFinSets )

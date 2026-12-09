@@ -9,9 +9,9 @@
 #       d     y
 #
 
-LoadPackage( "FunctorCategories" );
-
 #! @Example
+LoadPackage( "FunctorCategories", false );
+#! true
 q := RightQuiver( "q(4)[x:1->1,a:1->2,b:2->4,c:1->3,d:3->4,y:4->4]" );
 #! q(4)[x:1->1,a:1->2,b:2->4,c:1->3,d:3->4,y:4->4]
 F := FreeCategory( q );

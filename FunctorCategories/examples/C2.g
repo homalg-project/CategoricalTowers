@@ -1,10 +1,10 @@
 #! @Chunk C2
 
-LoadPackage( "FunctorCategories" );
-
 #! The reflexive completion of the one object category $C_2$ has four isomorphism classes of objects:
 
 #! @Example
+LoadPackage( "FunctorCategories", false );
+#! true
 q := RightQuiver( "q(1)[a:1->1]" );
 #! q(1)[a:1->1]
 C2 := Category( q, [ [ q.a^2, q.1 ] ] );

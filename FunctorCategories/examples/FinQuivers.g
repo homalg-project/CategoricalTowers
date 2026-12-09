@@ -1,10 +1,10 @@
 #! @BeginChunk FinQuivers
 
-LoadPackage( "FunctorCategories" );
-
 #! In the following we construct the category of finite quivers:
 
 #! @Example
+LoadPackage( "FunctorCategories", false );
+#! true
 FinQuivers;
 #! FinQuivers
 V := FinQuivers.V;

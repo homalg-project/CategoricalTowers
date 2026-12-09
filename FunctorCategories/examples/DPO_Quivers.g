@@ -1,11 +1,11 @@
 #! @BeginChunk DPO_Quivers
 
-LoadPackage( "FunctorCategories" );
-
 #! We compute the double-pushout rewriting of a quiver $G$,
 #! given rewriting span $l, r$ and the matching $m: L \rightarrow G$:
 
 #! @Example
+LoadPackage( "FunctorCategories", false );
+#! true
 L := CreateQuiver( 3, [ 1,0,  2,0,  2,2 ] );
 #! <An object in FinQuivers>
 R := CreateQuiver( 4, [ 0,1,  2,0,  0,3 ] );

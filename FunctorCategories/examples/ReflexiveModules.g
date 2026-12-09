@@ -1,8 +1,8 @@
 #! @Chunk ReflexiveModules
 
-LoadPackage( "FunctorCategories" );
-
 #! @Example
+LoadPackage( "FunctorCategories", false );
+#! true
 q := RightQuiver( "q(1)[t:1->1]" );
 #! q(1)[t:1->1]
 F := FreeCategory( q );

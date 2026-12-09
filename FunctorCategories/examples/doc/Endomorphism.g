@@ -1,11 +1,11 @@
 #! @Chunk Endomorphism
 
-LoadPackage( "FunctorCategories" );
-
 #! To illustrate our implementation of the category of functors, we consider the following example.
 #! First, create a quiver $q$ with one vertex 1 and one edge $t$.
 
 #! @Example
+LoadPackage( "FunctorCategories" );
+#! true
 q := RightQuiver( "q(1)[t:1->1]" );
 #! q(1)[t:1->1]
 # @drop_example_in_Julia
