@@ -12,7 +12,7 @@ UC := FiniteStrictCoproductCompletion(
 #! FiniteStrictCoproductCompletion(
 #! PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) )
 P := UC.P;
-#! <An object in FiniteStrictCoproductCompletion(
+#! <A projective object in FiniteStrictCoproductCompletion(
 #!  PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) )>
 Display( P );
 #! [ 1, [ <(P)> ] ]
@@ -20,7 +20,7 @@ Display( P );
 #! An object in FiniteStrictCoproductCompletion(
 #! PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) ) given by the above data
 L := UC.L;
-#! <An object in FiniteStrictCoproductCompletion(
+#! <A projective object in FiniteStrictCoproductCompletion(
 #!  PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) )>
 Display( L );
 #! [ 1, [ <(L)> ] ]

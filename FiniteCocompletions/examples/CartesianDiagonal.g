@@ -18,7 +18,7 @@ ModelingCategory( PC );
 #! Opposite( FiniteStrictCoproductCompletion( Opposite(
 #! PathCategory( FinQuiver( "Q(a)[]" ) ) ) ) )
 a := PC.a;
-#! <An object in
+#! <An injective object in
 #!  FiniteStrictProductCompletion( PathCategory( FinQuiver( "Q(a)[]" ) ) )>
 aa := DirectProduct( a, a );
 #! <An object in

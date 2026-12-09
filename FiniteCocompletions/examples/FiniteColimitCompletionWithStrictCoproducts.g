@@ -41,10 +41,10 @@ MissingOperationsForConstructivenessOfCategory( C_hat, "IsFiniteCocompleteCatego
 #!   "UniversalMorphismFromCoequalizerOfIdentityAndAutomorphisms",
 #!   "UniversalMorphismFromCoequalizer" ]
 P := C_hat.P;
-#! <A projective object in FiniteColimitCompletionWithStrictCoproducts(
+#! <An object in FiniteColimitCompletionWithStrictCoproducts(
 #!  PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) )>
 L := C_hat.L;
-#! <A projective object in FiniteColimitCompletionWithStrictCoproducts(
+#! <An object in FiniteColimitCompletionWithStrictCoproducts(
 #!  PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) )>
 b := C_hat.b;
 #! <A morphism in FiniteColimitCompletionWithStrictCoproducts(

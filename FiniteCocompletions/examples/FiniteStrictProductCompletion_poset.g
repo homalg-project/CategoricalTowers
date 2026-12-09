@@ -39,7 +39,7 @@ Lhat_objs := SetOfObjects( Lhat );; Length( Lhat_objs );
 #! 6
 M := Lhat.M;
 #! An object in the poset given by: \
-#! <An object in FiniteStrictProductCompletion( PosetOfCategory( \
+#! <An injective object in FiniteStrictProductCompletion( PosetOfCategory( \
 #! PathCategory( FinQuiver( "q(M,A,B,J)[a:M→A,b:M→B,i:A→J,j:B→J]" ) ) ) )>
 A := Lhat.A;;
 B := Lhat.B;;

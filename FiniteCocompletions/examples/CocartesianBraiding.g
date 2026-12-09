@@ -15,10 +15,10 @@ SetName( C.a, "C.a" ); SetName( C.b, "C.b" );
 UC := FiniteStrictCoproductCompletion( C );
 #! FiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b)[]" ) ) )
 a := UC.a;
-#! <An object in
+#! <A projective object in
 #!  FiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b)[]" ) ) )>
 b := UC.b;
-#! <An object in
+#! <A projective object in
 #!  FiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b)[]" ) ) )>
 ab := Coproduct( a, b );
 #! <An object in

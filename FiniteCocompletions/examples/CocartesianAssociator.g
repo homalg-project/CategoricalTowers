@@ -14,13 +14,13 @@ C := FreeCategory( Q );
 UC := FiniteStrictCoproductCompletion( C );
 #! FiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b,c)[]" ) ) )
 a := UC.a;
-#! <An object in
+#! <A projective object in
 #!  FiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b,c)[]" ) ) )>
 b := UC.b;
-#! <An object in
+#! <A projective object in
 #!  FiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b,c)[]" ) ) )>
 c := UC.c;
-#! <An object in
+#! <A projective object in
 #!  FiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b,c)[]" ) ) )>
 ab_c := Coproduct( Coproduct( a, b ), c );
 #! <An object in

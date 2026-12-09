@@ -53,18 +53,19 @@ InstallMethod( \/,
         [ IsString, IsFreydCategory ],
         
   function( name, Freyd )
-    local C, Y, Yc;
+    local C, Y, c, Yc;
     
     C := UnderlyingCategory( Freyd );
     
     Y := EmbeddingOfUnderlyingCategory( Freyd );
     
-    Yc := Y( C.(name) );
+    c := C.(name);
+    
+    Yc := Y( c );
     
     if IsFreydCategoryObject( Yc ) then
         
-        #TODO: is this true?
-        #SetIsProjective( Yc, true );
+        SetIsProjective( Yc, true );
         
     elif IsFreydCategoryMorphism( Yc ) then
         
@@ -72,22 +73,24 @@ InstallMethod( \/,
             IsMonomorphism( Yc );
         fi;
         
-        if CanCompute( Freyd, "IsSplitMonomorphism" ) then
-            IsSplitMonomorphism( Yc );
-        fi;
-        
         if CanCompute( Freyd, "IsEpimorphism" ) then
             IsEpimorphism( Yc );
         fi;
         
-        if CanCompute( Freyd, "IsSplitEpimorphism" ) then
-            IsSplitEpimorphism( Yc );
+        ## split mono/epi are preserved by any functor and reflected by fully faithful functors
+        
+        if CanCompute( C, "IsSplitMonomorphism" ) then
+            SetIsSplitMonomorphism( Yc, IsSplitMonomorphism( c ) );
+        fi;
+        
+        if CanCompute( C, "IsSplitEpimorphism" ) then
+            SetIsSplitEpimorphism( Yc, IsSplitEpimorphism( c ) );
         fi;
         
         ## IsIsomorphism = IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if CanCompute( Freyd, "IsIsomorphism" ) then
-            IsIsomorphism( Yc );
+        ## we add this here in case the logic is deactivated:
+        if CanCompute( C, "IsIsomorphism" ) then
+            SetIsIsomorphism( Yc, IsIsomorphism( c ) );
         fi;
         
     else

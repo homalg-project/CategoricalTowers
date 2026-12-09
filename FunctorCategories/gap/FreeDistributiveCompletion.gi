@@ -93,41 +93,41 @@ InstallOtherMethod( \/,
         [ IsString, IsFreeDistributiveCompletion ],
         
   function( name, free_distributive_completion )
-    local F, Y, Yc;
+    local C, Y, c, Yc;
     
-    F := UnderlyingCategory( free_distributive_completion );
+    C := UnderlyingCategory( free_distributive_completion );
     
     Y := EmbeddingOfUnderlyingCategory( free_distributive_completion );
     
-    Yc := CallFuncListAtRuntime( ApplyFunctor, [ Y,  F.(name) ] );
+    c := C.(name);
     
-    if IsObjectInFreeDistributiveCompletion( Yc ) then
+    Yc := CallFuncListAtRuntime( ApplyFunctor, [ Y, c ] );
+    
+    if IsMorphismInFreeDistributiveCompletion( Yc ) then
         
-        SetIsProjective( Yc, true );
+        if CanCompute( free_distributive_completion, "IsMonomorphism" ) then
+            IsMonomorphism( Yc );
+        fi;
         
-    elif IsMorphismInFreeDistributiveCompletion( Yc ) then
+        if CanCompute( free_distributive_completion, "IsEpimorphism" ) then
+            IsEpimorphism( Yc );
+        fi;
         
-        #if CanCompute( free_distributive_completion, "IsMonomorphism" ) then
-        #    IsMonomorphism( Yc );
-        #fi;
+        ## split mono/epi are preserved by any functor and reflected by fully faithful functors
         
-        #if CanCompute( free_distributive_completion, "IsSplitMonomorphism" ) then
-        #    IsSplitMonomorphism( Yc );
-        #fi;
+        if CanCompute( C, "IsSplitMonomorphism" ) then
+            SetIsSplitMonomorphism( Yc, IsSplitMonomorphism( c ) );
+        fi;
         
-        #if CanCompute( free_distributive_completion, "IsEpimorphism" ) then
-        #    IsEpimorphism( Yc );
-        #fi;
-        
-        #if CanCompute( free_distributive_completion, "IsSplitEpimorphism" ) then
-        #    IsSplitEpimorphism( Yc );
-        #fi;
+        if CanCompute( C, "IsSplitEpimorphism" ) then
+            SetIsSplitEpimorphism( Yc, IsSplitEpimorphism( c ) );
+        fi;
         
         ## IsIsomorphism = IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        #if CanCompute( free_distributive_completion, "IsIsomorphism" ) then
-        #    IsIsomorphism( Yc );
-        #fi;
+        ## we add this here in case the logic is deactivated:
+        if CanCompute( C, "IsIsomorphism" ) then
+            SetIsIsomorphism( Yc, IsIsomorphism( c ) );
+        fi;
         
     fi;
     

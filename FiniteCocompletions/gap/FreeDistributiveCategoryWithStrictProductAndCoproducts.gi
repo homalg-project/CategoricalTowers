@@ -93,20 +93,17 @@ InstallMethod( \/,
         [ IsString, IsFreeDistributiveCategoryWithStrictProductAndCoproducts ],
         
   function( name, DC )
-    local C, Y, Yc;
+    local C, Y, c, Yc;
     
     C := UnderlyingCategory( DC );
     
     Y := EmbeddingOfUnderlyingCategory( DC );
     
-    Yc := Y( C.(name) );
+    c := C.(name);
     
-    if IsObjectInFiniteStrictCoproductCompletion( Yc ) then
-
-        #TODO: is this true?
-        #SetIsProjective( Yc, true );
-        
-    elif IsMorphismInFiniteStrictCoproductCompletion( Yc ) then
+    Yc := Y( c );
+    
+    if IsMorphismInFiniteStrictCoproductCompletion( Yc ) then
         
         if CanCompute( DC, "IsMonomorphism" ) then
             IsMonomorphism( Yc );

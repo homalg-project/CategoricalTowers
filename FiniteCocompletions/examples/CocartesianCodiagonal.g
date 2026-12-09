@@ -15,7 +15,7 @@ SetName( C.a, "C.a" );
 UC := FiniteStrictCoproductCompletion( C );
 #! FiniteStrictCoproductCompletion( PathCategory( FinQuiver( "Q(a)[]" ) ) )
 a := UC.a;
-#! <An object in
+#! <A projective object in
 #!  FiniteStrictCoproductCompletion( PathCategory( FinQuiver( "Q(a)[]" ) ) )>
 aa := Coproduct( a, a );
 #! <An object in

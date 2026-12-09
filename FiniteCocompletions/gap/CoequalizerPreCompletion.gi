@@ -413,44 +413,15 @@ InstallMethod( \/,
         [ IsString, IsCoequalizerPreCompletion ],
         
   function( name, Coeq )
-    local C, Y, Yc;
+    local C, Y, c, Yc;
     
     C := UnderlyingCategory( Coeq );
     
     Y := EmbeddingOfUnderlyingCategory( Coeq );
     
-    Yc := Y( C.(name) );
+    c := C.(name);
     
-    if IsObjectInCoequalizerPreCompletion( Yc ) then
-        
-        #TODO: is this true?
-        #SetIsProjective( Yc, true );
-        
-    elif IsMorphismInCoequalizerPreCompletion( Yc ) then
-        
-        if CanCompute( Coeq, "IsMonomorphism" ) then
-            IsMonomorphism( Yc );
-        fi;
-        
-        if CanCompute( Coeq, "IsSplitMonomorphism" ) then
-            IsSplitMonomorphism( Yc );
-        fi;
-        
-        if CanCompute( Coeq, "IsEpimorphism" ) then
-            IsEpimorphism( Yc );
-        fi;
-        
-        if CanCompute( Coeq, "IsSplitEpimorphism" ) then
-            IsSplitEpimorphism( Yc );
-        fi;
-        
-        ## IsIsomorphism = IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if CanCompute( Coeq, "IsIsomorphism" ) then
-            IsIsomorphism( Yc );
-        fi;
-        
-    fi;
+    Yc := CallFuncListAtRuntime( ApplyFunctor, [ Y, c ] );
     
     return Yc;
     

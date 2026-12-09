@@ -227,43 +227,19 @@ InstallMethod( \/,
         [ IsString, IsFiniteColimitCompletionWithStrictCoproducts ],
         
   function( name, C_hat )
-    local C, Yc;
+    local C, c, Yc;
     
     C := UnderlyingCategory( C_hat );
     
-    Yc := C.(name);
+    c := C.(name);
     
-    if IsCapCategoryObject( Yc ) then
+    if IsCapCategoryObject( c ) then
         
-        Yc := AsColimitCompletionObject( C_hat, Yc );
+        Yc := AsColimitCompletionObject( C_hat, c );
         
-        SetIsProjective( Yc, true );
+    elif IsCapCategoryMorphism( c ) then
         
-    elif IsCapCategoryMorphism( Yc ) then
-        
-        Yc := AsColimitCompletionMorphism( C_hat, Yc );
-        
-        if CanCompute( C_hat, "IsMonomorphism" ) then
-            IsMonomorphism( Yc );
-        fi;
-        
-        if CanCompute( C_hat, "IsSplitMonomorphism" ) then
-            IsSplitMonomorphism( Yc );
-        fi;
-        
-        if CanCompute( C_hat, "IsEpimorphism" ) then
-            IsEpimorphism( Yc );
-        fi;
-        
-        if CanCompute( C_hat, "IsSplitEpimorphism" ) then
-            IsSplitEpimorphism( Yc );
-        fi;
-        
-        ## IsIsomorphism = IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if CanCompute( C_hat, "IsIsomorphism" ) then
-            IsIsomorphism( Yc );
-        fi;
+        Yc := AsColimitCompletionMorphism( C_hat, c );
         
     fi;
     

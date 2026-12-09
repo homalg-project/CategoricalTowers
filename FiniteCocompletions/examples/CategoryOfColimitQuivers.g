@@ -12,7 +12,7 @@ ColimitQuiversC := CategoryOfColimitQuivers(
 #! CategoryOfColimitQuivers(
 #! PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) )
 P := ColimitQuiversC.P;
-#! <A projective object in CategoryOfColimitQuivers(
+#! <An object in CategoryOfColimitQuivers(
 #!  PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) )>
 Display( P );
 #! [ [ <(P)> ], [  ] ]
@@ -20,7 +20,7 @@ Display( P );
 #! An object in CategoryOfColimitQuivers(
 #! PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) ) given by the above data
 L := ColimitQuiversC.L;
-#! <A projective object in CategoryOfColimitQuivers(
+#! <An object in CategoryOfColimitQuivers(
 #!  PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) )>
 Display( L );
 #! [ [ <(L)> ], [  ] ]
@@ -28,7 +28,7 @@ Display( L );
 #! An object in CategoryOfColimitQuivers(
 #! PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) ) given by the above data
 b := ColimitQuiversC.b;
-#! <A monomorphism in CategoryOfColimitQuivers(
+#! <A morphism in CategoryOfColimitQuivers(
 #!  PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) )>
 Display( b );
 #! Source: [ [ <(P)> ], [  ] ]
