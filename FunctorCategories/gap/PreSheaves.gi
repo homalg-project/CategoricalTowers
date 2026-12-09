@@ -1118,7 +1118,7 @@ InstallGlobalFunction( ADD_ADMISSIBLE_ALGEBROID_STRUCTURE_TO_PRESHEAF_CATEGORY,
                 if IsEqualToIdentityMorphism( b ) then
                   return [];
                 else
-                  return List( DecompositionOfMorphismInAlgebroid( b )[1][2], g -> SafeUniquePosition( SetOfGeneratingMorphisms( B ), g ) );
+                  return 1 + DecompositionOfMorphismInFinitelyGeneratedLinearCategory( B, b )[2][1];
                 fi;
               end ) ) );
     
@@ -3071,194 +3071,62 @@ InstallMethod( UnderlyingCapTwoCategoryCell,
 end );
 
 ##
-#= comment for Julia (requires Algebroids)
-if IsPackageMarkedForLoading( "Algebroids", ">= 2026.07-04" ) then
-
-InstallMethodForCompilerForCAP( ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToMorphism,
-        "for a finitely presented category defined by a quiver algebra, a presheaf category of it, an object in it, and a CAP morphism",
-        [ IsFpCategoryDefinedByQuiverAlgebra, IsPreSheafCategoryOfFpEnrichedCategory, IsObjectInPreSheafCategoryOfFpEnrichedCategory, IsCapCategoryMorphism ],
-        
-  function ( B, PSh, F, morB )
-    local D, pos, F_datum;
-    
-    D := Target( PSh );
-    
-    pos := Position( SetOfGeneratingMorphisms( B ), morB );
-    
-    if IsInt( pos ) then
-        return ValuesOfPreSheaf( F )[2][pos];
-    elif IsEqualToIdentityMorphism( B, morB ) then
-        return IdentityMorphism( D,
-                       ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToObject( PSh, F, Source( morB ) ) );
-    fi;
-    
-    F_datum := ObjectDatum( PSh, F );
-    
-    return PostComposeList( D,
-                   F_datum[1][VertexIndex( UnderlyingVertex( Target( morB ) ) )],
-                   ListOfValues( F_datum[2] ){1 + DecompositionIndicesOfMorphism( B, morB )},
-                   F_datum[1][VertexIndex( UnderlyingVertex( Source( morB ) ) )] );
-    
-end );
-
-fi; # IsPackageMarkedForLoading( "Algebroids", ">= 2026.07-04" )
-# =#
-
-##
-#= comment for Julia (requires Algebroids)
-if IsPackageMarkedForLoading( "Algebroids", ">= 2026.07-04" ) then
-
-InstallMethodForCompilerForCAP( ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToMorphism,
-        "for an algebroid defined by a quiver algebra, a presheaf category of it, an object in it, and a CAP morphism",
-        [ IsFpAlgebroidDefinedByQuiverAlgebra, IsPreSheafCategoryOfFpEnrichedCategory, IsObjectInPreSheafCategoryOfFpEnrichedCategory, IsCapCategoryMorphism ],
-        
-  function ( B, PSh, F, morB )
-    local D, pos, B_op, morB_op;
-    
-    D := Target( PSh );
-    
-    pos := Position( SetOfGeneratingMorphisms( B ), morB );
-    
-    if IsInt( pos ) then
-        return ValuesOfPreSheaf( F )[2][pos];
-    elif IsEqualToIdentityMorphism( B, morB ) then
-        return IdentityMorphism( D,
-                       ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToObject( PSh, F, Source( morB ) ) );
-    fi;
-    
-    B_op := OppositeOfSource( PSh );
-    
-    morB_op := MorphismConstructor( B_op,
-                       SetOfObjects( B_op )[VertexIndex( UnderlyingVertex( Target( morB ) ) )],
-                       OppositeAlgebraElement( UnderlyingQuiverAlgebraElement( morB ) ),
-                       SetOfObjects( B_op )[VertexIndex( UnderlyingVertex( Source( morB ) ) )] );
-    
-    return FunctorMorphismOperation( UnderlyingCapTwoCategoryCell( PSh, F ) )(
-                   ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToObject( PSh, F, Target( morB ) ),
-                   morB_op,
-                   ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToObject( PSh, F, Source( morB ) ) );
-    
-end );
-
-fi; # IsPackageMarkedForLoading( "Algebroids", ">= 2026.07-04" )
-# =#
-
-##
-InstallMethodForCompilerForCAP( ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToMorphism,
-        "for a category from data tables, a presheaf category of it, an object in it, and a CAP morphism",
-        [ IsCategoryFromDataTables, IsPreSheafCategoryOfFpEnrichedCategory, IsObjectInPreSheafCategoryOfFpEnrichedCategory, IsCapCategoryMorphism ],
-        
-  function ( B, PSh, F, morB )
-    local D, pos, F_datum;
-    
-    D := Target( PSh );
-    
-    pos := Position( SetOfGeneratingMorphisms( B ), morB );
-    
-    if IsInt( pos ) then
-        return ValuesOfPreSheaf( F )[2][pos];
-    elif IsEqualToIdentityMorphism( B, morB ) then
-        return IdentityMorphism( D,
-                       ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToObject( PSh, F, Source( morB ) ) );
-    fi;
-    
-    F_datum := ObjectDatum( PSh, F );
-    
-    return PostComposeList( D,
-                   F_datum[1][1 + IndexOfObject( Target( morB ) )],
-                   F_datum[2]{1 + DecompositionIndicesOfMorphism( B, morB )},
-                   F_datum[1][1 + IndexOfObject( Source( morB ) )] );
-    
-end );
-
-##
-InstallMethodForCompilerForCAP( ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToMorphism,
-        "for an algebroid from data tables, a presheaf category of it, an object in it, and a CAP morphism",
-        [ IsFpAlgebroidFromDataTables, IsPreSheafCategoryOfFpEnrichedCategory, IsObjectInPreSheafCategoryOfFpEnrichedCategory, IsCapCategoryMorphism ],
-        
-  function ( B, PSh, F, morB )
-    local D, pos, B_op, morB_op, U;
-    
-    D := Target( PSh );
-    
-    pos := Position( SetOfGeneratingMorphisms( B ), morB );
-    
-    if IsInt( pos ) then
-        return ValuesOfPreSheaf( F )[2][pos];
-    elif IsEqualToIdentityMorphism( B, morB ) then
-        return IdentityMorphism( D,
-                       ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToObject( PSh, F, Source( morB ) ) );
-    fi;
-    
-    B_op := OppositeOfSource( PSh );
-    
-    morB_op := MorphismConstructor( B_op,
-                       SetOfObjects( B_op )[ObjectIndex( Target( morB ) )],
-                       CoefficientsList( morB ),
-                       SetOfObjects( B_op )[ObjectIndex( Source( morB ) )] );
-    
-    U := UnderlyingCapTwoCategoryCell( PSh, F );
-    
-    return CallFuncListAtRuntime( FunctorMorphismOperation( U ),
-                  [ ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToObject( PSh, F, Target( morB ) ),
-                    morB_op,
-                    ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToObject( PSh, F, Source( morB ) ) ] );
-    
-end );
-
-##
 InstallMethod( ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToMorphism,
-        "for a CAP category, a presheaf category of it, an object in it, and a CAP morphism",
-        [ IsCapCategory, IsPreSheafCategoryOfFpEnrichedCategory, IsObjectInPreSheafCategoryOfFpEnrichedCategory, IsCapCategoryMorphism ],
-        
-  function ( B, PSh, F, morB )
-    local D, pos, B_op, morB_op;
-    
-    D := Target( PSh );
-    
-    pos := Position( SetOfGeneratingMorphisms( B ), morB );
-    
-    if IsInt( pos ) then
-        return ValuesOfPreSheaf( F )[2][pos];
-    elif IsEqualToIdentityMorphism( B, morB ) then
-        return IdentityMorphism( D,
-                       ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToObject( PSh, F, Source( morB ) ) );
-    fi;
-    
-    B_op := OppositeOfSource( PSh );
-    
-    if WasCreatedAsOppositeCategory( B ) then
-        
-        morB_op := MorphismConstructor( B_op,
-                           SetOfObjects( B_op )[SafeUniquePositionProperty( SetOfObjects( B ), obj -> IsEqualForObjects( B, obj, Target( morB ) ) )],
-                           MorphismDatum( B_op, MorphismDatum( B, morB ) ),
-                           SetOfObjects( B_op )[SafeUniquePositionProperty( SetOfObjects( B ), obj -> IsEqualForObjects( B, obj, Source( morB ) ) )] );
-        
-    else
-        
-        morB_op := MorphismConstructor( B_op,
-                           SetOfObjects( B_op )[SafeUniquePositionProperty( SetOfObjects( B ), obj -> IsEqualForObjects( B, obj, Target( morB ) ) )],
-                           morB,
-                           SetOfObjects( B_op )[SafeUniquePositionProperty( SetOfObjects( B ), obj -> IsEqualForObjects( B, obj, Source( morB ) ) )] );
-        
-    fi;
-    
-    return CallFuncListAtRuntime(
-                FunctorMorphismOperation( UnderlyingCapTwoCategoryCell( PSh, F ) ),
-                [ ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToObject( PSh, F, Target( morB ) ),
-                  morB_op,
-                  ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToObject( PSh, F, Source( morB ) ) ] );
-    
-end );
-
-##
-InstallMethodForCompilerForCAP( ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToMorphism,
         "for a presheaf category, an object in it, and a CAP morphism",
         [ IsPreSheafCategoryOfFpEnrichedCategory, IsObjectInPreSheafCategoryOfFpEnrichedCategory, IsCapCategoryMorphism ],
         
   function ( PSh, F, morB )
+    local B, D, pos, values, F_source, F_target, value_on_word, linear_combination;
     
-    return ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToMorphism( Source( PSh ), PSh, F, morB );
+    B := Source( PSh );
+    D := Target( PSh );
+    
+    pos := Position( SetOfGeneratingMorphisms( B ), morB );
+    
+    if IsInt( pos ) then
+        return ValuesOfPreSheaf( F )[2][pos];
+    elif IsEqualToIdentityMorphism( B, morB ) then
+        return IdentityMorphism( D,
+                       ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToObject( PSh, F, Source( morB ) ) );
+    fi;
+    
+    values := ValuesOfPreSheaf( F );
+    
+    F_source := ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToObject( PSh, F, Source( morB ) );
+    F_target := ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToObject( PSh, F, Target( morB ) );
+    
+    ## F is contravariant, and the empty word is mapped to the identity morphism
+    value_on_word :=
+      function ( word )
+        
+        return PostComposeList( D,
+                       F_target,
+                       List( word, i -> values[2][1 + i] ),
+                       F_source );
+        
+    end;
+    
+    if CanCompute( B, "DecompositionOfMorphismInFinitelyGeneratedCategory" ) then
+        
+        return value_on_word( DecompositionOfMorphismInFinitelyGeneratedCategory( B, morB ) );
+        
+    elif CanCompute( B, "DecompositionOfMorphismInFinitelyGeneratedLinearCategory" ) and
+         CanCompute( D, "LinearCombinationOfMorphisms" ) then
+        
+        linear_combination := DecompositionOfMorphismInFinitelyGeneratedLinearCategory( B, morB );
+        
+        ## the empty linear combination is mapped to the zero morphism
+        return LinearCombinationOfMorphisms( D,
+                       F_target,
+                       linear_combination[1],
+                       List( linear_combination[2], value_on_word ),
+                       F_source );
+        
+    fi;
+    
+    Error( "cannot apply the presheaf `F` to the morphism `morB`, which is neither a generating morphism nor an identity morphism: ",
+           "either `DecompositionOfMorphismInFinitelyGeneratedCategory` must be computable in the source category of `PSh`, or ",
+           "`DecompositionOfMorphismInFinitelyGeneratedLinearCategory` must be computable in the source category and `LinearCombinationOfMorphisms` in the target category of `PSh`\n" );
     
 end );
 

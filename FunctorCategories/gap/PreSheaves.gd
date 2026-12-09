@@ -238,8 +238,14 @@ end );
 DeclareOperation( "ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToMorphism",
         [ IsPreSheafCategoryOfFpEnrichedCategory, IsObjectInPreSheafCategoryOfFpEnrichedCategory, IsCapCategoryMorphism ] );
 
-DeclareOperation( "ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToMorphism",
-        [ IsCapCategory, IsPreSheafCategoryOfFpEnrichedCategory, IsObjectInPreSheafCategoryOfFpEnrichedCategory, IsCapCategoryMorphism ] );
+CapJitAddTypeSignature( "ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToMorphism", [ IsPreSheafCategoryOfFpEnrichedCategory, IsObjectInPreSheafCategoryOfFpEnrichedCategory, IsCapCategoryMorphism ], function ( input_types )
+    
+    Assert( 0, input_types[2].category = input_types[1].category );
+    Assert( 0, input_types[3].category = Source( input_types[1].category ) );
+    
+    return CapJitDataTypeOfMorphismOfCategory( Target( input_types[1].category ) );
+    
+end );
 
 #! @Description
 #!  Apply the presheaf <A>F</A> to the morphism <A>mor</A> which is either a generating morphism or an identity morphism.
