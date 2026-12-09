@@ -1062,9 +1062,9 @@ InstallGlobalFunction( INSTALL_DOT_METHOD,
     InstallMethod( \.,
             [ category_filter, IsPosInt ],
       
-      function ( C, string_as_int )
+      function ( cat, string_as_int )
         
-        return NameRNam( string_as_int ) / C;
+        return NameRNam( string_as_int ) / cat;
         
     end );
     
@@ -1075,29 +1075,29 @@ InstallMethod( \.,
         "for an opposite category and a positive integer",
         [ IsCapCategory and WasCreatedAsOppositeCategory, IsPosInt ],
         
-  function( C_op, string_as_int )
-    local name, C, c;
+  function( op_cat, string_as_int )
+    local name, cat, c;
     
     name := NameRNam( string_as_int );
     
-    C := OppositeCategory( C_op );
+    cat := OppositeCategory( op_cat );
     
-    c := C.(name);
+    c := cat.(name);
     
-    if IsCapCategoryObject( c ) and IsIdenticalObj( CapCategory( c ), C ) then
+    if IsCapCategoryObject( c ) and IsIdenticalObj( CapCategory( c ), cat ) then
         
-        return ObjectConstructor( C_op, c );
+        return ObjectConstructor( op_cat, c );
         
-    elif IsCapCategoryMorphism( c ) and IsIdenticalObj( CapCategory( c ), C ) then
+    elif IsCapCategoryMorphism( c ) and IsIdenticalObj( CapCategory( c ), cat ) then
         
-        return MorphismConstructor( C_op,
-                       ObjectConstructor( C_op, Target( c ) ),
+        return MorphismConstructor( op_cat,
+                       ObjectConstructor( op_cat, Target( c ) ),
                        c,
-                       ObjectConstructor( C_op, Source( c ) ) );
+                       ObjectConstructor( op_cat, Source( c ) ) );
         
     else
         
-        Error( "`c` is neither an object nor a morphism in the category `C := OppositeCategory( C_op )`\n" );
+        Error( "`c` is neither an object nor a morphism in the category `cat := OppositeCategory( op_cat )`\n" );
         
     fi;
     
