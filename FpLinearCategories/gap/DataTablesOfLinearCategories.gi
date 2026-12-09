@@ -92,7 +92,7 @@ end );
 ##
 BindGlobal( "DATA_TABLES_OF_CATEGORY_FOR_QUOTIENT_CATEGORY_OF_LINEAR_CLOSURE_OF_PATH_CATEGORY_OR_QUOTIENT_OF_PATH_CATEGORY",
   
-  function ( quo_kC, keep_zero_generating_morphisms )
+  function ( quo_kC, keep_zero_objects, keep_zero_generating_morphisms )
     local kC, C, all_objs, support_objs, objs, all_gmors, support_gmors, gmors, q, is_admissible;
     
     if not HasRangeCategoryOfHomomorphismStructure( quo_kC ) then
@@ -106,7 +106,13 @@ BindGlobal( "DATA_TABLES_OF_CATEGORY_FOR_QUOTIENT_CATEGORY_OF_LINEAR_CLOSURE_OF_
     fi;
     
     all_objs := SetOfObjects( quo_kC );
-    support_objs := PositionsProperty( all_objs, o -> not IsZero( o ) );
+    
+    if keep_zero_objects then
+        support_objs := [ 1 .. Length( all_objs ) ];
+    else
+        support_objs := PositionsProperty( all_objs, o -> not IsZero( o ) );
+    fi;
+    
     objs := all_objs{support_objs};
     
     q := UnderlyingQuiver( quo_kC );
@@ -114,7 +120,7 @@ BindGlobal( "DATA_TABLES_OF_CATEGORY_FOR_QUOTIENT_CATEGORY_OF_LINEAR_CLOSURE_OF_
     all_gmors := SetOfGeneratingMorphisms( quo_kC );
     
     if keep_zero_generating_morphisms then
-        ## only the generating morphisms starting or ending at a zero object are removed
+        ## only the generating morphisms starting or ending at a removed object are removed
         support_gmors := Filtered( [ 1 .. Length( all_gmors ) ], j -> IndicesOfSources( q )[j] in support_objs and IndicesOfTargets( q )[j] in support_objs );
     else
         support_gmors := PositionsProperty( all_gmors, m -> not IsZero( m ) );
@@ -163,7 +169,7 @@ end );
 ##
 BindGlobal( "DATA_TABLES_OF_CATEGORY_FOR_QUOTIENT_CATEGORY_OF_ALGEBROID_FROM_DATA_TABLES",
   
-  function ( qA, keep_zero_generating_morphisms )
+  function ( qA, keep_zero_objects, keep_zero_generating_morphisms )
     local A, all_objs, support_objs, objs, all_gmors, support_gmors, gmors, q, is_admissible;
     
     if not HasRangeCategoryOfHomomorphismStructure( qA ) then
@@ -187,7 +193,13 @@ BindGlobal( "DATA_TABLES_OF_CATEGORY_FOR_QUOTIENT_CATEGORY_OF_ALGEBROID_FROM_DAT
     fi;
     
     all_objs := List( SetOfObjects( A ), o -> ObjectConstructor( qA, o ) );
-    support_objs := PositionsProperty( all_objs, o -> not IsZero( o ) );
+    
+    if keep_zero_objects then
+        support_objs := [ 1 .. Length( all_objs ) ];
+    else
+        support_objs := PositionsProperty( all_objs, o -> not IsZero( o ) );
+    fi;
+    
     objs := all_objs{support_objs};
     
     q := UnderlyingQuiver( A );
@@ -195,7 +207,7 @@ BindGlobal( "DATA_TABLES_OF_CATEGORY_FOR_QUOTIENT_CATEGORY_OF_ALGEBROID_FROM_DAT
     all_gmors := List( SetOfGeneratingMorphisms( A ), m -> MorphismConstructor( qA, ObjectConstructor( qA, Source( m ) ), m, ObjectConstructor( qA, Target( m ) ) ) );
     
     if keep_zero_generating_morphisms then
-        ## only the generating morphisms starting or ending at a zero object are removed
+        ## only the generating morphisms starting or ending at a removed object are removed
         support_gmors := Filtered( [ 1 .. Length( all_gmors ) ], j -> IndicesOfSources( q )[j] in support_objs and IndicesOfTargets( q )[j] in support_objs );
     else
         support_gmors := PositionsProperty( all_gmors, m -> not IsZero( m ) );
@@ -241,6 +253,7 @@ InstallMethod( DataTablesOfLinearCategory,
           
   FunctionWithNamedArguments(
   [
+    [ "keep_zero_objects", false ],
     [ "keep_zero_generating_morphisms", false ],
   ],
   function ( CAP_NAMED_ARGUMENTS, kC )
@@ -264,14 +277,14 @@ InstallMethod( DataTablesOfLinearCategory,
         if IsFpAlgebroidFromDataTables( C ) then
             
             return CallFuncListAtRuntime( DATA_TABLES_OF_CATEGORY_FOR_QUOTIENT_CATEGORY_OF_ALGEBROID_FROM_DATA_TABLES,
-                           [ kC, CAP_NAMED_ARGUMENTS.keep_zero_generating_morphisms ] );
+                           [ kC, CAP_NAMED_ARGUMENTS.keep_zero_objects, CAP_NAMED_ARGUMENTS.keep_zero_generating_morphisms ] );
             
         elif IsLinearClosure( C ) then
             
             if IsPathCategory( UnderlyingCategory( C ) ) or IsQuotientOfPathCategory( UnderlyingCategory( C ) ) then
                 
                 return CallFuncListAtRuntime( DATA_TABLES_OF_CATEGORY_FOR_QUOTIENT_CATEGORY_OF_LINEAR_CLOSURE_OF_PATH_CATEGORY_OR_QUOTIENT_OF_PATH_CATEGORY,
-                               [ kC, CAP_NAMED_ARGUMENTS.keep_zero_generating_morphisms ] );
+                               [ kC, CAP_NAMED_ARGUMENTS.keep_zero_objects, CAP_NAMED_ARGUMENTS.keep_zero_generating_morphisms ] );
                 
             fi;
             

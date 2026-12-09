@@ -2492,19 +2492,26 @@ InstallMethod( DataTablesOfLinearCategory,
   
   FunctionWithNamedArguments(
   [
+    [ "keep_zero_objects", false ],
     [ "keep_zero_generating_morphisms", false ],
   ],
   function ( CAP_NAMED_ARGUMENTS, B )
     local all_objs, support_objs, objs, all_gmors, support_gmors, gmors, is_admissible;
     
     all_objs := SetOfObjects( B );
-    support_objs := PositionsProperty( all_objs, o -> not IsZero( o ) );
+    
+    if CAP_NAMED_ARGUMENTS.keep_zero_objects then
+        support_objs := [ 1 .. Length( all_objs ) ];
+    else
+        support_objs := PositionsProperty( all_objs, o -> not IsZero( o ) );
+    fi;
+    
     objs := all_objs{support_objs};
     
     all_gmors := SetOfGeneratingMorphisms( B );
     
     if CAP_NAMED_ARGUMENTS.keep_zero_generating_morphisms then
-        ## only the generating morphisms starting or ending at a zero object are removed
+        ## only the generating morphisms starting or ending at a removed object are removed
         support_gmors := PositionsProperty( all_gmors, m -> Position( objs, Source( m ) ) <> fail and Position( objs, Target( m ) ) <> fail );
     else
         support_gmors := PositionsProperty( all_gmors, m -> not IsZero( m ) );

@@ -50,6 +50,29 @@ Perform( BasisOfExternalHom( D.("3"), D.("3") ), Display );
 #! <1*id(3):(3) → (3)>
 #! <1*e:(3) → (3)>
 #! <1*e^2:(3) → (3)>
+D_0 := AlgebroidFromDataTables( qA : keep_zero_objects := true );
+#! Q-algebroid( {0,1,2,3}[e:3→3] ) defined by 4 objects and 1 generating morphism
+List( SetOfObjects( D_0 ), IsZero );
+#! [ true, true, true, false ]
+D_0 := AlgebroidFromDataTables( qA :
+                keep_zero_objects := true,
+                keep_zero_generating_morphisms := true );
+#! Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
+#! 4 objects and 5 generating morphisms
+List( SetOfGeneratingMorphisms( D_0 ), IsZero );
+#! [ true, true, true, true, false ]
+Perform( SetOfDefiningLinearRelations( D_0 ), Display );
+#! [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ]
+#! [ 0, 0, [ 1 ], [ [  ] ] ]
+#! [ 1, 1, [ 1 ], [ [  ] ] ]
+#! [ 2, 2, [ 1 ], [ [  ] ] ]
+PSh_0 := PreSheaves( D_0 );;
+List( SetOfObjects( D_0 ), o -> RankOfObject( PSh_0.("3")( o ) ) );
+#! [ 0, 0, 0, 3 ]
+IsWellDefined( PSh_0.("3") );
+#! true
+IsAdmissibleAlgebroid( D_0 );
+#! false
 qA_a := QuotientCategory( A, [ A.a ] );;
 AlgebroidFromDataTables( qA_a );
 #! Q-algebroid( {0,1,2,3}[b:1→3,c:0→2,d:2→3,e:3→3] ) defined by

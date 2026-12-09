@@ -74,5 +74,20 @@ List( SetOfGeneratingMorphisms( B_a ), m -> ApplyFunctor( U_a, m ) ) =
 #! true
 SetOfDefiningLinearRelations( A_a );
 #! [ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ], [ 0, 1, [ 1 ], [ [ 0 ] ] ] ]
+B_0 := kF / [ kF.e^3, IdentityMorphism( kF.("0") ) ];;
+AlgebroidFromDataTables( B_0 );
+#! Q-algebroid( {1,2,3}[b:1→3,d:2→3,e:3→3] ) defined by
+#! 3 objects and 3 generating morphisms
+A_0 := AlgebroidFromDataTables( B_0 :
+                keep_zero_objects := true,
+                keep_zero_generating_morphisms := true );
+#! Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
+#! 4 objects and 5 generating morphisms
+List( SetOfObjects( A_0 ), IsZero );
+#! [ true, false, false, false ]
+List( SetOfGeneratingMorphisms( A_0 ), IsZero );
+#! [ true, false, true, false, false ]
+SetOfDefiningLinearRelations( A_0 );
+#! [ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ], [ 0, 0, [ 1 ], [ [  ] ] ] ]
 #! @EndExample
 #! @EndChunk

@@ -169,6 +169,9 @@ o2 :=  RandomObject( add_A, [ [ 5 ], [ 1 ] ] );;
 f := RandomMorphism( o1, o2, 20 );;
 HomStructure( o1, o2, HomStructure( f ) ) = f;
 #! true
+g := RandomMorphism( o2, o1, 20 );;
+PreCompose( 2*f, PreCompose( 3*g, 4*f ) ) = PreCompose( PreCompose( 12*f, g ), 2*f );
+#! true
 IsZeroForMorphisms( PreCompose( f, WeakCokernelProjection( f ) ) );
 #! true
 IsZeroForMorphisms( PreCompose( WeakKernelEmbedding( f ), f ) );

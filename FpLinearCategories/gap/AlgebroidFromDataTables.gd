@@ -73,7 +73,9 @@ DeclareCategory( "IsMorphismInFpAlgebroidFromDataTables",
 #!    The entry $L[i][i']$ is a list with one entry for each element of the chosen basis of $\mathrm{Hom}_{A}(v_i,v_{i'})$.
 #!    The entry of the basis element $b$ is a word in the generating morphisms whose value is $b$, i.e.,
 #!    a list $[ j_1, \ldots, j_n ]$ of indices of generating morphisms such that $b = m_{j_1} \cdot \ldots \cdot m_{j_n}$.
-#!    The empty word <C>[ ]</C> stands for an identity morphism, so it must occur in each $L[i][i]$.
+#!    The empty word <C>[ ]</C> stands for an identity morphism, so it must occur in $L[i][i]$ unless $v_i$ is a zero object.
+#!    If $v_i$ is a zero object, then all the lists $L[i][i']$ and $L[i'][i]$ must be empty;
+#!    the constructor raises an error otherwise.
 #!  * <A>data_tables</A>[4] (composing with a generating morphism from the right):
 #!    an array $L$ containing <C>nr_objs</C> rows and <C>nr_mors</C> columns.
 #!    The entry $L[i][j]$ is the matrix of the $k$-linear map
@@ -91,6 +93,8 @@ DeclareCategory( "IsMorphismInFpAlgebroidFromDataTables",
 #!    the constructor raises an error otherwise.
 #!  * <A>data_tables</A>[6]: <C>true</C> or <C>false</C> if the admissibility of the algebroid is known, and <C>fail</C> otherwise.
 #!    When not <C>fail</C>, this value is used to set the property <C>IsAdmissibleAlgebroid</C> on the resulting algebroid.
+#!    An algebroid with a zero object is never admissible: if the data tables contain a zero object,
+#!    then the constructor sets <C>IsAdmissibleAlgebroid</C> to <C>false</C> and raises an error if this entry is <C>true</C>.
 #!  * <A>data_tables</A>[7]: a presentation of $A$ by defining linear relations among the generating morphisms, or <C>fail</C>.
 #!    The presentation is given in the output format of <C>SetOfDefiningLinearRelationsOfLinearCategory</C>, i.e.,
 #!    as a list of quadruples $[ s, t, [ c_1, \ldots, c_n ], [ w_1, \ldots, w_n ] ]$ where
@@ -106,6 +110,7 @@ DeclareCategory( "IsMorphismInFpAlgebroidFromDataTables",
 #!  * The generating morphism $m_j$ equals $\mathrm{id}_{s_j} \cdot m_j$.
 #!    Hence, if $s_j = v_i$, the list of coefficients of $m_j$ is the row of the matrix <A>data_tables</A>[4][$i$][$j$]
 #!    which belongs to the identity of $v_i$, i.e., the row at the position of the empty word in <A>data_tables</A>[3][$i$][$i$].
+#!    If $v_i$ is a zero object, then $m_j$ is zero.
 #!    In particular, a generating morphism need not be a basis element:
 #!    if $m_1$ and $m_2$ are parallel with $m_1 = 3 m_2$ and $m_2$ is the only basis element of their external hom,
 #!    then this row is <C>[ 3 ]</C> for $m_1$ and <C>[ 1 ]</C> for $m_2$.
@@ -129,19 +134,22 @@ DeclareOperation( "AlgebroidFromDataTables", [ IsDenseList ] );
 #! @Description
 #!  Returns the 7-tuple data tables of a linear category.
 #! The output can be passed to the constructor <C>AlgebroidFromDataTables</C>.
-#! The objects which are zero do not occur in the data tables.
-#! By default the generating morphisms which are zero do not occur in the data tables either.
-#! If the option <C>keep_zero_generating_morphisms</C> is set to <C>true</C>,
-#! then the generating morphisms which are zero are kept,
-#! except those starting or ending at an object which is zero.
+#! By default the objects and the generating morphisms which are zero do not occur in the data tables.
+#! This can be changed by two options:
+#! * If the option <C>keep_zero_objects</C> is set to <C>true</C>, then the objects which are zero are kept.
+#!   The bases of all external homs from and into such an object are empty.
+#! * If the option <C>keep_zero_generating_morphisms</C> is set to <C>true</C>,
+#!   then the generating morphisms which are zero are kept,
+#!   except those starting or ending at an object which does not occur in the data tables.
+#!
+#! If both options are set to <C>true</C>, then the quiver in the data tables is the quiver of the category.
 #! The 6th entry is <C>true</C> or <C>false</C> if <C>HasIsAdmissibleAlgebroid</C> holds
 #! for the category, and <C>fail</C> otherwise.
 #! The 7th entry consists of the defining linear relations of the category
 #! (see <C>SetOfDefiningLinearRelationsOfLinearCategory</C>), rewritten in terms of
 #! the objects and generating morphisms which occur in the data tables,
 #! if the category can compute them, and is <C>fail</C> otherwise.
-#! The option <C>keep_zero_generating_morphisms</C> is also accepted by <C>AlgebroidFromDataTables</C>
-#! when applied to a linear category.
+#! Both options are also accepted by <C>AlgebroidFromDataTables</C> when applied to a linear category.
 #! @Arguments A
 #! @Returns a list
 DeclareOperation( "DataTablesOfLinearCategory", [ IsCapCategory ] );

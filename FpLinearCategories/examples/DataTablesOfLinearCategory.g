@@ -69,10 +69,10 @@ Perform( SetOfDefiningLinearRelations( A_fail ), Display );
 #! [ 2, 2, [ 1 ], [ [ 3, 3 ] ] ]
 #! @EndExample
 
-#! The objects which are zero never occur in the data tables,
+#! By default the objects which are zero do not occur in the data tables either,
 #! hence neither do the generating morphisms starting or ending at such an object.
 #! In the following example the object $w$ is zero,
-#! so $c$ and $d$ are removed even if the option is set:
+#! so $c$ and $d$ are removed even if the option <C>keep_zero_generating_morphisms</C> is set:
 
 #! @Example
 B := kC / [ kC.a, kC.id_w ];;
@@ -88,5 +88,80 @@ data_tables[2];
 #! FinQuiver( "q(u,v)[a:u→v,b:u→v]" )
 data_tables[7];
 #! [ [ 0, 1, [ 1 ], [ [ 0 ] ] ] ]
+#! @EndExample
+
+#! With the option <C>keep_zero_objects</C> the object $w$ is kept.
+#! The bases of all external homs from and into $w$ are empty and
+#! the defining linear relations contain the relation $\mathrm{id}_w = 0$,
+#! which is encoded by the empty word:
+
+#! @Example
+data_tables := DataTablesOfLinearCategory( B : keep_zero_objects := true );;
+data_tables[2];
+#! FinQuiver( "q(u,v,w)[b:u→v]" )
+Display( data_tables[3] );
+#! [ [ [ [  ] ], [ [ 1 ] ], [  ] ], [ [  ], [ [  ] ], [  ] ], [ [  ], [  ], [  ] ] ]
+data_tables[7];
+#! [ [ 2, 2, [ 1 ], [ [  ] ] ] ]
+#! @EndExample
+
+#! If both options are set, then the quiver in the data tables is the quiver of $B$ and
+#! the defining linear relations of $B$ need not be rewritten:
+
+#! @Example
+data_tables := DataTablesOfLinearCategory( B :
+                       keep_zero_objects := true,
+                       keep_zero_generating_morphisms := true );;
+data_tables[2];
+#! FinQuiver( "q(u,v,w)[a:u→v,b:u→v,c:v→w,d:w→w]" )
+data_tables[7] = SetOfDefiningLinearRelationsOfLinearCategory( B );
+#! true
+data_tables[7];
+#! [ [ 0, 1, [ 1 ], [ [ 0 ] ] ], [ 2, 2, [ 1 ], [ [  ] ] ] ]
+A := AlgebroidFromDataTables( B :
+              keep_zero_objects := true,
+              keep_zero_generating_morphisms := true );
+#! Q-algebroid( {u,v,w}[a:u→v,b:u→v,c:v→w,d:w→w] ) defined by
+#! 3 objects and 4 generating morphisms
+List( SetOfObjects( A ), IsZero );
+#! [ false, false, true ]
+IdentityMorphism( A.w );
+#! <0:(w) → (w)>
+Perform( SetOfGeneratingMorphisms( A ), Display );
+#! <0:(u) → (v)>
+#! <1*b:(u) → (v)>
+#! <0:(v) → (w)>
+#! <0:(w) → (w)>
+Display( HomomorphismStructureOnObjectsRanks( A ) );
+#! [ [ 1, 1, 0 ], [ 0, 1, 0 ], [ 0, 0, 0 ] ]
+data_tables[6];
+#! fail
+HasIsAdmissibleAlgebroid( A );
+#! true
+IsAdmissibleAlgebroid( A );
+#! false
+add_A := AdditiveClosure( A );;
+IsZero( A.w / add_A );
+#! true
+IsZero( DirectSum( A.u / add_A, A.w / add_A ) );
+#! false
+A_op := OppositeOfObjectFiniteCategory( A );;
+List( SetOfObjects( A_op ), IsZero );
+#! [ false, false, true ]
+SetOfDefiningLinearRelations( A_op );
+#! [ [ 1, 0, [ 1 ], [ [ 0 ] ] ], [ 2, 2, [ 1 ], [ [  ] ] ] ]
+#! @EndExample
+
+#! If the defining linear relations are not part of the data tables,
+#! then the computed relations contain the relation $\mathrm{id}_w = 0$ as well:
+
+#! @Example
+A_fail := AlgebroidFromDataTables(
+                  Concatenation( data_tables{[ 1 .. 6 ]}, [ fail ] ) );;
+Perform( SetOfDefiningLinearRelations( A_fail ), Display );
+#! [ 2, 2, [ 1 ], [ [  ] ] ]
+#! [ 0, 1, [ 1 ], [ [ 0 ] ] ]
+#! [ 0, 2, [ 1 ], [ [ 1, 2 ] ] ]
+#! [ 1, 2, [ 1 ], [ [ 2 ] ] ]
 #! @EndExample
 #! @EndChunk
