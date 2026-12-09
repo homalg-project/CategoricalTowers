@@ -16,11 +16,17 @@
 #!  $A(3,0)=[~]$ & $A(3,1)=[~]$ & $A(3,2)=[~]$ & $A(3,3)=[\mathrm{id}_{3}, e, e^2]$ \\
 #! \end{tabular}
 #! \end{table} \\
-#! The data table consists of the following 5 entries and two optional entries:
+#! Each morphism in $A$ is stored as the list of its coefficients with respect to these bases, e.g.,
+#! the morphism $2ab+3cde^2:0 \to 3$ is stored as $[2,0,0,0,0,3]$.
+#! The data tables record the bases and how the basis elements compose with the generating morphisms $a,b,c,d,e$.
+#! They consist of the following 5 entries and two optional entries:
 #! \begin{itemize}
 #!    \item the first entry is the ring $\mathbb{Q}$ (resp. $\mathbb{Z}$).
 #!    \item the second entry is the string "q(0,1,2,3)[a:0->1,b:1->3,c:0->2,d:2->3,e:3->3]"
-#!    \item the third entry is the following table of indices:
+#!    \item the third entry is the above table of bases, in which each basis element is replaced by a word in the generating morphisms,
+#!          i.e., by a list of $1$-based indices of generating morphisms.
+#!          For example, $abe \in A(0,3)$ is replaced by $[1,2,5]$ because $a$, $b$ and $e$ are the first, the second and the $5$'th generating morphism,
+#!          and each identity morphism is replaced by the empty word $[~]$:
 #!    \begin{table}[ht]
 #!    \begin{tabular}{llll}
 #!     $[~~~[~~~[[]],$ & $[[1]],$ & $[[3]],$ & $[[1,2],[3,4],[1,2,5],[3,4,5],[1,2,5,5],[3,4,5,5]]~~~],$\\
@@ -31,16 +37,26 @@
 #!    \end{table}
 #!    \item the fourth entry is an array consisting of $4$ rows and $5$ columns. For example, the $5$'th entry of the second row is the matrix of the
 #!          linear map $$1\bullet(-)\bullet e=\mathrm{Hom}(1,e):\mathrm{Hom}(1,3) \to \mathrm{Hom}(1,3)$$ because $1$ is the second object and $e:3 \to 3$ is the $5$'th generating morphism in $A$.
-#!          The matrix of the above linear map is clearly $[ [ 0, 1, 0 ], [ 0, 0, 1 ], [ 0, 0, 0 ] ]$.
+#!          The matrix of the above linear map is clearly $[ [ 0, 1, 0 ], [ 0, 0, 1 ], [ 0, 0, 0 ] ]$:
+#!          its rows correspond to the basis elements $b, be, be^2$ of $\mathrm{Hom}(1,3)$ and contain the coefficients of
+#!          $b \bullet e = be$, $be \bullet e = be^2$ and $be^2 \bullet e = 0$ with respect to the same basis.
 #!    \item the fifth entry is an array consisting of $4$ rows and $5$ columns. For example, the first entry of the $4$'th row is the matrix of the
 #!          linear map $$a\bullet(-)\bullet 3=\mathrm{Hom}(a,3):\mathrm{Hom}(1,3) \to \mathrm{Hom}(0,3)$$ because $3$ is the $4$'th object and $a:0 \to 1$ is the first generating morphism in $A$.
-#!          The matrix of the above linear map is clearly $[ [ 1, 0, 0, 0, 0, 0 ], [ 0, 0, 1, 0, 0, 0 ], [ 0, 0, 0, 0, 1, 0 ] ]$.
+#!          The matrix of the above linear map is clearly $[ [ 1, 0, 0, 0, 0, 0 ], [ 0, 0, 1, 0, 0, 0 ], [ 0, 0, 0, 0, 1, 0 ] ]$:
+#!          its rows correspond to the basis elements $b, be, be^2$ of $\mathrm{Hom}(1,3)$ and contain the coefficients of
+#!          $a \bullet b = ab$, $a \bullet be = abe$ and $a \bullet be^2 = abe^2$ with respect to the basis of $\mathrm{Hom}(0,3)$.
 #!    \item the optional sixth entry is \texttt{true} or \texttt{false} if it is known whether $A$ is admissible, and \texttt{fail} otherwise.
 #!    \item the optional seventh entry is a presentation of $A$ by defining linear relations, or \texttt{fail}.
 #!          Here it consists of the single relation $e^3=0$, encoded as the quadruple $[3,3,[1],[[4,4,4]]]$:
 #!          the relation is a linear combination of paths from the object with the $0$-based index $3$ to itself,
 #!          it has the single coefficient $1$, and the corresponding path traverses three times the generating morphism with the $0$-based index $4$.
 #! \end{itemize}
+#! The generating morphisms themselves can be read off from the fourth entry:
+#! since $e = \mathrm{id}_3 \bullet e$, the coefficients of $e$ form the row of the matrix of $\mathrm{Hom}(3,e)$ which corresponds to $\mathrm{id}_3$.
+#! As $\mathrm{id}_3$ is the first basis element of $A(3,3)=[\mathrm{id}_{3}, e, e^2]$, this is the first row $[0,1,0]$ of $[ [ 0, 1, 0 ], [ 0, 0, 1 ], [ 0, 0, 0 ] ]$.
+#! In this example each generating morphism is a basis element, but this is not required:
+#! at the end of the example we construct an algebroid with two parallel generating morphisms $a = 3b$,
+#! in which $b$ is the only basis element of $\mathrm{Hom}(u,v)$ and the coefficients of $a$ and $b$ are $[3]$ and $[1]$.
 #! @EndLatexOnly
 #! @Example
 LoadPackage( "FpLinearCategories", false );
@@ -95,6 +111,12 @@ Perform( SetOfGeneratingMorphisms( A ), Display );
 #! <1*c:(0) → (2)>
 #! <1*d:(2) → (3)>
 #! <1*e:(3) → (3)>
+Display( data_tables[3][4][4] );
+#! [ [  ], [ 5 ], [ 5, 5 ] ]
+Display( data_tables[4][4][5] );
+#! [ [ 0, 1, 0 ], [ 0, 0, 1 ], [ 0, 0, 0 ] ]
+CoefficientsList( A.("e") ) = data_tables[4][4][5][1];
+#! true
 HomStructure( A.("0"), A.("3") );
 #! <A row module over Q of rank 6>
 hom_03 := BasisOfExternalHom( A.("0"), A.("3") );;
@@ -168,7 +190,8 @@ T := DirectSum( List( SetOfObjects( A ), o -> o / add_A ) );
 u := RandomMorphism( T, T, 5 );;
 v := RandomMorphism( T, T, 5 );;
 w := RandomMorphism( T, T, 5 );;
-HomStructure( PreCompose( [ u, v, w ] ) ) = PreCompose( HomStructure( v ), HomStructure( u, w ) );
+HomStructure( PreCompose( [ u, v, w ] ) ) 
+    = PreCompose( HomStructure( v ), HomStructure( u, w ) );
 #! true
 SetOfDefiningLinearRelations( A );
 #! [ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ] ]
@@ -201,7 +224,21 @@ AA.("e⊗1");
 u := RandomMorphism( o, o, 15 );;
 v := RandomMorphism( o, o, 15 );;
 w := RandomMorphism( o, o, 15 );;
-HomStructure( PreCompose( [ u, v, w ] ) ) = PreCompose( HomStructure( v ), HomStructure( u, w ) );
+HomStructure( PreCompose( [ u, v, w ] ) )
+    = PreCompose( HomStructure( v ), HomStructure( u, w ) );
 #! true
+kC := k[PathCategory( FinQuiver( "q(u,v)[a:u->v,b:u->v]" ) )];;
+A_ab := AlgebroidFromDataTables( kC / [ kC.a - 3 * kC.b ] );
+#! Q-algebroid( {u,v}[a:u→v,b:u→v] ) defined by
+#! 2 objects and 2 generating morphisms
+Display( DecompositionIndicesOfBasesElements( A_ab ) );
+#! [ [ [ [  ] ], [ [ 2 ] ] ], [ [  ], [ [  ] ] ] ]
+Perform( SetOfGeneratingMorphisms( A_ab ), Display );
+#! <3*b:(u) → (v)>
+#! <1*b:(u) → (v)>
+A_ab.("a") = 3 * A_ab.("b");
+#! true
+SetOfDefiningLinearRelations( A_ab );
+#! [ [ 0, 1, [ 1, -3 ], [ [ 0 ], [ 1 ] ] ] ]
 #! @EndExample
 #! @EndChunk

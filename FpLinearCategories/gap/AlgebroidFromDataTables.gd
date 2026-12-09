@@ -54,17 +54,40 @@ DeclareCategory( "IsMorphismInFpAlgebroidFromDataTables",
 ####################################
 
 #! @Description
-#!  Construct an enrichted algebroid $A$ out of the <A>data_tables</A> consisting of $7$ entries,
-#!  where the last two entries are optional:
+#!  Construct an enriched algebroid $A$ out of the <A>data_tables</A> consisting of $7$ entries,
+#!  where the last two entries are optional.
+#!  The idea behind the data tables is the following:
+#!  each external hom of $A$ is a free $k$-module with a chosen basis,
+#!  a morphism in $A$ is stored as the list of its coefficients with respect to this basis
+#!  (see <C>CoefficientsList</C>),
+#!  and the tables record how the basis elements compose with the generating morphisms.
+#!  Below, $x \cdot y$ stands for <C>PreCompose</C>( $x$, $y$ ), i.e., $x$ is traversed first,
+#!  and all indices in the entries $3$, $4$ and $5$ are $1$-based.
 #!  * <A>data_tables</A>[1] is the commutative ring $k$ over which $A$ is linear.
-#!  * <A>data_tables</A>[2] is the underlying quiver or a string that can be used to constructe a CAP quiver. Suppose the number of objects is <C>nr_objs</C> and
-#!    the number of morphisms is <C>nr_mors</C>.
-#!  * <A>data_tables</A>[3]: an array $L$ containing <C>nr_objs</C> rows and <C>nr_objs</C> columns.
-#!    The entry $L[i][j]$ is the list of the indices of the basis elements of $\mathrm{Hom}_{A}(v_i,v_j)$ where $v_i$ and $v_j$ are the $i$'th resp. $j$'th objects.
-#!  * <A>data_tables</A>[4]: an array $L$ containing <C>nr_objs</C> rows and <C>nr_mors</C> columns.
-#!    The entry $L[i][j]$ contains the matrices of the $k$-linear maps $\mathrm{Hom}_{A}(v_i,m_j)$ where $u_i$ and $m_j$ are the $i$'th object and the $j$'th generating morphism.
-#!  * <A>data_tables</A>[5]: an array $L$ containing <C>nr_objs</C> rows and <C>nr_mors</C> columns.
-#!    The entry $L[i][j]$ contains the matrices of the $k$-linear maps $\mathrm{Hom}_{A}(m_j,v_i)$ where $u_i$ and $m_j$ are the $i$'th object and the $j$'th generating morphism.
+#!  * <A>data_tables</A>[2] is the underlying quiver or a string that can be used to construct a quiver.
+#!    Suppose the number of its objects is <C>nr_objs</C> and the number of its morphisms is <C>nr_mors</C>.
+#!    The $i$'th object $v_i$ of the quiver is the $i$'th object of $A$ and
+#!    the $j$'th morphism $m_j \colon s_j \to t_j$ of the quiver is the $j$'th generating morphism of $A$.
+#!  * <A>data_tables</A>[3] (the bases): an array $L$ containing <C>nr_objs</C> rows and <C>nr_objs</C> columns.
+#!    The entry $L[i][i']$ is a list with one entry for each element of the chosen basis of $\mathrm{Hom}_{A}(v_i,v_{i'})$.
+#!    The entry of the basis element $b$ is a word in the generating morphisms whose value is $b$, i.e.,
+#!    a list $[ j_1, \ldots, j_n ]$ of indices of generating morphisms such that $b = m_{j_1} \cdot \ldots \cdot m_{j_n}$.
+#!    The empty word <C>[ ]</C> stands for an identity morphism, so it must occur in each $L[i][i]$.
+#!  * <A>data_tables</A>[4] (composing with a generating morphism from the right):
+#!    an array $L$ containing <C>nr_objs</C> rows and <C>nr_mors</C> columns.
+#!    The entry $L[i][j]$ is the matrix of the $k$-linear map
+#!    $\mathrm{Hom}_{A}(v_i,m_j) \colon \mathrm{Hom}_{A}(v_i,s_j) \to \mathrm{Hom}_{A}(v_i,t_j), x \mapsto x \cdot m_j$
+#!    with respect to the chosen bases:
+#!    its $r$'th row is the list of coefficients of $b_r \cdot m_j$, where $b_r$ is the $r$'th basis element of $\mathrm{Hom}_{A}(v_i,s_j)$.
+#!  * <A>data_tables</A>[5] (composing with a generating morphism from the left):
+#!    an array $L$ containing <C>nr_objs</C> rows and <C>nr_mors</C> columns.
+#!    The entry $L[i][j]$ is the matrix of the $k$-linear map
+#!    $\mathrm{Hom}_{A}(m_j,v_i) \colon \mathrm{Hom}_{A}(t_j,v_i) \to \mathrm{Hom}_{A}(s_j,v_i), x \mapsto m_j \cdot x$
+#!    with respect to the chosen bases:
+#!    its $r$'th row is the list of coefficients of $m_j \cdot b_r$, where $b_r$ is the $r$'th basis element of $\mathrm{Hom}_{A}(t_j,v_i)$.
+#!    The matrices in <A>data_tables</A>[4] and <A>data_tables</A>[5] must be given by their lists of rows,
+#!    e.g., a $2 \times 3$ matrix as <C>[ [ 1, 0, 0 ], [ 0, 1, 0 ] ]</C> and a $2 \times 0$ matrix as <C>[ [ ], [ ] ]</C>;
+#!    the constructor raises an error otherwise.
 #!  * <A>data_tables</A>[6]: <C>true</C> or <C>false</C> if the admissibility of the algebroid is known, and <C>fail</C> otherwise.
 #!    When not <C>fail</C>, this value is used to set the property <C>IsAdmissibleAlgebroid</C> on the resulting algebroid.
 #!  * <A>data_tables</A>[7]: a presentation of $A$ by defining linear relations among the generating morphisms, or <C>fail</C>.
@@ -77,6 +100,26 @@ DeclareCategory( "IsMorphismInFpAlgebroidFromDataTables",
 #!    the constructor verifies that the relations hold in $A$ but not that they generate all relations among the generating morphisms.
 #!    When <C>fail</C> or omitted, <C>SetOfDefiningLinearRelationsOfLinearCategory</C> computes a
 #!    (in general not minimal) set of defining linear relations from the remaining data tables.
+#!
+#!  The entries $3$, $4$ and $5$ determine the generating morphisms and the composition of $A$:
+#!  * The generating morphism $m_j$ equals $\mathrm{id}_{s_j} \cdot m_j$.
+#!    Hence, if $s_j = v_i$, the list of coefficients of $m_j$ is the row of the matrix <A>data_tables</A>[4][$i$][$j$]
+#!    which belongs to the identity of $v_i$, i.e., the row at the position of the empty word in <A>data_tables</A>[3][$i$][$i$].
+#!    In particular, a generating morphism need not be a basis element:
+#!    if $m_1$ and $m_2$ are parallel with $m_1 = 3 m_2$ and $m_2$ is the only basis element of their external hom,
+#!    then this row is <C>[ 3 ]</C> for $m_1$ and <C>[ 1 ]</C> for $m_2$.
+#!  * If $b$ is a basis element with the word $[ j_1, \ldots, j_n ]$, then the matrix of $x \mapsto x \cdot b$ on $\mathrm{Hom}_{A}(v_i,-)$
+#!    is the product of the matrices <A>data_tables</A>[4][$i$][$j_1$], $\ldots$, <A>data_tables</A>[4][$i$][$j_n$] in this order, and
+#!    the matrix of $x \mapsto b \cdot x$ on $\mathrm{Hom}_{A}(-,v_i)$
+#!    is the product of the matrices <A>data_tables</A>[5][$i$][$j_n$], $\ldots$, <A>data_tables</A>[5][$i$][$j_1$] in the reversed order.
+#!    By linearity this yields the composition of arbitrary morphisms.
+#!  * In the same way the value of an arbitrary word $[ j_1, \ldots, j_n ]$ starting at $v_i$ can be read off from the tables:
+#!    its list of coefficients is the row belonging to the identity of $v_i$ in the product of the matrices
+#!    <A>data_tables</A>[4][$i$][$j_1$], $\ldots$, <A>data_tables</A>[4][$i$][$j_n$].
+#!
+#!  For the tables to be consistent, the value of the word of the $r$'th basis element of an external hom, computed as above,
+#!  must be this basis element itself, i.e., its list of coefficients must be the $r$'th unit vector.
+#!  The constructor checks the shapes of the matrices but neither this condition nor that the tables define an associative composition.
 #! @Arguments data_tables
 #! @Returns a &CAP; category
 DeclareOperation( "AlgebroidFromDataTables", [ IsDenseList ] );

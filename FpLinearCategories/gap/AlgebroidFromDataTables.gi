@@ -114,7 +114,7 @@ InstallMethod( AlgebroidFromDataTables,
   ],
   function ( CAP_NAMED_ARGUMENTS, input_data )
     local ring, q, name, A, ranks, hom_structure_objs_gmors, hom_structure_objs_mors, hom_structure_gmors_objs, hom_structure_mors_objs,
-    hom_structure_matrices, range_category_of_hom_structure, relations, sources, targets, is_path, value_of_word, pos;
+    hom_structure_matrices, range_category_of_hom_structure, is_matrix, s, h, relations, sources, targets, is_path, value_of_word, pos;
     
     ring := input_data[1];
     
@@ -221,6 +221,30 @@ InstallMethod( AlgebroidFromDataTables,
     
     SetHomomorphismStructureOnObjectsRanks( A, ranks );
     
+    ## The matrices in the 4th and the 5th entry must be given by their lists of rows, since their rows are also accessed directly.
+    ## Lazy tables (see TensorProductOfAlgebroids) are not checked, since this would evaluate all their entries.
+    if not ( IsLazyHList( input_data[4] ) or IsLazyHList( input_data[5] ) ) then
+        
+        is_matrix := { mat, nr_rows, nr_cols } -> IsList( mat ) and Length( mat ) = nr_rows and ForAll( mat, row -> IsList( row ) and Length( row ) = nr_cols );
+        
+        for s in [ 1 .. NumberOfObjects( q ) ] do
+            for h in [ 1 .. NumberOfMorphisms( q ) ] do
+                
+                if not is_matrix( input_data[4][s][h], ranks[s][IndicesOfSources( q )[h]], ranks[s][IndicesOfTargets( q )[h]] ) then
+                    Error( "the entry [", s, "][", h, "] of the 4th entry of the data tables must be a matrix given by a list of ",
+                           ranks[s][IndicesOfSources( q )[h]], " rows, each of which is a list of length ", ranks[s][IndicesOfTargets( q )[h]], "\n" );
+                fi;
+                
+                if not is_matrix( input_data[5][s][h], ranks[IndicesOfTargets( q )[h]][s], ranks[IndicesOfSources( q )[h]][s] ) then
+                    Error( "the entry [", s, "][", h, "] of the 5th entry of the data tables must be a matrix given by a list of ",
+                           ranks[IndicesOfTargets( q )[h]][s], " rows, each of which is a list of length ", ranks[IndicesOfSources( q )[h]][s], "\n" );
+                fi;
+                
+            od;
+        od;
+        
+    fi;
+    
     # [ [ hom(o_s, m_h:s_h -> t_h): hom(o_s, s_h) -> hom(o_s, t_h) ] ]_{s,h}
     hom_structure_objs_gmors := LazyHList( [ 1 .. NumberOfObjects( q ) ],
                   s -> LazyHList( [ 1 .. NumberOfMorphisms( q ) ],
@@ -314,12 +338,22 @@ InstallMethod( AlgebroidFromDataTables,
     ##
     AddSetOfGeneratingMorphismsOfCategory( A,
       function ( A )
-        local q;
+        local q, objs, dec, tables;
         
         q := UnderlyingQuiver( A );
         
+        objs := SetOfObjects( A );
+        
+        dec := DecompositionIndicesOfBasesElements( A );
+        
+        tables := CategoryDatum( A );
+        
+        ## A generating morphism g: s → t need not be a basis element, e.g., if it is a multiple of another generating morphism.
+        ## The r-th row of the matrix of Hom(s, g): Hom(s, s) → Hom(s, t), x ↦ x⋅g consists of the coefficients of b_r⋅g,
+        ## where b_r is the r-th basis element of Hom(s, s). The identity of s is the basis element of Hom(s, s) with the empty word,
+        ## so the row at its position consists of the coefficients of id_s⋅g = g.
         return ListN( [ 1 .. NumberOfMorphisms( q ) ], IndicesOfSources( q ), IndicesOfTargets( q ),
-                 { index, i, j } -> BasesElements( A )[i][j][SafePosition( DecompositionIndicesOfBasesElements( A )[i][j], [ index ] )] );
+                 { index, i, j } -> MorphismConstructor( A, objs[i], tables[4][i][index][SafePosition( dec[i][i], [ ] )], objs[j] ) );
         
     end );
     
