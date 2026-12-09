@@ -405,187 +405,65 @@ end );
 
 ##
 InstallMethod( WellDefinednessForObjectsCheckDataOrFail,
-    "for a path category",
-    [ IsPathCategory ],
-    
-  function ( B )
-    local is_respected;
-    
-    is_respected :=
-      function ( PSh, F, relations )
-        
-        return true;
-        
-      end;
-      
-    return Pair( [ ], is_respected );
-    
-end );
-
-##
-InstallMethod( WellDefinednessForObjectsCheckDataOrFail,
-    "for a quotient of a path category",
-    [ IsQuotientOfPathCategory ],
-    
-  function ( B )
-    local relations, is_respected;
-    
-    relations := DefiningRelations( OppositeOfObjectFiniteCategory( B ) );
-    
-    is_respected :=
-      function ( PSh, F, relations )
-        local D, values;
-        
-        D := Target( PSh );
-        values := ValuesOfPreSheaf( F );
-        F := CapFunctor( AmbientCategory( OppositeOfSource( PSh ) ), values[1], values[2], D );
-        
-        return ForAll( relations, m -> IsCongruentForMorphisms( D,
-                                            CallFuncListAtRuntime( ApplyFunctor, [ F, m[1] ] ),
-                                            CallFuncListAtRuntime( ApplyFunctor, [ F, m[2] ] ) ) );
-        
-      end;
-      
-    return Pair( relations, is_respected );
-    
-end );
-
-##
-InstallMethod( WellDefinednessForObjectsCheckDataOrFail,
-    "for an algebroid from data tables",
-    [ IsFpAlgebroidFromDataTables ],
-
-  function ( B )
-    local pairs, is_respected;
-    
-    pairs := IndicesPairsOfCompatibleMorphisms( UnderlyingQuiver( B ) );
-    
-    is_respected :=
-      function ( PSh, F, pairs )
-        local B, D, generating_morphisms;
-
-        B := Source( PSh );
-        D := Target( PSh );
-        generating_morphisms := SetOfGeneratingMorphisms( B );
-
-        return ForAll( pairs, p -> IsCongruentForMorphisms( D,
-                       F( PreCompose( B, generating_morphisms[p[1]], generating_morphisms[p[2]] ) ),
-                       PostCompose( D, F( generating_morphisms[p[1]] ), F( generating_morphisms[p[2]] ) ) ) );
-      
-      end;
-      
-    return Pair( pairs, is_respected );
-    
-end );
-
-##
-#= comment for Julia (requires Algebroids)
-if IsPackageMarkedForLoading( "Algebroids", ">= 2026.07-04" ) then
-
-InstallMethod( WellDefinednessForObjectsCheckDataOrFail,
-    "for a finitely presented category defined by a quiver algebra",
-    [ IsFpCategoryDefinedByQuiverAlgebra ],
-
-  function ( B )
-    local B_op, kq, A, relations, is_respected;
-    
-    B_op := OppositeOfObjectFiniteCategory( B );
-    
-    kq := UnderlyingQuiverAlgebra( B_op );
-    relations := RelationsOfFpCategoryDefinedByQuiverAlgebra( B_op );
-    A := kq;
-    
-    if IsQuotientOfPathAlgebra( A ) then
-      A := PathAlgebra( A );
-    fi;
-    
-    relations := List( relations, a -> List( a, ai -> PathAsAlgebraElement( A, ai ) ) );
-    is_respected := function ( PSh, F, relations )
-        local D, cell;
-    
-        D := Target( PSh );
-        cell := UnderlyingCapTwoCategoryCell( F );
-    
-        return ForAll( relations, m -> IsCongruentForMorphisms( D,
-                       ApplyToQuiverAlgebraElement( cell, m[1] ),
-                       ApplyToQuiverAlgebraElement( cell, m[2] ) ) );
-    
-    end;
-    
-    return Pair( relations, is_respected );
-    
-end );
-
-fi; # IsPackageMarkedForLoading( "Algebroids", ">= 2026.07-04" )
-# =#
-
-##
-#= comment for Julia (requires Algebroids)
-if IsPackageMarkedForLoading( "Algebroids", ">= 2026.07-04" ) then
-
-InstallMethod( WellDefinednessForObjectsCheckDataOrFail,
-    "for an algebroid defined by a quiver algebra",
-    [ IsFpAlgebroidDefinedByQuiverAlgebra ],
-    
-  function ( B )
-    local relations, is_respected;
-    
-    relations := List( RelationsOfAlgebroid( OppositeOfObjectFiniteCategory( B ) ), UnderlyingQuiverAlgebraElement );
-    is_respected := function ( PSh, F, relations )
-        local D, cell;
-        
-        D := Target( PSh );
-        cell := UnderlyingCapTwoCategoryCell( F );
-        
-        return ForAll( relations, m -> IsZeroForMorphisms( D, ApplyToQuiverAlgebraElement( cell, m ) ) );
-        
-    end;
-    
-    return Pair( relations, is_respected );
-    
-end );
-
-fi; # IsPackageMarkedForLoading( "Algebroids", ">= 2026.07-04" )
-# =#
-
-##
-InstallMethod( WellDefinednessForObjectsCheckDataOrFail,
     "for a category given by generators and relations",
     [ IsCapCategory ],
 
   function ( B )
-    local relations, is_respected;
+    local is_respected;
     
-    if HasSetOfDefiningRelationsAsUnresolvableAttribute( B ) then
+    if not ( CanCompute( B, "SetOfDefiningRelationsOfCategory" ) or
+             CanCompute( B, "SetOfDefiningLinearRelationsOfLinearCategory" ) ) then
         
-        relations := SetOfDefiningRelationsAsUnresolvableAttribute( B );
+        return fail;
         
-        is_respected := function ( PSh, F, relations )
-            local D, values, on_objs, on_mors, is_equal;
+    fi;
+    
+    ## A presheaf F is given by its values on the objects and on the generating morphisms of B.
+    ## These values define a presheaf if and only if they respect the defining relations of B.
+    ## The relations are computed when a presheaf is checked and not when the presheaf category is constructed.
+    is_respected :=
+      function ( PSh, F, data )
+        local B, D, values, value_on_word;
+        
+        B := Source( PSh );
+        D := Target( PSh );
+        
+        values := ValuesOfPreSheaf( F );
+        
+        ## F is contravariant, and the empty word is mapped to the identity morphism
+        value_on_word :=
+          function ( s, t, word )
             
-            D := Target( PSh );
-            values := ValuesOfPreSheaf( F );
-            on_objs := values[1];
-            on_mors := values[2];
-            
-            is_equal :=
-            function( pair )
-              
-              return IsCongruentForMorphisms( D,
-                       PreComposeList( D, on_objs[1 + pair[2]], List( Reversed( pair[3] ), i -> on_mors[1 + i] ), on_objs[1 + pair[1]] ),
-                       PreComposeList( D, on_objs[1 + pair[2]], List( Reversed( pair[4] ), i -> on_mors[1 + i] ), on_objs[1 + pair[1]] ) );
-              
-            end;
-            
-            return ForAll( relations, p -> is_equal( p ) );
+            return PostComposeList( D,
+                           values[1][1 + t],
+                           List( word, i -> values[2][1 + i] ),
+                           values[1][1 + s] );
             
         end;
         
-        return Pair( relations, is_respected );
+        if CanCompute( B, "SetOfDefiningRelationsOfCategory" ) then
+            
+            ## the two words of a relation are mapped to congruent morphisms
+            return ForAll( SetOfDefiningRelationsOfCategory( B ), relation ->
+                            IsCongruentForMorphisms( D,
+                                    value_on_word( relation[1], relation[2], relation[3] ),
+                                    value_on_word( relation[1], relation[2], relation[4] ) ) );
+            
+        else
         
-    else
-        return fail;
-    fi;
+            ## the linear combination of the words of a relation is mapped to the zero morphism
+            return ForAll( SetOfDefiningLinearRelationsOfLinearCategory( B ), relation ->
+                            IsZeroForMorphisms( D,
+                                LinearCombinationOfMorphisms( D,
+                                    values[1][1 + relation[2]],
+                                    relation[3],
+                                    List( relation[4], word -> value_on_word( relation[1], relation[2], word ) ),
+                                    values[1][1 + relation[1]] ) ) );
+        fi;
+        
+      end;
+      
+    return Pair( [ ], is_respected );
     
 end );
 
