@@ -281,6 +281,7 @@ end );
 #! @Group PreSheaves
 DeclareOperationWithCache( "PreSheaves",
         [ IsCapCategory, IsHomalgRing ] );
+#! @InsertChunk PreSheavesOfPathCategories
 
 DeclareAttribute( "PreSheavesOfFpEnrichedCategory",
         IsFpAlgebroid );

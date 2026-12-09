@@ -645,6 +645,7 @@ InstallGlobalFunction( ADD_CARTESIAN_CLOSED_STRUCTURE_TO_PRESHEAF_CATEGORY,
     if IsSkeletalCategoryOfFiniteSets( D ) and
        ## and requires (3) that the range category D of the presheaf category must coincide with
        ## the range category of the homomorphism structure of the source category B of the presheaf category
+       HasRangeCategoryOfHomomorphismStructure( B ) and
        IsIdenticalObj( D, RangeCategoryOfHomomorphismStructure( B ) ) then
         
         ## G^F × F → G
@@ -1114,13 +1115,7 @@ InstallGlobalFunction( ADD_ADMISSIBLE_ALGEBROID_STRUCTURE_TO_PRESHEAF_CATEGORY,
         List( SetOfObjects( B ),
           u -> List( SetOfObjects( B ),
             v -> List( BasisOfExternalHom( B, u, v ),
-              function ( b )
-                if IsEqualToIdentityMorphism( b ) then
-                  return [];
-                else
-                  return 1 + DecompositionOfMorphismInFinitelyGeneratedLinearCategory( B, b )[2][1];
-                fi;
-              end ) ) );
+              b -> 1 + DecompositionOfMorphismInFinitelyGeneratedLinearCategory( B, b )[2][1] ) ) );
     
     AddEpimorphismFromProjectiveCoverObject( PSh,
       function( PSh, F )
@@ -2336,8 +2331,8 @@ fi; # IsPackageMarkedForLoading( "Algebroids", ">= 2026.07-04" )
 
 ##
 InstallMethodWithCache( PreSheaves,
-        "for a category form nerve data and a category",
-        [ IsCategoryFromNerveData, IsCapCategory ],
+        "for a path category and a category",
+        [ FilterIntersection( IsCapCategory, IsFinitelyPresentedCategory ), IsCapCategory ],
         
   FunctionWithNamedArguments(
   [
@@ -2353,8 +2348,8 @@ end ) );
 
 ##
 InstallMethodWithCache( PreSheaves,
-        "for a category form data tables and a category",
-        [ IsCategoryFromDataTables, IsCapCategory ],
+        "for a linear closure of a path category and a category",
+        [ FilterIntersection( IsCapCategory, IsFinitelyPresentedLinearCategory ), IsCapCategory ],
         
   FunctionWithNamedArguments(
   [
@@ -2430,23 +2425,6 @@ InstallMethodWithCache( PreSheaves,
 
 fi; # IsPackageMarkedForLoading( "Algebroids", ">= 2026.07-04" )
 # =#
-
-##
-InstallMethodWithCache( PreSheaves,
-        "for an algebroid from data tables and a category",
-        [ IsFpAlgebroidFromDataTables, IsCapCategory ],
-        
-  FunctionWithNamedArguments(
-  [
-    [ "FinalizeCategory", true ],
-    [ "overhead", true ],
-    [ "no_precompiled_code", false ],
-  ],
-  function( CAP_NAMED_ARGUMENTS, B, D )
-    
-    return PreSheavesOfFpEnrichedCategory( B, D : FinalizeCategory := CAP_NAMED_ARGUMENTS.FinalizeCategory, overhead := CAP_NAMED_ARGUMENTS.overhead, no_precompiled_code := CAP_NAMED_ARGUMENTS.no_precompiled_code );
-    
-end ) );
 
 # @FilterIntersection( IsCapCategory, IsFiniteCategory, IsInitialCategory ) is already invoked in `PresheafCategories`
 #% G2J:julia-only @FilterIntersection( IsPreSheafCategoryOfFpEnrichedCategory, IsTerminalCategory )
