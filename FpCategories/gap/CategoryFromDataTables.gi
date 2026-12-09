@@ -641,7 +641,7 @@ InstallOtherMethod( CreateFunctor,
     AddMorphismFunction( F,
       function ( F_s, mor, F_t )
         
-        return PreComposeList( D, F_s, imgs_of_gmors{1 + DecompositionIndicesOfMorphism( C, mor )}, F_t );
+        return PreComposeList( D, F_s, imgs_of_gmors{1 + DecompositionOfMorphismInFinitelyGeneratedCategory( C, mor )}, F_t );
         
     end );
     
@@ -710,9 +710,10 @@ InstallOtherMethod( OppositeMorphismInOppositeCategoryFromDataTables,
     s := IndexOfObject( Source( mor ) );
     t := IndexOfObject( Target( mor ) );
     
+    ## the i-th generating morphism of C_op is the opposite of the i-th generating morphism of C
     return PreComposeList( C_op,
                    SetOfObjects( C_op )[1 + t],
-                   SetOfGeneratingMorphisms( C_op ){1 + Reversed( DecompositionIndicesOfMorphism( C, mor ) )},
+                   SetOfGeneratingMorphisms( C_op ){1 + Reversed( DecompositionOfMorphismInFinitelyGeneratedCategory( C, mor ) )},
                    SetOfObjects( C_op )[1 + s] );
     
 end );
@@ -827,7 +828,7 @@ InstallMethod( ViewString,
             pos := labels[1][pos];
         else
             pos := JoinStringsWithSeparator(
-                           List( DecompositionIndicesOfMorphism( C, mor ), i -> labels[2][1 + i] ),
+                           List( DecompositionOfMorphismInFinitelyGeneratedCategory( C, mor ), i -> labels[2][1 + i] ),
                            "*" );
         fi;
     fi;

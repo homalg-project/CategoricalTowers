@@ -12,10 +12,8 @@ mors := SetOfMorphisms( Delta1 );;
 ViewObj( mors );
 #! [ [id(C0)]:(C0) → (C0), [id]:(C1) → (C0), [s]:(C0) → (C1), [t]:(C0) → (C1),
 #!   [id(C1)]:(C1) → (C1), [id⋅s]:(C1) → (C1), [id⋅t]:(C1) → (C1) ]
-ViewObj( List( mors, DecompositionOfMorphismInCategory ) );
-#! [ [  ], [ [id]:(C1) → (C0) ], [ [s]:(C0) → (C1) ], [ [t]:(C0) → (C1) ],
-#!   [  ], [ [id]:(C1) → (C0), [s]:(C0) → (C1) ],
-#!   [ [id]:(C1) → (C0), [t]:(C0) → (C1) ] ]
+ViewObj( List( mors, DecompositionOfMorphismInFinitelyGeneratedCategory ) );
+#! [ [  ], [ 0 ], [ 1 ], [ 2 ], [  ], [ 0, 1 ], [ 0, 2 ] ]
 C := CategoryFromDataTables( Delta1 );
 #! PathCategory( FinQuiver( "Delta(C0,C1)[id:C1→C0,s:C0→C1,t:C0→C1]" ) )
 #! / [ s⋅id = id(C0), t⋅id = id(C0) ]
@@ -25,10 +23,8 @@ morsC := SetOfMorphisms( C );;
 ViewObj( morsC );
 #! [ (C0)-[(C0)]->(C0), (C1)-[(id)]->(C0), (C0)-[(s)]->(C1), (C0)-[(t)]->(C1),
 #!   (C1)-[(C1)]->(C1), (C1)-[(id*s)]->(C1), (C1)-[(id*t)]->(C1) ]
-ViewObj( List( morsC, DecompositionOfMorphismInCategory ) );
-#! [ [  ], [ (C1)-[(id)]->(C0) ], [ (C0)-[(s)]->(C1) ], [ (C0)-[(t)]->(C1) ],
-#!   [  ], [ (C1)-[(id)]->(C0), (C0)-[(s)]->(C1) ],
-#!   [ (C1)-[(id)]->(C0), (C0)-[(t)]->(C1) ] ]
+ViewObj( List( morsC, DecompositionOfMorphismInFinitelyGeneratedCategory ) );
+#! [ [  ], [ 0 ], [ 1 ], [ 2 ], [  ], [ 0, 1 ], [ 0, 2 ] ]
 NerveTruncatedInDegree2Data( C ) = NerveTruncatedInDegree2Data( Delta1 );
 #! true
 ViewObj( IndicesOfGeneratingMorphisms( C ) );
@@ -40,14 +36,13 @@ Display( C );
 #! PathCategory( FinQuiver( "Delta(C0,C1)[id:C1→C0,s:C0→C1,t:C0→C1]" ) )
 #! / [ s⋅id = id(C0), t⋅id = id(C0) ]:
 #! 
-#! 20 primitive operations were used to derive 56 operations for this category
+#! 20 primitive operations were used to derive 57 operations for this category
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
 #! * IsFiniteCategory
-#! * IsEquippedWithHomomorphismStructure
-#! and not yet algorithmically
 #! * IsFinitelyPresentedCategory
+#! * IsEquippedWithHomomorphismStructure
 C0 := CreateObject( C, 0 );
 #! <(C0)>
 IsWellDefined( C0 );
@@ -157,10 +152,8 @@ ViewObj( mors );
 ViewObj( List( mors, OppositeMorphismInOppositeCategoryFromDataTables ) );
 #! [ (C0)-[(C0)]->(C0), (C0)-[(id)]->(C1), (C1)-[(s)]->(C0), (C1)-[(t)]->(C0),
 #! (C1)-[(C1)]->(C1), (C1)-[(s*id)]->(C1), (C1)-[(t*id)]->(C1) ]
-ViewObj( List( mors, DecompositionOfMorphismInCategory ) );
-#! [ [  ], [ (C1)-[(id)]->(C0) ], [ (C0)-[(s)]->(C1) ], [ (C0)-[(t)]->(C1) ],
-#!   [  ], [ (C1)-[(id)]->(C0), (C0)-[(s)]->(C1) ],
-#!   [ (C1)-[(id)]->(C0), (C0)-[(t)]->(C1) ] ]
+ViewObj( List( mors, DecompositionOfMorphismInFinitelyGeneratedCategory ) );
+#! [ [  ], [ 0 ], [ 1 ], [ 2 ], [  ], [ 0, 1 ], [ 0, 2 ] ]
 C_op := OppositeOfObjectFiniteCategory( C );
 #! Opposite(
 #! PathCategory( FinQuiver( "Delta(C0,C1)[id:C1→C0,s:C0→C1,t:C0→C1]" ) )
@@ -175,9 +168,7 @@ mors_op := SetOfMorphisms( C_op );;
 ViewObj( mors_op );
 #! [ (C0)-[(C0)]->(C0), (C1)-[(s)]->(C0), (C1)-[(t)]->(C0), (C0)-[(id)]->(C1),
 #!   (C1)-[(C1)]->(C1), (C1)-[(s*id)]->(C1), (C1)-[(t*id)]->(C1) ]
-ViewObj( List( mors_op, DecompositionOfMorphismInCategory ) );
-#! [ [  ], [ (C1)-[(s)]->(C0) ], [ (C1)-[(t)]->(C0) ], [ (C0)-[(id)]->(C1) ],
-#!   [  ], [ (C1)-[(s)]->(C0), (C0)-[(id)]->(C1) ],
-#!   [ (C1)-[(t)]->(C0), (C0)-[(id)]->(C1) ] ]
+ViewObj( List( mors_op, DecompositionOfMorphismInFinitelyGeneratedCategory ) );
+#! [ [  ], [ 1 ], [ 2 ], [ 0 ], [  ], [ 1, 0 ], [ 2, 0 ] ]
 #! @EndExample
 #! @EndChunk
