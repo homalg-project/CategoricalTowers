@@ -16,7 +16,7 @@
 #!  $A(3,0)=[~]$ & $A(3,1)=[~]$ & $A(3,2)=[~]$ & $A(3,3)=[\mathrm{id}_{3}, e, e^2]$ \\
 #! \end{tabular}
 #! \end{table} \\
-#! The data table consists of the following 5 entries:
+#! The data table consists of the following 5 entries and two optional entries:
 #! \begin{itemize}
 #!    \item the first entry is the ring $\mathbb{Q}$ (resp. $\mathbb{Z}$).
 #!    \item the second entry is the string "q(0,1,2,3)[a:0->1,b:1->3,c:0->2,d:2->3,e:3->3]"
@@ -35,6 +35,11 @@
 #!    \item the fifth entry is an array consisting of $4$ rows and $5$ columns. For example, the first entry of the $4$'th row is the matrix of the
 #!          linear map $$a\bullet(-)\bullet 3=\mathrm{Hom}(a,3):\mathrm{Hom}(1,3) \to \mathrm{Hom}(0,3)$$ because $3$ is the $4$'th object and $a:0 \to 1$ is the first generating morphism in $A$.
 #!          The matrix of the above linear map is clearly $[ [ 1, 0, 0, 0, 0, 0 ], [ 0, 0, 1, 0, 0, 0 ], [ 0, 0, 0, 0, 1, 0 ] ]$.
+#!    \item the optional sixth entry is \texttt{true} or \texttt{false} if it is known whether $A$ is admissible, and \texttt{fail} otherwise.
+#!    \item the optional seventh entry is a presentation of $A$ by defining linear relations, or \texttt{fail}.
+#!          Here it consists of the single relation $e^3=0$, encoded as the quadruple $[3,3,[1],[[4,4,4]]]$:
+#!          the relation is a linear combination of paths from the object with the $0$-based index $3$ to itself,
+#!          it has the single coefficient $1$, and the corresponding path traverses three times the generating morphism with the $0$-based index $4$.
 #! \end{itemize}
 #! @EndLatexOnly
 #! @Example
@@ -66,6 +71,12 @@ Perform( data_tables[4], Display );
 #! [ [  ], [ [ 1, 0, 0 ] ], [  ], [  ], [ [ 0, 1, 0 ], [ 0, 0, 1 ], [ 0, 0, 0 ] ] ]
 #! [ [  ], [  ], [  ], [ [ 1, 0, 0 ] ], [ [ 0, 1, 0 ], [ 0, 0, 1 ], [ 0, 0, 0 ] ] ]
 #! [ [  ], [  ], [  ], [  ], [ [ 0, 1, 0 ], [ 0, 0, 1 ], [ 0, 0, 0 ] ] ]
+data_tables[6];
+#! fail
+data_tables[7] = SetOfDefiningLinearRelationsOfLinearCategory( B );
+#! true
+data_tables[7];
+#! [ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ] ]
 A := AlgebroidFromDataTables( data_tables );
 #! Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
 #! 4 objects and 5 generating morphisms
@@ -159,12 +170,18 @@ v := RandomMorphism( T, T, 5 );;
 w := RandomMorphism( T, T, 5 );;
 HomStructure( PreCompose( [ u, v, w ] ) ) = PreCompose( HomStructure( v ), HomStructure( u, w ) );
 #! true
-Perform( SetOfDefiningLinearRelations( A ), Display );
+SetOfDefiningLinearRelations( A );
+#! [ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ] ]
+A_fail := AlgebroidFromDataTables(
+                  Concatenation( data_tables{[ 1 .. 6 ]}, [ fail ] ) );;
+Perform( SetOfDefiningLinearRelations( A_fail ), Display );
 #! [ 0, 3, [ 1 ], [ [ 0, 1, 4, 4, 4 ] ] ]
 #! [ 0, 3, [ 1 ], [ [ 2, 3, 4, 4, 4 ] ] ]
 #! [ 1, 3, [ 1 ], [ [ 1, 4, 4, 4 ] ] ]
 #! [ 2, 3, [ 1 ], [ [ 3, 4, 4, 4 ] ] ]
 #! [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ]
+SetOfDefiningLinearRelations( OppositeOfObjectFiniteCategory( A ) );
+#! [ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ] ]
 AA := TensorProductOfAlgebroids( A, A );
 #! Q-algebroid( {0⊗0,0⊗1,0⊗2,..,3⊗1,3⊗2,3⊗3}[0⊗a:0⊗0→0⊗1,0⊗b:0⊗1→0⊗3,
 #! 0⊗c:0⊗0→0⊗2,..,e⊗1:3⊗1→3⊗1,e⊗2:3⊗2→3⊗2,e⊗3:3⊗3→3⊗3] ) defined

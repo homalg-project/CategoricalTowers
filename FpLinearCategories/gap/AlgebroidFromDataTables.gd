@@ -54,7 +54,8 @@ DeclareCategory( "IsMorphismInFpAlgebroidFromDataTables",
 ####################################
 
 #! @Description
-#!  Construct an enrichted algebroid $A$ out of the <A>data_tables</A> consisting of $6$ entries:
+#!  Construct an enrichted algebroid $A$ out of the <A>data_tables</A> consisting of $7$ entries,
+#!  where the last two entries are optional:
 #!  * <A>data_tables</A>[1] is the commutative ring $k$ over which $A$ is linear.
 #!  * <A>data_tables</A>[2] is the underlying quiver or a string that can be used to constructe a CAP quiver. Suppose the number of objects is <C>nr_objs</C> and
 #!    the number of morphisms is <C>nr_mors</C>.
@@ -66,16 +67,30 @@ DeclareCategory( "IsMorphismInFpAlgebroidFromDataTables",
 #!    The entry $L[i][j]$ contains the matrices of the $k$-linear maps $\mathrm{Hom}_{A}(m_j,v_i)$ where $u_i$ and $m_j$ are the $i$'th object and the $j$'th generating morphism.
 #!  * <A>data_tables</A>[6]: <C>true</C> or <C>false</C> if the admissibility of the algebroid is known, and <C>fail</C> otherwise.
 #!    When not <C>fail</C>, this value is used to set the property <C>IsAdmissibleAlgebroid</C> on the resulting algebroid.
+#!  * <A>data_tables</A>[7]: a presentation of $A$ by defining linear relations among the generating morphisms, or <C>fail</C>.
+#!    The presentation is given in the output format of <C>SetOfDefiningLinearRelationsOfLinearCategory</C>, i.e.,
+#!    as a list of quadruples $[ s, t, [ c_1, \ldots, c_n ], [ w_1, \ldots, w_n ] ]$ where
+#!    $s$ and $t$ are the $0$-based indices of the source and target objects,
+#!    the $c_j$ are elements of $k$, and each $w_j$ is a list of $0$-based indices of generating morphisms forming a path from $s$ to $t$.
+#!    The quadruple states that the linear combination $\sum_j c_j \cdot w_j$ is zero in $A$.
+#!    When not <C>fail</C>, this list is the output of <C>SetOfDefiningLinearRelationsOfLinearCategory</C> for the resulting algebroid;
+#!    the constructor verifies that the relations hold in $A$ but not that they generate all relations among the generating morphisms.
+#!    When <C>fail</C> or omitted, <C>SetOfDefiningLinearRelationsOfLinearCategory</C> computes a
+#!    (in general not minimal) set of defining linear relations from the remaining data tables.
 #! @Arguments data_tables
 #! @Returns a &CAP; category
 DeclareOperation( "AlgebroidFromDataTables", [ IsDenseList ] );
 #! @InsertChunk AlgebroidFromDataTables
 
 #! @Description
-#!  Returns the 6-tuple data tables of a linear category.
+#!  Returns the 7-tuple data tables of a linear category.
 #! The output can be passed to the constructor <C>AlgebroidFromDataTables</C>.
 #! The 6th entry is <C>true</C> or <C>false</C> if <C>HasIsAdmissibleAlgebroid</C> holds
 #! for the category, and <C>fail</C> otherwise.
+#! The 7th entry consists of the defining linear relations of the category
+#! (see <C>SetOfDefiningLinearRelationsOfLinearCategory</C>), rewritten in terms of
+#! the objects and generating morphisms which are not zero,
+#! if the category can compute them, and is <C>fail</C> otherwise.
 #! @Arguments A
 #! @Returns a list
 DeclareAttribute( "DataTablesOfLinearCategory", IsCapCategory );

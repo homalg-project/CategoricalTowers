@@ -114,7 +114,7 @@ InstallMethod( AlgebroidFromDataTables,
   ],
   function ( CAP_NAMED_ARGUMENTS, input_data )
     local ring, q, name, A, ranks, hom_structure_objs_gmors, hom_structure_objs_mors, hom_structure_gmors_objs, hom_structure_mors_objs,
-    hom_structure_matrices, range_category_of_hom_structure;
+    hom_structure_matrices, range_category_of_hom_structure, relations, sources, targets, is_path, value_of_word, pos;
     
     ring := input_data[1];
     
@@ -155,6 +155,7 @@ InstallMethod( AlgebroidFromDataTables,
       rec( category_attribute_names :=
            [ "SetOfObjectsAsUnresolvableAttribute",
              "SetOfGeneratingMorphismsAsUnresolvableAttribute",
+             "SetOfDefiningLinearRelationsAsUnresolvableAttribute",
              "UnderlyingQuiver",
              "CommutativeSemiringOfLinearCategory",
              "DefiningTripleOfUnderlyingQuiver",
@@ -338,59 +339,113 @@ InstallMethod( AlgebroidFromDataTables,
         
     end );
     
-    ## The value of the composition of a basis element b: s → t with a generating morphism g: t → u
-    ## is a linear combination of the basis elements of Hom(s,u).
-    ## Since each basis element is represented by a word in the generating morphisms (the identities by the empty word),
-    ## this yields the relation
-    ##   word(b)⋅g - ∑_l c_l ⋅ word(b_l) = 0.
-    ## These relations suffice to rewrite any word as a linear combination of the words of the basis elements,
-    ## hence they form a set of defining relations.
-    ## The relations in which word(b)⋅g is the word of a basis element are trivial and are omitted.
-    AddSetOfDefiningLinearRelationsOfLinearCategory( A,
-      function ( A )
-        local nr_objs, gmors, bases, dec, one;
+    if Length( input_data ) >= 7 and input_data[7] <> fail then
         
-        nr_objs := Length( SetOfObjects( A ) );
+        ## a presentation of the defining linear relations is part of the data tables
+        relations := input_data[7];
         
-        gmors := SetOfGeneratingMorphisms( A );
+        sources := IndicesOfSources( q );
+        targets := IndicesOfTargets( q );
         
-        bases := BasesElements( A );
+        ## is `word` a list of 0-based indices of generating morphisms forming a path
+        ## from the object with the 0-based index `s` to the object with the 0-based index `t`?
+        is_path :=
+          function ( s, word, t )
+            
+            if not ( IsList( word ) and ForAll( word, i -> IsInt( i ) and 0 <= i and i < NumberOfMorphisms( q ) ) ) then
+                return false;
+            elif IsEmpty( word ) then
+                return s = t;
+            fi;
+            
+            return 1 + s = sources[1 + word[1]] and
+                   ForAll( [ 1 .. Length( word ) - 1 ], i -> targets[1 + word[i]] = sources[1 + word[i + 1]] ) and
+                   targets[1 + Last( word )] = 1 + t;
+            
+        end;
         
-        dec := DecompositionIndicesOfBasesElements( A );
+        if not ( IsList( relations ) and
+                 ForAll( relations, r ->
+                         IsList( r ) and Length( r ) = 4 and
+                         IsInt( r[1] ) and 0 <= r[1] and r[1] < NumberOfObjects( q ) and
+                         IsInt( r[2] ) and 0 <= r[2] and r[2] < NumberOfObjects( q ) and
+                         IsList( r[3] ) and IsList( r[4] ) and Length( r[3] ) = Length( r[4] ) and
+                         ForAll( r[4], word -> is_path( r[1], word, r[2] ) ) ) ) then
+            
+            Error( "the 7th entry of the data tables must either be `fail` or a list of quadruples [ s, t, coefficients, words ], ",
+                   "where s and t are 0-based indices of objects, `coefficients` is a list of ring elements, and ",
+                   "`words` is a list of the same length of lists of 0-based indices of generating morphisms forming paths from s to t\n" );
+            
+        fi;
         
-        one := One( CommutativeSemiringOfLinearCategory( A ) );
+        SetSetOfDefiningLinearRelationsAsUnresolvableAttribute( A, relations );
         
-        return Concatenation( List( [ 1 .. nr_objs ], s ->
-                 Concatenation( List( [ 1 .. nr_objs ], t ->
-                   Concatenation( List( [ 1 .. Length( bases[s][t] ) ], i ->
-                     Concatenation( List( Filtered( [ 1 .. Length( gmors ) ], j -> ObjectIndex( Source( gmors[j] ) ) = t ),
-                       function ( j )
-                         local u, word, product, coeffs, support;
-                         
-                         u := ObjectIndex( Target( gmors[j] ) );
-                         
-                         word := Concatenation( dec[s][t][i], [ j ] );
-                         
-                         product := PreCompose( A, bases[s][t][i], gmors[j] );
-                         
-                         coeffs := CoefficientsList( product );
-                         
-                         support := IndicesOfSupportMorphisms( product );
-                         
-                         if Length( support ) = 1 and IsOne( coeffs[support[1]] ) and dec[s][u][support[1]] = word then
-                             return [ ];
-                         fi;
-                         
-                         ## the indices in the data tables are 1-based
-                         return [ NTuple( 4,
-                                          -1 + s,
-                                          -1 + u,
-                                          Concatenation( [ one ], List( support, l -> -coeffs[l] ) ),
-                                          List( Concatenation( [ word ], List( support, l -> dec[s][u][l] ) ), w -> List( w, i -> -1 + i ) ) ) ];
-                         
-                       end ) ) ) ) ) ) ) );
+        ##
+        AddSetOfDefiningLinearRelationsOfLinearCategory( A,
+          function ( A )
+            
+            return SetOfDefiningLinearRelationsAsUnresolvableAttribute( A );
+            
+        end );
         
-    end );
+    else
+        
+        ## no presentation of the defining linear relations is part of the data tables, so compute one:
+        ## The value of the composition of a basis element b: s → t with a generating morphism g: t → u
+        ## is a linear combination of the basis elements of Hom(s,u).
+        ## Since each basis element is represented by a word in the generating morphisms (the identities by the empty word),
+        ## this yields the relation
+        ##   word(b)⋅g - ∑_l c_l ⋅ word(b_l) = 0.
+        ## These relations suffice to rewrite any word as a linear combination of the words of the basis elements,
+        ## hence they form a set of defining relations, which is in general not minimal.
+        ## The relations in which word(b)⋅g is the word of a basis element are trivial and are omitted.
+        AddSetOfDefiningLinearRelationsOfLinearCategory( A,
+          function ( A )
+            local nr_objs, gmors, bases, dec, one;
+            
+            nr_objs := Length( SetOfObjects( A ) );
+            
+            gmors := SetOfGeneratingMorphisms( A );
+            
+            bases := BasesElements( A );
+            
+            dec := DecompositionIndicesOfBasesElements( A );
+            
+            one := One( CommutativeSemiringOfLinearCategory( A ) );
+            
+            return Concatenation( List( [ 1 .. nr_objs ], s ->
+                     Concatenation( List( [ 1 .. nr_objs ], t ->
+                       Concatenation( List( [ 1 .. Length( bases[s][t] ) ], i ->
+                         Concatenation( List( Filtered( [ 1 .. Length( gmors ) ], j -> ObjectIndex( Source( gmors[j] ) ) = t ),
+                           function ( j )
+                             local u, word, product, coeffs, support;
+                             
+                             u := ObjectIndex( Target( gmors[j] ) );
+                             
+                             word := Concatenation( dec[s][t][i], [ j ] );
+                             
+                             product := PreCompose( A, bases[s][t][i], gmors[j] );
+                             
+                             coeffs := CoefficientsList( product );
+                             
+                             support := IndicesOfSupportMorphisms( product );
+                             
+                             if Length( support ) = 1 and IsOne( coeffs[support[1]] ) and dec[s][u][support[1]] = word then
+                                 return [ ];
+                             fi;
+                             
+                             ## the indices in the data tables are 1-based
+                             return [ NTuple( 4,
+                                              -1 + s,
+                                              -1 + u,
+                                              Concatenation( [ one ], List( support, l -> -coeffs[l] ) ),
+                                              List( Concatenation( [ word ], List( support, l -> dec[s][u][l] ) ), w -> List( w, i -> -1 + i ) ) ) ];
+                             
+                           end ) ) ) ) ) ) ) );
+            
+        end );
+        
+    fi;
     
     ##
     AddIsWellDefinedForObjects( A,
@@ -1282,7 +1337,7 @@ InstallMethod( OppositeOfObjectFiniteCategory,
           [ IsFpAlgebroidFromDataTables ],
   
   function ( A )
-    local is_admissible, data_tables, A_op;
+    local is_admissible, relations, data_tables, A_op;
     
     if HasIsAdmissibleAlgebroid( A ) then
         is_admissible := IsAdmissibleAlgebroid( A );
@@ -1290,13 +1345,21 @@ InstallMethod( OppositeOfObjectFiniteCategory,
         is_admissible := CategoryDatum( A )[6];
     fi;
     
-    data_tables := NTuple( 6,
+    if Length( CategoryDatum( A ) ) >= 7 and CategoryDatum( A )[7] <> fail then
+        ## passing to the opposite category swaps sources and targets and reverses the words
+        relations := List( CategoryDatum( A )[7], r -> NTuple( 4, r[2], r[1], r[3], List( r[4], word -> Reversed( word ) ) ) );
+    else
+        relations := fail;
+    fi;
+    
+    data_tables := NTuple( 7,
                     CategoryDatum( A )[1],
                     OppositeQuiver( UnderlyingQuiver( A ) ),
                     TransposedMat( List( CategoryDatum( A )[3], s -> List( s, hom_st -> List( hom_st, indices -> Reversed( indices ) ) ) ) ),
                     CategoryDatum( A )[5],
                     CategoryDatum( A )[4],
-                    is_admissible );
+                    is_admissible,
+                    relations );
     
     A_op := AlgebroidFromDataTables( data_tables : colors := A!.colors, range_of_HomStructure := RangeCategoryOfHomomorphismStructure( A ) );
     
