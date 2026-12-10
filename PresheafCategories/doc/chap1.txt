@@ -138,8 +138,6 @@
     [4X[28X* IsCategoryWithDecidableColifts[128X[104X
     [4X[28X* IsCategoryWithDecidableLifts[128X[104X
     [4X[28X* IsFiniteCategory[128X[104X
-    [4X[28X* IsFinitelyPresentedCategory[128X[104X
-    [4X[28X* IsFinitelyPresentedLinearCategory[128X[104X
     [4X[28X* IsEquippedWithHomomorphismStructure[128X[104X
     [4X[28X* IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms[128X[104X
     [4X[28X* IsLeftClosedMonoidalCategory[128X[104X
@@ -151,6 +149,9 @@
     [4X[28X* IsAbelianCategoryWithEnoughProjectives[128X[104X
     [4X[28X* IsAdditiveMonoidalCategory[128X[104X
     [4X[28X* IsElementaryTopos[128X[104X
+    [4X[28Xand not yet algorithmically[128X[104X
+    [4X[28X* IsFinitelyPresentedCategory[128X[104X
+    [4X[28X* IsFinitelyPresentedLinearCategory[128X[104X
     [4X[28Xand furthermore mathematically[128X[104X
     [4X[28X* IsLocallyOfFiniteInjectiveDimension[128X[104X
     [4X[28X* IsLocallyOfFiniteProjectiveDimension[128X[104X
