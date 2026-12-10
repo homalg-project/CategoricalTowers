@@ -10,7 +10,7 @@ SetPackageInfo( rec(
 
 PackageName := "FunctorCategories",
 Subtitle := "Categories of functors",
-Version := "2026.12-06",
+Version := "2026.12-07",
 Date := "2026-12-10",
 Date := "2026-12-10",
 License := "GPL-2.0-or-later",
@@ -89,7 +89,7 @@ Dependencies := rec(
                    [ "GAPDoc", ">= 1.5" ],
                    [ "ToolsForHomalg", ">= 2026.04-01" ],
                    [ "RingsForHomalg", ">= 2020.02.04" ],
-                   [ "CAP", ">= 2026.12-14" ],
+                   [ "CAP", ">= 2026.12-15" ],
                    [ "MonoidalCategories", ">= 2026.06-01" ],
                    [ "CartesianCategories", ">= 2026.06-01" ],
                    [ "LinearAlgebraForCAP", ">= 2026.04-02" ],
