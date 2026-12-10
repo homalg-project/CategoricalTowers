@@ -1,9 +1,9 @@
 #! @Chunk ListKnownDoctrines
 
 #! @Example
-LoadPackage( "FunctorCategories", ">= 2026.12-03", false );
+LoadPackage( "FunctorCategories", ">= 2026.12-04", false );
 #! true
 Length( ListKnownDoctrines( ) );
-#! 89
+#! 90
 # @drop_example_in_Julia
 #! @EndExample

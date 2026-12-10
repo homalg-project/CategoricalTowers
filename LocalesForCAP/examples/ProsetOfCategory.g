@@ -25,9 +25,10 @@ Display( P );
 #! * IsThinCategory
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
-#! * IsFinitelyGeneratedCategory
 #! * IsFiniteCategory
 #! * IsEquippedWithHomomorphismStructure
+#! and not yet algorithmically
+#! * IsFinitelyGeneratedCategory
 Display( SetOfObjects( P ) );
 #! [ An object in the proset given by: (a), An object in the proset given by: (b) ]
 P.a = P.b;

@@ -16,10 +16,11 @@ Display( IntervalCategory );
 #!  which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
-#! * IsFinitelyGeneratedCategory
 #! * IsFiniteCategory
 #! * IsEquippedWithHomomorphismStructure
 #! * IsBooleanAlgebra
+#! and not yet algorithmically
+#! * IsFinitelyGeneratedCategory
 SetOfObjects( IntervalCategory );
 #! [ <(⊥)>, <(⊤)> ]
 SetOfGeneratingMorphisms( IntervalCategory );
@@ -33,11 +34,11 @@ Display( PSh );
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
-#! * IsFinitelyGeneratedCategory
 #! * IsFiniteCategory
 #! * IsEquippedWithHomomorphismStructure
 #! * IsHeytingAlgebra
 #! and not yet algorithmically
+#! * IsFinitelyGeneratedCategory
 #! * IsBiHeytingAlgebra
 Y := YonedaEmbeddingOfSourceCategory( PSh );
 #! Yoneda embedding functor

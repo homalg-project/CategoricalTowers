@@ -24,10 +24,11 @@ Display( P );
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
-#! * IsFinitelyGeneratedCategory
 #! * IsPosetCategory
 #! * IsFiniteCategory
 #! * IsEquippedWithHomomorphismStructure
+#! and not yet algorithmically
+#! * IsFinitelyGeneratedCategory
 SetOfObjects( P );
 #! [ An object in the poset given by: (a) ]
 P.a = P.b;

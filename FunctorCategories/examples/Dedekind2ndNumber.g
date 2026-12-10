@@ -26,11 +26,11 @@ Display( Dist );
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
-#! * IsFinitelyGeneratedCategory
 #! * IsFiniteCategory
 #! * IsEquippedWithHomomorphismStructure
 #! * IsHeytingAlgebra
 #! and not yet algorithmically
+#! * IsFinitelyGeneratedCategory
 #! * IsBiHeytingAlgebra
 Length( SetOfObjects( Dist ) );
 #! 6
