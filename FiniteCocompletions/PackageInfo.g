@@ -10,7 +10,7 @@ SetPackageInfo( rec(
 
 PackageName := "FiniteCocompletions",
 Subtitle := "Finite (co)product/(co)limit (co)completions",
-Version := "2026.12-04",
+Version := "2026.12-05",
 Date := "2026-12-10",
 Date := "2026-12-10",
 License := "GPL-2.0-or-later",
@@ -88,7 +88,7 @@ Dependencies := rec(
   GAP := ">= 4.13.0",
   NeededOtherPackages := [
                    [ "GAPDoc", ">= 1.5" ],
-                   [ "CAP", ">= 2026.12-14" ],
+                   [ "CAP", ">= 2026.12-15" ],
                    [ "MonoidalCategories", ">= 2026.06-01" ],
                    [ "CartesianCategories", ">= 2026.07-01" ],
                    [ "AdditiveClosuresForCAP", ">= 2026.06-02" ],
