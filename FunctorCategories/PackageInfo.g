@@ -10,9 +10,9 @@ SetPackageInfo( rec(
 
 PackageName := "FunctorCategories",
 Subtitle := "Categories of functors",
-Version := "2026.12-07",
-Date := "2026-12-10",
-Date := "2026-12-10",
+Version := "2026.12-08",
+Date := "2026-12-11",
+Date := "2026-12-11",
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -98,7 +98,7 @@ Dependencies := rec(
                    [ "Toposes", ">= 2025.12-02" ],
                    [ "FinSetsForCAP", ">= 2026.12-02" ],
                    [ "LocalesForCAP", ">= 2026.12-07" ],
-                   [ "FpCategories", ">= 2026.12-05" ],
+                   [ "FpCategories", ">= 2026.12-08" ],
                    [ "PresheafCategories", ">= 2026.12-03" ],
                    [ "FiniteCocompletions", ">= 2026.12-03" ],
                    [ "Algebroids", ">= 2026.12-02" ],
