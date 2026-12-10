@@ -10,9 +10,9 @@ SetPackageInfo( rec(
 
 PackageName := "ToolsForCategoricalTowers",
 Subtitle := "Tools for CategoricalTowers",
-Version := "2026.12-04",
-Date := "2026-12-07",
-Date := "2026-12-07",
+Version := "2026.12-05",
+Date := "2026-12-10",
+Date := "2026-12-10",
 License := "GPL-2.0-or-later",
 
 Persons := [
