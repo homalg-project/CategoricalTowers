@@ -54,10 +54,8 @@
     [4X[25Xgap>[125X [27XViewObj( mors );[127X[104X
     [4X[28X[ [id(C0)]:(C0) → (C0), [id]:(C1) → (C0), [s]:(C0) → (C1), [t]:(C0) → (C1),[128X[104X
     [4X[28X  [id(C1)]:(C1) → (C1), [id⋅s]:(C1) → (C1), [id⋅t]:(C1) → (C1) ][128X[104X
-    [4X[25Xgap>[125X [27XViewObj( List( mors, DecompositionOfMorphismInCategory ) );[127X[104X
-    [4X[28X[ [  ], [ [id]:(C1) → (C0) ], [ [s]:(C0) → (C1) ], [ [t]:(C0) → (C1) ],[128X[104X
-    [4X[28X  [  ], [ [id]:(C1) → (C0), [s]:(C0) → (C1) ],[128X[104X
-    [4X[28X  [ [id]:(C1) → (C0), [t]:(C0) → (C1) ] ][128X[104X
+    [4X[25Xgap>[125X [27XViewObj( List( mors, DecompositionOfMorphismInFinitelyGeneratedCategory ) );[127X[104X
+    [4X[28X[ [  ], [ 0 ], [ 1 ], [ 2 ], [  ], [ 0, 1 ], [ 0, 2 ] ][128X[104X
     [4X[25Xgap>[125X [27XC := CategoryFromDataTables( Delta1 );[127X[104X
     [4X[28XPathCategory( FinQuiver( "Delta(C0,C1)[id:C1→C0,s:C0→C1,t:C0→C1]" ) )[128X[104X
     [4X[28X/ [ s⋅id = id(C0), t⋅id = id(C0) ][128X[104X
@@ -67,10 +65,8 @@
     [4X[25Xgap>[125X [27XViewObj( morsC );[127X[104X
     [4X[28X[ (C0)-[(C0)]->(C0), (C1)-[(id)]->(C0), (C0)-[(s)]->(C1), (C0)-[(t)]->(C1),[128X[104X
     [4X[28X  (C1)-[(C1)]->(C1), (C1)-[(id*s)]->(C1), (C1)-[(id*t)]->(C1) ][128X[104X
-    [4X[25Xgap>[125X [27XViewObj( List( morsC, DecompositionOfMorphismInCategory ) );[127X[104X
-    [4X[28X[ [  ], [ (C1)-[(id)]->(C0) ], [ (C0)-[(s)]->(C1) ], [ (C0)-[(t)]->(C1) ],[128X[104X
-    [4X[28X  [  ], [ (C1)-[(id)]->(C0), (C0)-[(s)]->(C1) ],[128X[104X
-    [4X[28X  [ (C1)-[(id)]->(C0), (C0)-[(t)]->(C1) ] ][128X[104X
+    [4X[25Xgap>[125X [27XViewObj( List( morsC, DecompositionOfMorphismInFinitelyGeneratedCategory ) );[127X[104X
+    [4X[28X[ [  ], [ 0 ], [ 1 ], [ 2 ], [  ], [ 0, 1 ], [ 0, 2 ] ][128X[104X
     [4X[25Xgap>[125X [27XNerveTruncatedInDegree2Data( C ) = NerveTruncatedInDegree2Data( Delta1 );[127X[104X
     [4X[28Xtrue[128X[104X
     [4X[25Xgap>[125X [27XViewObj( IndicesOfGeneratingMorphisms( C ) );[127X[104X
@@ -82,14 +78,13 @@
     [4X[28XPathCategory( FinQuiver( "Delta(C0,C1)[id:C1→C0,s:C0→C1,t:C0→C1]" ) )[128X[104X
     [4X[28X/ [ s⋅id = id(C0), t⋅id = id(C0) ]:[128X[104X
     [4X[28X[128X[104X
-    [4X[28X20 primitive operations were used to derive 56 operations for this category[128X[104X
+    [4X[28X20 primitive operations were used to derive 57 operations for this category[128X[104X
     [4X[28Xwhich algorithmically[128X[104X
     [4X[28X* IsCategoryWithDecidableColifts[128X[104X
     [4X[28X* IsCategoryWithDecidableLifts[128X[104X
     [4X[28X* IsFiniteCategory[128X[104X
-    [4X[28X* IsEquippedWithHomomorphismStructure[128X[104X
-    [4X[28Xand not yet algorithmically[128X[104X
     [4X[28X* IsFinitelyPresentedCategory[128X[104X
+    [4X[28X* IsEquippedWithHomomorphismStructure[128X[104X
     [4X[25Xgap>[125X [27XC0 := CreateObject( C, 0 );[127X[104X
     [4X[28X<(C0)>[128X[104X
     [4X[25Xgap>[125X [27XIsWellDefined( C0 );[127X[104X
@@ -199,10 +194,8 @@
     [4X[25Xgap>[125X [27XViewObj( List( mors, OppositeMorphismInOppositeCategoryFromDataTables ) );[127X[104X
     [4X[28X[ (C0)-[(C0)]->(C0), (C0)-[(id)]->(C1), (C1)-[(s)]->(C0), (C1)-[(t)]->(C0),[128X[104X
     [4X[28X(C1)-[(C1)]->(C1), (C1)-[(s*id)]->(C1), (C1)-[(t*id)]->(C1) ][128X[104X
-    [4X[25Xgap>[125X [27XViewObj( List( mors, DecompositionOfMorphismInCategory ) );[127X[104X
-    [4X[28X[ [  ], [ (C1)-[(id)]->(C0) ], [ (C0)-[(s)]->(C1) ], [ (C0)-[(t)]->(C1) ],[128X[104X
-    [4X[28X  [  ], [ (C1)-[(id)]->(C0), (C0)-[(s)]->(C1) ],[128X[104X
-    [4X[28X  [ (C1)-[(id)]->(C0), (C0)-[(t)]->(C1) ] ][128X[104X
+    [4X[25Xgap>[125X [27XViewObj( List( mors, DecompositionOfMorphismInFinitelyGeneratedCategory ) );[127X[104X
+    [4X[28X[ [  ], [ 0 ], [ 1 ], [ 2 ], [  ], [ 0, 1 ], [ 0, 2 ] ][128X[104X
     [4X[25Xgap>[125X [27XC_op := OppositeOfObjectFiniteCategory( C );[127X[104X
     [4X[28XOpposite([128X[104X
     [4X[28XPathCategory( FinQuiver( "Delta(C0,C1)[id:C1→C0,s:C0→C1,t:C0→C1]" ) )[128X[104X
@@ -217,10 +210,8 @@
     [4X[25Xgap>[125X [27XViewObj( mors_op );[127X[104X
     [4X[28X[ (C0)-[(C0)]->(C0), (C1)-[(s)]->(C0), (C1)-[(t)]->(C0), (C0)-[(id)]->(C1),[128X[104X
     [4X[28X  (C1)-[(C1)]->(C1), (C1)-[(s*id)]->(C1), (C1)-[(t*id)]->(C1) ][128X[104X
-    [4X[25Xgap>[125X [27XViewObj( List( mors_op, DecompositionOfMorphismInCategory ) );[127X[104X
-    [4X[28X[ [  ], [ (C1)-[(s)]->(C0) ], [ (C1)-[(t)]->(C0) ], [ (C0)-[(id)]->(C1) ],[128X[104X
-    [4X[28X  [  ], [ (C1)-[(s)]->(C0), (C0)-[(id)]->(C1) ],[128X[104X
-    [4X[28X  [ (C1)-[(t)]->(C0), (C0)-[(id)]->(C1) ] ][128X[104X
+    [4X[25Xgap>[125X [27XViewObj( List( mors_op, DecompositionOfMorphismInFinitelyGeneratedCategory ) );[127X[104X
+    [4X[28X[ [  ], [ 1 ], [ 2 ], [ 0 ], [  ], [ 1, 0 ], [ 2, 0 ] ][128X[104X
   [4X[32X[104X
   
   [1X3.2-2 CategoryFromDataTables[101X

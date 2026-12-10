@@ -119,10 +119,8 @@ PathCategory( FinQuiver( "Delta(C0,C1)[id:C1→C0,s:C0→C1,t:C0→C1]" ) )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( mors );</span>
 [ [id(C0)]:(C0) → (C0), [id]:(C1) → (C0), [s]:(C0) → (C1), [t]:(C0) → (C1),
   [id(C1)]:(C1) → (C1), [id⋅s]:(C1) → (C1), [id⋅t]:(C1) → (C1) ]
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( List( mors, DecompositionOfMorphismInCategory ) );</span>
-[ [  ], [ [id]:(C1) → (C0) ], [ [s]:(C0) → (C1) ], [ [t]:(C0) → (C1) ],
-  [  ], [ [id]:(C1) → (C0), [s]:(C0) → (C1) ],
-  [ [id]:(C1) → (C0), [t]:(C0) → (C1) ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( List( mors, DecompositionOfMorphismInFinitelyGeneratedCategory ) );</span>
+[ [  ], [ 0 ], [ 1 ], [ 2 ], [  ], [ 0, 1 ], [ 0, 2 ] ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := CategoryFromDataTables( Delta1 );</span>
 PathCategory( FinQuiver( "Delta(C0,C1)[id:C1→C0,s:C0→C1,t:C0→C1]" ) )
 / [ s⋅id = id(C0), t⋅id = id(C0) ]
@@ -132,10 +130,8 @@ PathCategory( FinQuiver( "Delta(C0,C1)[id:C1→C0,s:C0→C1,t:C0→C1]" ) )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( morsC );</span>
 [ (C0)-[(C0)]-&gt;(C0), (C1)-[(id)]-&gt;(C0), (C0)-[(s)]-&gt;(C1), (C0)-[(t)]-&gt;(C1),
   (C1)-[(C1)]-&gt;(C1), (C1)-[(id*s)]-&gt;(C1), (C1)-[(id*t)]-&gt;(C1) ]
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( List( morsC, DecompositionOfMorphismInCategory ) );</span>
-[ [  ], [ (C1)-[(id)]-&gt;(C0) ], [ (C0)-[(s)]-&gt;(C1) ], [ (C0)-[(t)]-&gt;(C1) ],
-  [  ], [ (C1)-[(id)]-&gt;(C0), (C0)-[(s)]-&gt;(C1) ],
-  [ (C1)-[(id)]-&gt;(C0), (C0)-[(t)]-&gt;(C1) ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( List( morsC, DecompositionOfMorphismInFinitelyGeneratedCategory ) );</span>
+[ [  ], [ 0 ], [ 1 ], [ 2 ], [  ], [ 0, 1 ], [ 0, 2 ] ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">NerveTruncatedInDegree2Data( C ) = NerveTruncatedInDegree2Data( Delta1 );</span>
 true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( IndicesOfGeneratingMorphisms( C ) );</span>
@@ -147,14 +143,13 @@ A CAP category with name
 PathCategory( FinQuiver( "Delta(C0,C1)[id:C1→C0,s:C0→C1,t:C0→C1]" ) )
 / [ s⋅id = id(C0), t⋅id = id(C0) ]:
 
-20 primitive operations were used to derive 56 operations for this category
+20 primitive operations were used to derive 57 operations for this category
 which algorithmically
 * IsCategoryWithDecidableColifts
 * IsCategoryWithDecidableLifts
 * IsFiniteCategory
-* IsEquippedWithHomomorphismStructure
-and not yet algorithmically
 * IsFinitelyPresentedCategory
+* IsEquippedWithHomomorphismStructure
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C0 := CreateObject( C, 0 );</span>
 &lt;(C0)&gt;
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( C0 );</span>
@@ -264,10 +259,8 @@ true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( List( mors, OppositeMorphismInOppositeCategoryFromDataTables ) );</span>
 [ (C0)-[(C0)]-&gt;(C0), (C0)-[(id)]-&gt;(C1), (C1)-[(s)]-&gt;(C0), (C1)-[(t)]-&gt;(C0),
 (C1)-[(C1)]-&gt;(C1), (C1)-[(s*id)]-&gt;(C1), (C1)-[(t*id)]-&gt;(C1) ]
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( List( mors, DecompositionOfMorphismInCategory ) );</span>
-[ [  ], [ (C1)-[(id)]-&gt;(C0) ], [ (C0)-[(s)]-&gt;(C1) ], [ (C0)-[(t)]-&gt;(C1) ],
-  [  ], [ (C1)-[(id)]-&gt;(C0), (C0)-[(s)]-&gt;(C1) ],
-  [ (C1)-[(id)]-&gt;(C0), (C0)-[(t)]-&gt;(C1) ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( List( mors, DecompositionOfMorphismInFinitelyGeneratedCategory ) );</span>
+[ [  ], [ 0 ], [ 1 ], [ 2 ], [  ], [ 0, 1 ], [ 0, 2 ] ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C_op := OppositeOfObjectFiniteCategory( C );</span>
 Opposite(
 PathCategory( FinQuiver( "Delta(C0,C1)[id:C1→C0,s:C0→C1,t:C0→C1]" ) )
@@ -282,10 +275,8 @@ true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( mors_op );</span>
 [ (C0)-[(C0)]-&gt;(C0), (C1)-[(s)]-&gt;(C0), (C1)-[(t)]-&gt;(C0), (C0)-[(id)]-&gt;(C1),
   (C1)-[(C1)]-&gt;(C1), (C1)-[(s*id)]-&gt;(C1), (C1)-[(t*id)]-&gt;(C1) ]
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( List( mors_op, DecompositionOfMorphismInCategory ) );</span>
-[ [  ], [ (C1)-[(s)]-&gt;(C0) ], [ (C1)-[(t)]-&gt;(C0) ], [ (C0)-[(id)]-&gt;(C1) ],
-  [  ], [ (C1)-[(s)]-&gt;(C0), (C0)-[(id)]-&gt;(C1) ],
-  [ (C1)-[(t)]-&gt;(C0), (C0)-[(id)]-&gt;(C1) ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( List( mors_op, DecompositionOfMorphismInFinitelyGeneratedCategory ) );</span>
+[ [  ], [ 1 ], [ 2 ], [ 0 ], [  ], [ 1, 0 ], [ 2, 0 ] ]
 </pre></div>
 
 <p><a id="X8553D54A7FCD77B2" name="X8553D54A7FCD77B2"></a></p>
