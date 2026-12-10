@@ -95,40 +95,40 @@ InstallMethod( \/,
         [ IsString, IsAbelianClosure ],
         
   function( name, abelian_closure )
-    local  F, Y, Yc;
+    local  C, Y, c, Yc;
     
-    F := UnderlyingCategory( abelian_closure );
+    C := UnderlyingCategory( abelian_closure );
     
     Y := EmbeddingOfUnderlyingCategory( abelian_closure );
     
-    Yc := CallFuncListAtRuntime( ApplyFunctor, [ Y, F.(name) ] );
+    c := C.(name);
     
-    if IsObjectInAbelianClosure( Yc ) then
-        
-        SetIsProjective( Yc, true );
-        
-    elif IsMorphismInAbelianClosure( Yc ) then
+    Yc := CallFuncListAtRuntime( ApplyFunctor, [ Y, c ] );
+    
+    if IsMorphismInAbelianClosure( Yc ) then
         
         if CanCompute( abelian_closure, "IsMonomorphism" ) then
             IsMonomorphism( Yc );
-        fi;
-        
-        if CanCompute( abelian_closure, "IsSplitMonomorphism" ) then
-            IsSplitMonomorphism( Yc );
         fi;
         
         if CanCompute( abelian_closure, "IsEpimorphism" ) then
             IsEpimorphism( Yc );
         fi;
         
-        if CanCompute( abelian_closure, "IsSplitEpimorphism" ) then
-            IsSplitEpimorphism( Yc );
+        ## split mono/epi are preserved by any functor and reflected by fully faithful functors
+        
+        if CanCompute( C, "IsSplitMonomorphism" ) then
+            SetIsSplitMonomorphism( Yc, IsSplitMonomorphism( c ) );
+        fi;
+        
+        if CanCompute( C, "IsSplitEpimorphism" ) then
+            SetIsSplitEpimorphism( Yc, IsSplitEpimorphism( c ) );
         fi;
         
         ## IsIsomorphism = IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if CanCompute( abelian_closure, "IsIsomorphism" ) then
-            IsIsomorphism( Yc );
+        ## we add this here in case the logic is deactivated:
+        if CanCompute( C, "IsIsomorphism" ) then
+            SetIsIsomorphism( Yc, IsIsomorphism( c ) );
         fi;
         
     fi;

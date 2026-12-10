@@ -18,10 +18,10 @@ ModelingCategory( PC );
 #! Opposite( FiniteStrictCoproductCompletion( Opposite(
 #! FreeCategory( RightQuiver( "Q(a,b)[]" ) ) ) ) )
 a := PC.a;
-#! <An object in
+#! <An injective object in
 #!  FiniteStrictProductCompletion( FreeCategory( RightQuiver( "Q(a,b)[]" ) ) )>
 b := PC.b;
-#! <An object in
+#! <An injective object in
 #!  FiniteStrictProductCompletion( FreeCategory( RightQuiver( "Q(a,b)[]" ) ) )>
 ab := DirectProduct( a, b );
 #! <An object in

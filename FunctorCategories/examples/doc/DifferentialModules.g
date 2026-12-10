@@ -1,11 +1,11 @@
 #! @Chunk DifferentialModules
 
-LoadPackage( "FunctorCategories" );
-
 #! We illustrate how the category of functors can be used to model differential modules.
 #! First, create a quiver $q$ with one vertex 1 and one edge $t$.
 
 #! @Example
+LoadPackage( "FunctorCategories", false );
+#! true
 q := RightQuiver( "q(1)[t:1->1]" );
 #! q(1)[t:1->1]
 # @drop_example_in_Julia

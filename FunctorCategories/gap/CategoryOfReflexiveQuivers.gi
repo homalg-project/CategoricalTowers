@@ -380,9 +380,9 @@ InstallOtherMethod( \/,
         [ IsString, IsCategoryOfReflexiveQuivers ],
         
   function ( name, category_of_quivers )
-    local F, Y, Yc;
+    local C, Y, c, Yc;
     
-    F := UnderlyingCategory( category_of_quivers );
+    C := UnderlyingCategory( category_of_quivers );
     
     Y := EmbeddingOfUnderlyingCategory( category_of_quivers );
     
@@ -394,7 +394,9 @@ InstallOtherMethod( \/,
         name := "id";
     fi;
     
-    Yc := CallFuncListAtRuntime( ApplyFunctor, [ Y, name / F ] );
+    c := name / C;
+    
+    Yc := CallFuncListAtRuntime( ApplyFunctor, [ Y, c ] );
     
     if IsObjectInCategoryOfReflexiveQuivers( Yc ) then
         
@@ -406,22 +408,24 @@ InstallOtherMethod( \/,
             IsMonomorphism( Yc );
         fi;
         
-        if CanCompute( category_of_quivers, "IsSplitMonomorphism" ) then
-            IsSplitMonomorphism( Yc );
-        fi;
-        
         if CanCompute( category_of_quivers, "IsEpimorphism" ) then
             IsEpimorphism( Yc );
         fi;
         
-        if CanCompute( category_of_quivers, "IsSplitEpimorphism" ) then
-            IsSplitEpimorphism( Yc );
+        ## split mono/epi are preserved by any functor and reflected by fully faithful functors
+        
+        if CanCompute( C, "IsSplitMonomorphism" ) then
+            SetIsSplitMonomorphism( Yc, IsSplitMonomorphism( c ) );
+        fi;
+        
+        if CanCompute( C, "IsSplitEpimorphism" ) then
+            SetIsSplitEpimorphism( Yc, IsSplitEpimorphism( c ) );
         fi;
         
         ## IsIsomorphism = IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if CanCompute( category_of_quivers, "IsIsomorphism" ) then
-            IsIsomorphism( Yc );
+        ## we add this here in case the logic is deactivated:
+        if CanCompute( C, "IsIsomorphism" ) then
+            SetIsIsomorphism( Yc, IsIsomorphism( c ) );
         fi;
         
     fi;

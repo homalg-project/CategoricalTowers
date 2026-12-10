@@ -2,9 +2,7 @@
 
 
 #! @Example
-LoadPackage( "FunctorCategories" );
-#! true
-LoadPackage( "FiniteCocompletions" );
+LoadPackage( "FunctorCategories", false );
 #! true
 q := FinQuiver( "Q(SG,SR,TG,TR)[rhoS:SR->SG,rhoT:TR->TG,phi:SG->TG,chi:SR->TR]" );
 #! FinQuiver( "Q(SG,SR,TG,TR)[rhoS:SR→SG,rhoT:TR→TG,phi:SG→TG,chi:SR→TR]" )

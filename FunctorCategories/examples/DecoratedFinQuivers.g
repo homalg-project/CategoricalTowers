@@ -3,7 +3,7 @@
 #! In the following we construct the category of decorated finite quivers:
 
 #! @Example
-LoadPackage( "FunctorCategories" );
+LoadPackage( "FunctorCategories", false );
 #! true
 FinQuivers;
 #! FinQuivers

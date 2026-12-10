@@ -261,18 +261,19 @@ InstallMethod( \/,
         [ IsString, IsFiniteStrictProductCompletion ],
         
   function( name, PC )
-    local C, Y, Yc;
+    local C, Y, c, Yc;
     
     C := UnderlyingCategory( PC );
     
     Y := EmbeddingOfUnderlyingCategory( PC );
     
-    Yc := CallFuncListAtRuntime( ApplyFunctor, [ Y, C.(name) ] );
+    c := C.(name);
+    
+    Yc := CallFuncListAtRuntime( ApplyFunctor, [ Y, c ] );
     
     if IsObjectInFiniteStrictProductCompletion( Yc ) then
-
-        #TODO: is this true?
-        #SetIsInjective( Yc, true );
+        
+        SetIsInjective( Yc, true );
         
     elif IsMorphismInFiniteStrictProductCompletion( Yc ) then
         
@@ -280,22 +281,24 @@ InstallMethod( \/,
             IsMonomorphism( Yc );
         fi;
         
-        if CanCompute( PC, "IsSplitMonomorphism" ) then
-            IsSplitMonomorphism( Yc );
-        fi;
-        
         if CanCompute( PC, "IsEpimorphism" ) then
             IsEpimorphism( Yc );
         fi;
         
-        if CanCompute( PC, "IsSplitEpimorphism" ) then
-            IsSplitEpimorphism( Yc );
+        ## split mono/epi are preserved by any functor and reflected by fully faithful functors
+        
+        if CanCompute( C, "IsSplitMonomorphism" ) then
+            SetIsSplitMonomorphism( Yc, IsSplitMonomorphism( c ) );
+        fi;
+        
+        if CanCompute( C, "IsSplitEpimorphism" ) then
+            SetIsSplitEpimorphism( Yc, IsSplitEpimorphism( c ) );
         fi;
         
         ## IsIsomorphism = IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if CanCompute( PC, "IsIsomorphism" ) then
-            IsIsomorphism( Yc );
+        ## we add this here in case the logic is deactivated:
+        if CanCompute( C, "IsIsomorphism" ) then
+            SetIsIsomorphism( Yc, IsIsomorphism( c ) );
         fi;
         
     fi;

@@ -11,13 +11,13 @@ mUP := FiniteStrictCoproductCompletionOfObjectFiniteCategory( P );
 #! FiniteStrictCoproductCompletionOfObjectFiniteCategory(
 #! PathCategory( FinQuiver( "q(a,b,c)[m:a→b,n:b→c]" ) ) )
 a := mUP.a;
-#! <An object in FiniteStrictCoproductCompletionOfObjectFiniteCategory(
+#! <A projective object in FiniteStrictCoproductCompletionOfObjectFiniteCategory(
 #!  PathCategory( FinQuiver( "q(a,b,c)[m:a→b,n:b→c]" ) ) )>
 b := mUP.b;
-#! <An object in FiniteStrictCoproductCompletionOfObjectFiniteCategory(
+#! <A projective object in FiniteStrictCoproductCompletionOfObjectFiniteCategory(
 #!  PathCategory( FinQuiver( "q(a,b,c)[m:a→b,n:b→c]" ) ) )>
 c := mUP.c;
-#! <An object in FiniteStrictCoproductCompletionOfObjectFiniteCategory(
+#! <A projective object in FiniteStrictCoproductCompletionOfObjectFiniteCategory(
 #!  PathCategory( FinQuiver( "q(a,b,c)[m:a→b,n:b→c]" ) ) )>
 m := mUP.m;
 #! <A morphism in FiniteStrictCoproductCompletionOfObjectFiniteCategory(

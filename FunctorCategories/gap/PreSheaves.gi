@@ -3084,13 +3084,15 @@ InstallMethod( \/,
         [ IsString, IsPreSheafCategoryOfFpEnrichedCategory ],
         
   function( name, PSh )
-    local Y, F, Yc;
+    local C, Y, c, Yc;
+    
+    C := Source( PSh );
     
     Y := YonedaEmbeddingOfSourceCategory( PSh );
     
-    F := SourceOfFunctor( Y );
+    c := C.(name);
     
-    Yc := CallFuncListAtRuntime( ApplyFunctor, [ Y, F.(name) ] );
+    Yc := CallFuncListAtRuntime( ApplyFunctor, [ Y, c ] );
     
     if IsObjectInPreSheafCategory( Yc ) then
         
@@ -3102,22 +3104,24 @@ InstallMethod( \/,
             IsMonomorphism( Yc );
         fi;
         
-        if CanCompute( PSh, "IsSplitMonomorphism" ) then
-            IsSplitMonomorphism( Yc );
-        fi;
-        
         if CanCompute( PSh, "IsEpimorphism" ) then
             IsEpimorphism( Yc );
         fi;
         
-        if CanCompute( PSh, "IsSplitEpimorphism" ) then
-            IsSplitEpimorphism( Yc );
+        ## split mono/epi are preserved by any functor and reflected by fully faithful functors
+        
+        if CanCompute( C, "IsSplitMonomorphism" ) then
+            SetIsSplitMonomorphism( Yc, IsSplitMonomorphism( c ) );
+        fi;
+        
+        if CanCompute( C, "IsSplitEpimorphism" ) then
+            SetIsSplitEpimorphism( Yc, IsSplitEpimorphism( c ) );
         fi;
         
         ## IsIsomorphism = IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if CanCompute( PSh, "IsIsomorphism" ) then
-            IsIsomorphism( Yc );
+        ## we add this here in case the logic is deactivated:
+        if CanCompute( C, "IsIsomorphism" ) then
+            SetIsIsomorphism( Yc, IsIsomorphism( c ) );
         fi;
         
     fi;

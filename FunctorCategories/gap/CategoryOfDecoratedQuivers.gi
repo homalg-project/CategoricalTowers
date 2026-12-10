@@ -320,76 +320,6 @@ InstallMethod( Subobject,
 end );
 
 ##
-InstallMethod( EmbeddingOfUnderlyingCategory,
-        "for a category of decorated quivers",
-        [ IsCategoryOfDecoratedQuivers ],
-        
-  function ( category_of_quivers )
-    local Y, U;
-    
-    Y := YonedaEmbedding( UnderlyingCategory( category_of_quivers ) );
-    
-    U := CapFunctor( "UnwrappingFunctor", RangeOfFunctor( Y ), category_of_quivers );
-    
-    AddObjectFunction( U,
-            F -> CreateDecoratedQuiver( category_of_quivers, Triple( Cardinality( F.V ), Cardinality( F.A ), ListN( AsList( F.s ), AsList( F.t ), { s, t } -> Pair( s, t ) ) ) ) );
-    
-    AddMorphismFunction( U,
-            { source, eta, range } -> CreateDecoratedQuiverMorphism( category_of_quivers, source, Pair( AsList( eta.V ), AsList( eta.A ) ), range ) );
-    
-    return PreCompose( Y, U );
-    
-end );
-
-##
-InstallOtherMethod( \/,
-        "for a string and a category of decorated quivers",
-        [ IsString, IsCategoryOfDecoratedQuivers ],
-        
-  function ( name, category_of_quivers )
-    local F, Y, Yc;
-    
-    F := UnderlyingCategory( category_of_quivers );
-    
-    Y := EmbeddingOfUnderlyingCategory( category_of_quivers );
-    
-    Yc := CallFuncListAtRuntime( ApplyFunctor, [ Y, name / F ] );
-    
-    if IsObjectInCategoryOfDecoratedQuivers( Yc ) then
-        
-        SetIsProjective( Yc, true );
-        
-    elif IsMorphismInCategoryOfDecoratedQuivers( Yc ) then
-        
-        if CanCompute( category_of_quivers, "IsMonomorphism" ) then
-            IsMonomorphism( Yc );
-        fi;
-        
-        if CanCompute( category_of_quivers, "IsSplitMonomorphism" ) then
-            IsSplitMonomorphism( Yc );
-        fi;
-        
-        if CanCompute( category_of_quivers, "IsEpimorphism" ) then
-            IsEpimorphism( Yc );
-        fi;
-        
-        if CanCompute( category_of_quivers, "IsSplitEpimorphism" ) then
-            IsSplitEpimorphism( Yc );
-        fi;
-        
-        ## IsIsomorphism = IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if CanCompute( category_of_quivers, "IsIsomorphism" ) then
-            IsIsomorphism( Yc );
-        fi;
-        
-    fi;
-    
-    return Yc;
-    
-end );
-
-##
 InstallOtherMethod( \/,
         "for a string and an object in a category of decorated quivers",
         [ IsString, IsObjectInCategoryOfDecoratedQuivers ],
@@ -412,7 +342,6 @@ InstallOtherMethod( \/,
 end );
 
 #= comment for Julia
-INSTALL_DOT_METHOD( IsCategoryOfDecoratedQuivers );
 INSTALL_DOT_METHOD( IsObjectInCategoryOfDecoratedQuivers );
 INSTALL_DOT_METHOD( IsMorphismInCategoryOfDecoratedQuivers );
 

@@ -265,43 +265,15 @@ InstallMethod( \/,
         [ IsString, IsCategoryOfColimitQuivers ],
         
   function( name, ColimitQuivers )
-    local C, Y, Yc;
+    local C, Y, c, Yc;
     
     C := UnderlyingCategory( ColimitQuivers );
     
     Y := EmbeddingOfUnderlyingCategory( ColimitQuivers );
     
-    Yc := Y( C.(name) );
+    c := C.(name);
     
-    if IsObjectInCategoryOfColimitQuivers( Yc ) then
-        
-        SetIsProjective( Yc, true );
-        
-    elif IsMorphismInCategoryOfColimitQuivers( Yc ) then
-        
-        if CanCompute( ColimitQuivers, "IsMonomorphism" ) then
-            IsMonomorphism( Yc );
-        fi;
-        
-        if CanCompute( ColimitQuivers, "IsSplitMonomorphism" ) then
-            IsSplitMonomorphism( Yc );
-        fi;
-        
-        if CanCompute( ColimitQuivers, "IsEpimorphism" ) then
-            IsEpimorphism( Yc );
-        fi;
-        
-        if CanCompute( ColimitQuivers, "IsSplitEpimorphism" ) then
-            IsSplitEpimorphism( Yc );
-        fi;
-        
-        ## IsIsomorphism = IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if CanCompute( ColimitQuivers, "IsIsomorphism" ) then
-            IsIsomorphism( Yc );
-        fi;
-        
-    fi;
+    Yc := Y( c );
     
     return Yc;
     

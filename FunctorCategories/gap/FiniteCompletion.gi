@@ -81,13 +81,15 @@ InstallMethod( \/,
         [ IsString, IsFiniteCompletion ],
         
   function( name, finite_completion )
-    local F, Y, Yc;
+    local C, Y, c, Yc;
     
-    F := UnderlyingCategory( finite_completion );
+    C := UnderlyingCategory( finite_completion );
     
     Y := EmbeddingOfUnderlyingCategory( finite_completion );
     
-    Yc := CallFuncListAtRuntime( ApplyFunctor, [ Y, F.(name) ] );
+    c := C.(name);
+    
+    Yc := CallFuncListAtRuntime( ApplyFunctor, [ Y, c ] );
     
     if IsObjectInFiniteCompletion( Yc ) then
         
@@ -95,27 +97,29 @@ InstallMethod( \/,
         
     elif IsMorphismInFiniteCompletion( Yc ) then
         
-        #if CanCompute( finite_completion, "IsMonomorphism" ) then
-        #    IsMonomorphism( Yc );
-        #fi;
+        if CanCompute( finite_completion, "IsMonomorphism" ) then
+            IsMonomorphism( Yc );
+        fi;
         
-        #if CanCompute( finite_completion, "IsSplitMonomorphism" ) then
-        #    IsSplitMonomorphism( Yc );
-        #fi;
+        if CanCompute( finite_completion, "IsEpimorphism" ) then
+            IsEpimorphism( Yc );
+        fi;
         
-        #if CanCompute( finite_completion, "IsEpimorphism" ) then
-        #    IsEpimorphism( Yc );
-        #fi;
+        ## split mono/epi are preserved by any functor and reflected by fully faithful functors
         
-        #if CanCompute( finite_completion, "IsSplitEpimorphism" ) then
-        #    IsSplitEpimorphism( Yc );
-        #fi;
+        if CanCompute( C, "IsSplitMonomorphism" ) then
+            SetIsSplitMonomorphism( Yc, IsSplitMonomorphism( c ) );
+        fi;
+        
+        if CanCompute( C, "IsSplitEpimorphism" ) then
+            SetIsSplitEpimorphism( Yc, IsSplitEpimorphism( c ) );
+        fi;
         
         ## IsIsomorphism = IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        #if CanCompute( finite_completion, "IsIsomorphism" ) then
-        #    IsIsomorphism( Yc );
-        #fi;
+        ## we add this here in case the logic is deactivated:
+        if CanCompute( C, "IsIsomorphism" ) then
+            SetIsIsomorphism( Yc, IsIsomorphism( c ) );
+        fi;
         
     fi;
     

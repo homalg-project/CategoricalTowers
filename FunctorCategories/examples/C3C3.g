@@ -1,8 +1,8 @@
 #! @Chunk C3C3
 
-LoadPackage( "FunctorCategories" );
-
 #! @Example
+LoadPackage( "FunctorCategories", false );
+#! true
 q := RightQuiver( "q(2)[a:1->1,b:1->2,c:2->2]" );
 #! q(2)[a:1->1,b:1->2,c:2->2]
 C3C3 := Category( q, [ [ q.a^3, q.1 ], [ q.ab, q.bc ], [ q.c^3, q.2 ] ] );

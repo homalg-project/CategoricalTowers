@@ -16,10 +16,10 @@ UC := FiniteStrictCoproductCompletion( C );
 #! FiniteStrictCoproductCompletion(
 #! FreeCategory( RightQuiver( "Q(A,B)[f:A->B,g:A->B]" ) ) )
 A := UC.A;
-#! <An object in FiniteStrictCoproductCompletion(
+#! <A projective object in FiniteStrictCoproductCompletion(
 #!  FreeCategory( RightQuiver( "Q(A,B)[f:A->B,g:A->B]" ) ) )>
 B := UC.B;
-#! <An object in FiniteStrictCoproductCompletion(
+#! <A projective object in FiniteStrictCoproductCompletion(
 #!  FreeCategory( RightQuiver( "Q(A,B)[f:A->B,g:A->B]" ) ) )>
 Display( A );
 #! [ 1, [ C.A ] ]

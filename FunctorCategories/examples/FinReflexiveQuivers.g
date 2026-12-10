@@ -3,7 +3,7 @@
 #! In the following we construct the category of finite reflexive quivers:
 
 #! @Example
-LoadPackage( "FunctorCategories" );
+LoadPackage( "FunctorCategories", false );
 #! true
 FinReflexiveQuivers;
 #! FinReflexiveQuivers

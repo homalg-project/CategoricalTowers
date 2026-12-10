@@ -976,13 +976,15 @@ InstallMethod( \/,
         [ IsString, IsFunctorCategory ],
         
   function( name, Hom )
-    local opY, F, opYc;
+    local C, opY, c, opYc;
+    
+    C := Source( Hom );
     
     opY := YonedaEmbeddingOfOppositeOfSourceCategory( Hom );
     
-    F := SourceOfFunctor( opY );
+    c := C.(name);
     
-    opYc := opY( F.(name) );
+    opYc := opY( c );
     
     if IsObjectInPreSheafCategory( opYc ) then
         
@@ -994,22 +996,26 @@ InstallMethod( \/,
             IsMonomorphism( opYc );
         fi;
         
-        if CanCompute( Hom, "IsSplitMonomorphism" ) then
-            IsSplitMonomorphism( opYc );
+        ## the contravariant Yoneda embedding is fully faithful
+        if CanCompute( C, "IsSplitMonomorphism" ) then
+            SetIsSplitMonomorphism( opYc, IsSplitEpimorphism( c ) );
         fi;
         
         if CanCompute( Hom, "IsEpimorphism" ) then
             IsEpimorphism( opYc );
         fi;
         
-        if CanCompute( Hom, "IsSplitEpimorphism" ) then
-            IsSplitEpimorphism( opYc );
+        ## the contravariant Yoneda embedding is fully faithful
+        if CanCompute( C, "IsSplitEpimorphism" ) then
+            SetIsSplitEpimorphism( opYc, IsSplitMonomorphism( c ) );
         fi;
         
         ## IsIsomorphism = IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if CanCompute( Hom, "IsIsomorphism" ) then
-            IsIsomorphism( opYc );
+        ## we add this here in case the logic is deactivated:
+        
+        ## the contravariant Yoneda embedding is fully faithful
+        if CanCompute( C, "IsIsomorphism" ) then
+            SetIsIsomorphism( opYc, IsIsomorphism( c ) );
         fi;
         
     fi;

@@ -1,10 +1,10 @@
 #! @BeginChunk YonedaComposition
 
-LoadPackage( "FunctorCategories" );
-
 #! We compute part of the nerve of the full subcategory of the simplicial category $\Delta$ on the objects $[0], [1], [2]$.
 
 #! @Example
+LoadPackage( "FunctorCategories", false );
+#! true
 Delta2 := SimplicialCategoryTruncatedInDegree( 2 );
 #! PathCategory( FinQuiver(
 #!   "Delta(C0,C1,C2)[id:C1→C0,s:C0→C1,t:C0→C1,
