@@ -115,6 +115,8 @@
     [4X[28X[128X[104X
     [4X[28X18 primitive operations were used to derive 33 operations for this category[128X[104X
     [4X[28Xwhich algorithmically[128X[104X
+    [4X[28X* IsObjectFiniteCategory[128X[104X
+    [4X[28Xand not yet algorithmically[128X[104X
     [4X[28X* IsFinitelyPresentedCategory[128X[104X
     [4X[25Xgap>[125X [27XDisplay( SetOfObjects( C ) );[127X[104X
     [4X[28X[ (0), (1), (2), (3), (4), (5) ][128X[104X
@@ -161,8 +163,9 @@
     [4X[28X* IsCategoryWithDecidableColifts[128X[104X
     [4X[28X* IsCategoryWithDecidableLifts[128X[104X
     [4X[28X* IsFiniteCategory[128X[104X
-    [4X[28X* IsFinitelyPresentedCategory[128X[104X
     [4X[28X* IsEquippedWithHomomorphismStructure[128X[104X
+    [4X[28Xand not yet algorithmically[128X[104X
+    [4X[28X* IsFinitelyPresentedCategory[128X[104X
     [4X[25Xgap>[125X [27X"0" / qC;[127X[104X
     [4X[28X(0)[128X[104X
     [4X[25Xgap>[125X [27XObjectIndex( qC.("0") );[127X[104X
@@ -254,8 +257,9 @@
     [4X[28X* IsCategoryWithDecidableColifts[128X[104X
     [4X[28X* IsCategoryWithDecidableLifts[128X[104X
     [4X[28X* IsFiniteCategory[128X[104X
-    [4X[28X* IsFinitelyPresentedCategory[128X[104X
     [4X[28X* IsEquippedWithHomomorphismStructure[128X[104X
+    [4X[28Xand not yet algorithmically[128X[104X
+    [4X[28X* IsFinitelyPresentedCategory[128X[104X
     [4X[25Xgap>[125X [27XHomStructure( "0" / P, "5" / P );[127X[104X
     [4X[28X|3|[128X[104X
     [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );[127X[104X

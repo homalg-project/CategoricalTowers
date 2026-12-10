@@ -10,8 +10,8 @@ SetPackageInfo( rec(
 
 PackageName := "FpCategories",
 Subtitle := "Finitely presented categories by generating quivers and relations",
-Version := "2026.12-06",
-Date := "2026-12-08",
+Version := "2026.12-07",
+Date := "2026-12-10",
 License := "GPL-2.0-or-later",
 
 
@@ -85,7 +85,7 @@ Dependencies := rec(
   GAP := ">= 4.13.0",
   NeededOtherPackages := [
                    [ "GAPDoc", ">= 1.5" ],
-                   [ "CAP", ">= 2026.12-12" ],
+                   [ "CAP", ">= 2026.12-15" ],
                    [ "CartesianCategories", ">= 2026.09-01" ],
                    [ "ToolsForCategoricalTowers", ">= 2026.09-01" ],
                    [ "QuotientCategories", ">= 2025.12-02" ],
