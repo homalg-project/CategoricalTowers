@@ -1,5 +1,5 @@
 name: ToolsForCategoricalTowers
-version: "2026.12-05"
+version: "2026.12-06"
 license: "GPL-2.0-or-later"
 date: 2026-12-10
 description: |
@@ -17,7 +17,7 @@ GAP: ">= 4.13.0"
 
 needed-pkgs:
     - name: "CAP"
-      version: ">= 2026.12-12"
+      version: ">= 2026.12-15"
       url: "https://homalg-project.github.io/pkg/CAP"
     - name: "MonoidalCategories"
       version: ">= 2026.06-01"
@@ -40,11 +40,11 @@ packageinfo: https://homalg-project.github.io/CategoricalTowers/ToolsForCategori
 
 downloads:
     - name: .tar.gz
-      url: https://github.com/homalg-project/CategoricalTowers/releases/download/ToolsForCategoricalTowers-2026.12-05/ToolsForCategoricalTowers-2026.12-05.tar.gz
+      url: https://github.com/homalg-project/CategoricalTowers/releases/download/ToolsForCategoricalTowers-2026.12-06/ToolsForCategoricalTowers-2026.12-06.tar.gz
     - name: .zip
-      url: https://github.com/homalg-project/CategoricalTowers/releases/download/ToolsForCategoricalTowers-2026.12-05/ToolsForCategoricalTowers-2026.12-05.zip
+      url: https://github.com/homalg-project/CategoricalTowers/releases/download/ToolsForCategoricalTowers-2026.12-06/ToolsForCategoricalTowers-2026.12-06.zip
 
-pdf: https://github.com/homalg-project/CategoricalTowers/releases/download/ToolsForCategoricalTowers-2026.12-05/ToolsForCategoricalTowers-2026.12-05-manual.pdf
+pdf: https://github.com/homalg-project/CategoricalTowers/releases/download/ToolsForCategoricalTowers-2026.12-06/ToolsForCategoricalTowers-2026.12-06-manual.pdf
 
 abstract: |
 
@@ -57,7 +57,7 @@ citeas: |
     <p class='BibEntry'>
     [<span class='BibKey'>Bar10</span>]   <b class='BibAuthor'>Barakat, M.</b>,
      <i class='BibTitle'>ToolsForCategoricalTowers, Tools for CategoricalTowers,
-             Version 2026.12-05</i>
+             Version 2026.12-06</i>
      (<span class='BibYear'>2-10</span>)<br />
     (<span class='BibNote'>GAP package</span>),
     <span class='BibHowpublished'><a href="https://homalg-project.github.io/pkg/ToolsForCategoricalTowers">https://homalg-project.github.io/pkg/ToolsForCategoricalTowers</a></span>.
@@ -69,7 +69,7 @@ bibtex: |
       author =           {Barakat, M.},
       title =            {{ToolsForCategoricalTowers},         {Tools        for
                           CategoricalTowers},                          {V}ersion
-                          2026.12\texttt{\symbol{45}}05},
+                          2026.12\texttt{\symbol{45}}06},
       month =            {6\texttt{\symbol{45}}},
       year =             {2\texttt{\symbol{45}}10},
       note =             {GAP package},

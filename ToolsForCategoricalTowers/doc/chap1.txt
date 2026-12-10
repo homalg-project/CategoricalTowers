@@ -39,10 +39,10 @@
   [33X[0;0YThe function takes no arguments and returns the list of known doctrines.[133X
   
   [4X[32X  Example  [32X[104X
-    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", ">= 2026.12-03", false );[127X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", ">= 2026.12-04", false );[127X[104X
     [4X[28Xtrue[128X[104X
     [4X[25Xgap>[125X [27XLength( ListKnownDoctrines( ) );[127X[104X
-    [4X[28X89[128X[104X
+    [4X[28X90[128X[104X
     [4X[25Xgap>[125X [27X# @drop_example_in_Julia[127X[104X
   [4X[32X[104X
   
