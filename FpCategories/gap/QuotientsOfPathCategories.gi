@@ -98,6 +98,14 @@ InstallOtherMethod( QuotientCategory,
         
     end );
     
+    ## any representative yields a word, so use the given one
+    AddDecompositionOfMorphismInFinitelyGeneratedCategory( quo_C,
+      function( quo_C, mor )
+        
+        return List( MorphismIndices( MorphismDatum( quo_C, mor ) ), i -> -1 + Int( i ) );
+        
+    end );
+    
     if HasFiniteNumberOfMacaulayMorphisms( C, leading_monomials ) then
         
         SetIsFiniteCategory( quo_C, true );

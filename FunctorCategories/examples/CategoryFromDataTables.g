@@ -49,7 +49,7 @@ L := [ Delta2.it, Delta2.id, Delta2.t ];
 #! [ (C2)-[(it)]->(C1), (C1)-[(id)]->(C0), (C0)-[(t)]->(C1) ]
 mor := PreComposeList( L );
 #! (C2)-[(it*pt*is)]->(C1)
-DecompositionOfMorphismInCategory( mor );
+SetOfGeneratingMorphisms( Delta2 ){1 + DecompositionOfMorphismInFinitelyGeneratedCategory( mor )};
 #! [ (C2)-[(it)]->(C1), (C1)-[(pt)]->(C2), (C2)-[(is)]->(C1) ]
 NL := N( mor );
 #! |7| → |26|

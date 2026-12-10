@@ -215,6 +215,14 @@ InstallMethod( PathCategory,
     end );
     
     ##
+    AddDecompositionOfMorphismInFinitelyGeneratedCategory( C,
+      function ( C, mor )
+        
+        return List( MorphismIndices( mor ), i -> -1 + Int( i ) );
+        
+    end );
+    
+    ##
     AddRandomObjectByInteger( C,
       function ( C, n )
         

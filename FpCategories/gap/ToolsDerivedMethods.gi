@@ -75,3 +75,47 @@ AddDerivationToCAP( IsEpimorphism,
   CategoryGetters := rec( range_cat := RangeCategoryOfHomomorphismStructure ),
   CategoryFilter := cat -> HasDefiningTripleOfUnderlyingQuiver( cat ) and HasRangeCategoryOfHomomorphismStructure( cat )
 );
+
+## The following two derivations are not installed as primitive operations
+## in order to exclude them from the precompilation of the respective categories.
+## ToDo: Consider installing these derivations as primitive operations if needed for precompilation.
+
+##
+AddDerivationToCAP( DecompositionOfMorphismInFinitelyGeneratedCategory,
+        "DecompositionOfMorphismInFinitelyGeneratedCategory for a category from data tables",
+        [ [ InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure, 1 ] ],
+        
+  function ( C, mor )
+    local s, t, m;
+    
+    s := IndexOfObject( Source( mor ) );
+    t := IndexOfObject( Target( mor ) );
+    
+    ## the position of `mor` in Hom(s,t)
+    m := AsList( InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure( C, mor ) )[1];
+    
+    return DecompositionIndicesOfAllMorphisms( C )[1 + t][1 + s][1 + m];
+    
+  end :
+  CategoryFilter := IsCategoryFromDataTables
+);
+
+##
+AddDerivationToCAP( DecompositionOfMorphismInFinitelyGeneratedCategory,
+        "DecompositionOfMorphismInFinitelyGeneratedCategory for a category from nerve data",
+        [ [ InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure, 1 ] ],
+        
+  function ( C, mor )
+    local s, t, m;
+    
+    s := AsList( MapOfObject( Source( mor ) ) )[1];
+    t := AsList( MapOfObject( Target( mor ) ) )[1];
+    
+    ## the position of `mor` in Hom(s,t)
+    m := AsList( InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure( C, mor ) )[1];
+    
+    return DecompositionIndicesOfAllMorphisms( C )[1 + t][1 + s][1 + m];
+    
+  end :
+  CategoryFilter := IsCategoryFromNerveData
+);
