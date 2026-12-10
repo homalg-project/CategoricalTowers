@@ -31,6 +31,8 @@ Display( C );
 #!
 #! 18 primitive operations were used to derive 33 operations for this category
 #! which algorithmically
+#! * IsObjectFiniteCategory
+#! and not yet algorithmically
 #! * IsFinitelyPresentedCategory
 Display( SetOfObjects( C ) );
 #! [ (0), (1), (2), (3), (4), (5) ]
@@ -77,8 +79,9 @@ Display( qC );
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
 #! * IsFiniteCategory
-#! * IsFinitelyPresentedCategory
 #! * IsEquippedWithHomomorphismStructure
+#! and not yet algorithmically
+#! * IsFinitelyPresentedCategory
 "0" / qC;
 #! (0)
 ObjectIndex( qC.("0") );
