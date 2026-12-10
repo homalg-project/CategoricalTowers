@@ -1,7 +1,7 @@
 name: FunctorCategories
-version: "2026.12-05"
+version: "2026.12-06"
 license: "GPL-2.0-or-later"
-date: 2026-12-07
+date: 2026-12-10
 description: |
     Categories of functors
 
@@ -81,11 +81,11 @@ packageinfo: https://homalg-project.github.io/CategoricalTowers/FunctorCategorie
 
 downloads:
     - name: .tar.gz
-      url: https://github.com/homalg-project/CategoricalTowers/releases/download/FunctorCategories-2026.12-05/FunctorCategories-2026.12-05.tar.gz
+      url: https://github.com/homalg-project/CategoricalTowers/releases/download/FunctorCategories-2026.12-06/FunctorCategories-2026.12-06.tar.gz
     - name: .zip
-      url: https://github.com/homalg-project/CategoricalTowers/releases/download/FunctorCategories-2026.12-05/FunctorCategories-2026.12-05.zip
+      url: https://github.com/homalg-project/CategoricalTowers/releases/download/FunctorCategories-2026.12-06/FunctorCategories-2026.12-06.zip
 
-pdf: https://github.com/homalg-project/CategoricalTowers/releases/download/FunctorCategories-2026.12-05/FunctorCategories-2026.12-05-manual.pdf
+pdf: https://github.com/homalg-project/CategoricalTowers/releases/download/FunctorCategories-2026.12-06/FunctorCategories-2026.12-06-manual.pdf
 
 abstract: |
 
@@ -96,10 +96,10 @@ keywords: |
     functors, natural transformations, finitely presented categories, functors into categories, functors into pre-additive categories, functors into additive categories, functors into pre-abelian categories, functors into abelian categories.
 citeas: |
     <p class='BibEntry'>
-    [<span class='BibKey'>BS07</span>]   <b class='BibAuthor'>Barakat, M. and Saleh, K.</b>,
+    [<span class='BibKey'>BS10</span>]   <b class='BibAuthor'>Barakat, M. and Saleh, K.</b>,
      <i class='BibTitle'>FunctorCategories, Categories of functors,
-             Version 2026.12-05</i>
-     (<span class='BibYear'>2-07</span>)<br />
+             Version 2026.12-06</i>
+     (<span class='BibYear'>2-10</span>)<br />
     (<span class='BibNote'>GAP package</span>),
     <span class='BibHowpublished'><a href="https://homalg-project.github.io/pkg/FunctorCategories">https://homalg-project.github.io/pkg/FunctorCategories</a></span>.
     </p>
@@ -109,9 +109,9 @@ bibtex: |
     @misc{ FunctorCategories,
       author =           {Barakat, M. and Saleh, K.},
       title =            {{FunctorCategories},    {Categories    of   functors},
-                          {V}ersion 2026.12\texttt{\symbol{45}}05},
+                          {V}ersion 2026.12\texttt{\symbol{45}}06},
       month =            {6\texttt{\symbol{45}}},
-      year =             {2\texttt{\symbol{45}}07},
+      year =             {2\texttt{\symbol{45}}10},
       note =             {GAP package},
       howpublished =     {\href
                           {https://homalg-project.github.io/pkg/FunctorCategories}
@@ -124,6 +124,6 @@ bibtex: |
                           into     additive     categories;     functors    into
                           pre\texttt{\symbol{45}}abelian   categories;  functors
                           into abelian categories},
-      printedkey =       {BS07}
+      printedkey =       {BS10}
     }
 

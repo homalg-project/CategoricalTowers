@@ -111,6 +111,8 @@
   multisets or finite maps):[133X
   
   [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );[127X[104X
+    [4X[28Xtrue[128X[104X
     [4X[25Xgap>[125X [27XFinBouquets;[127X[104X
     [4X[28XFinBouquets[128X[104X
     [4X[25Xgap>[125X [27XC := UnderlyingCategory( FinBouquets );[127X[104X

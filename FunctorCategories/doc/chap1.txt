@@ -181,6 +181,8 @@
   category [23X\Delta[123X on the objects [23X[0], [1], [2][123X.[133X
   
   [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );[127X[104X
+    [4X[28Xtrue[128X[104X
     [4X[25Xgap>[125X [27XDelta2 := SimplicialCategoryTruncatedInDegree( 2 );[127X[104X
     [4X[28XPathCategory( FinQuiver([128X[104X
     [4X[28X  "Delta(C0,C1,C2)[id:C1→C0,s:C0→C1,t:C0→C1,[128X[104X
@@ -336,6 +338,8 @@
   edge [23Xt[123X.[133X
   
   [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories" );[127X[104X
+    [4X[28Xtrue[128X[104X
     [4X[25Xgap>[125X [27Xq := RightQuiver( "q(1)[t:1->1]" );[127X[104X
     [4X[28Xq(1)[t:1->1][128X[104X
     [4X[25Xgap>[125X [27X# @drop_example_in_Julia[127X[104X
@@ -861,6 +865,8 @@
   modules. First, create a quiver [23Xq[123X with one vertex 1 and one edge [23Xt[123X.[133X
   
   [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );[127X[104X
+    [4X[28Xtrue[128X[104X
     [4X[25Xgap>[125X [27Xq := RightQuiver( "q(1)[t:1->1]" );[127X[104X
     [4X[28Xq(1)[t:1->1][128X[104X
     [4X[25Xgap>[125X [27X# @drop_example_in_Julia[127X[104X
@@ -1303,6 +1309,8 @@
   [1X1.5-3 [33X[0;0YThe category of equivariant maps as a category of functors[133X[101X
   
   [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );[127X[104X
+    [4X[28Xtrue[128X[104X
     [4X[25Xgap>[125X [27Xq := RightQuiver( "q(2)[a:1->1,b:1->2,c:2->2]" );[127X[104X
     [4X[28Xq(2)[a:1->1,b:1->2,c:2->2][128X[104X
     [4X[25Xgap>[125X [27XC3C3 := Category( q, [ [ q.a^3, q.1 ], [ q.ab, q.bc ], [ q.c^3, q.2 ] ] );[127X[104X

@@ -11,6 +11,8 @@
   classes of objects:[133X
   
   [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );[127X[104X
+    [4X[28Xtrue[128X[104X
     [4X[25Xgap>[125X [27Xq := RightQuiver( "q(1)[a:1->1]" );[127X[104X
     [4X[28Xq(1)[a:1->1][128X[104X
     [4X[25Xgap>[125X [27XC2 := Category( q, [ [ q.a^2, q.1 ] ] );[127X[104X
@@ -81,6 +83,8 @@
   [1X12.1-2 [33X[0;0YReflexive nonprojective[133X[101X
   
   [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );[127X[104X
+    [4X[28Xtrue[128X[104X
     [4X[25Xgap>[125X [27Xq := RightQuiver( "q(1)[t:1->1]" );[127X[104X
     [4X[28Xq(1)[t:1->1][128X[104X
     [4X[25Xgap>[125X [27XF := FreeCategory( q );[127X[104X

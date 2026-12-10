@@ -355,6 +355,8 @@ PreSheaves( Algebroid( Q, FreeCategory( RightQuiver( "q(3)[a:1-&gt;2,b:2-&gt;3]"
 
 
 <div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories", false );</span>
+true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">q := RightQuiver( "q(4)[x:1-&gt;1,a:1-&gt;2,b:2-&gt;4,c:1-&gt;3,d:3-&gt;4,y:4-&gt;4]" );</span>
 q(4)[x:1-&gt;1,a:1-&gt;2,b:2-&gt;4,c:1-&gt;3,d:3-&gt;4,y:4-&gt;4]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">F := FreeCategory( q );</span>
@@ -489,6 +491,8 @@ true
 
 
 <div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories", false );</span>
+true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">q := FinQuiver( "q(4)[x:1-&gt;1,a:1-&gt;2,b:2-&gt;4,c:1-&gt;3,d:3-&gt;4,y:4-&gt;4]" );</span>
 FinQuiver( "q(1,2,3,4)[x:1→1,a:1→2,b:2→4,c:1→3,d:3→4,y:4→4]" )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">F := PathCategory( q );</span>

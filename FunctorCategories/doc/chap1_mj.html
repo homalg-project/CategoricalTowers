@@ -256,6 +256,8 @@
 
 
 <div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories", false );</span>
+true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Delta2 := SimplicialCategoryTruncatedInDegree( 2 );</span>
 PathCategory( FinQuiver(
   "Delta(C0,C1,C2)[id:C1→C0,s:C0→C1,t:C0→C1,
@@ -425,6 +427,8 @@ SkeletalFinSets ) given by the above data
 
 
 <div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories" );</span>
+true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">q := RightQuiver( "q(1)[t:1-&gt;1]" );</span>
 q(1)[t:1-&gt;1]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># @drop_example_in_Julia</span>
@@ -959,6 +963,8 @@ true
 
 
 <div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories", false );</span>
+true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">q := RightQuiver( "q(1)[t:1-&gt;1]" );</span>
 q(1)[t:1-&gt;1]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># @drop_example_in_Julia</span>
@@ -1426,6 +1432,8 @@ true
 
 
 <div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories", false );</span>
+true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">q := RightQuiver( "q(2)[a:1-&gt;1,b:1-&gt;2,c:2-&gt;2]" );</span>
 q(2)[a:1-&gt;1,b:1-&gt;2,c:2-&gt;2]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C3C3 := Category( q, [ [ q.a^3, q.1 ], [ q.ab, q.bc ], [ q.c^3, q.2 ] ] );</span>
