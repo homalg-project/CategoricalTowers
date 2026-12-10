@@ -84,7 +84,7 @@
     [4X[28X6[128X[104X
     [4X[25Xgap>[125X [27XM := Lhat.M;[127X[104X
     [4X[28XAn object in the poset given by: \[128X[104X
-    [4X[28X<An object in FiniteStrictProductCompletion( PosetOfCategory( \[128X[104X
+    [4X[28X<An injective object in FiniteStrictProductCompletion( PosetOfCategory( \[128X[104X
     [4X[28XPathCategory( FinQuiver( "q(M,A,B,J)[a:M→A,b:M→B,i:A→J,j:B→J]" ) ) ) )>[128X[104X
     [4X[25Xgap>[125X [27XA := Lhat.A;;[127X[104X
     [4X[25Xgap>[125X [27XB := Lhat.B;;[127X[104X
@@ -236,10 +236,10 @@
     [4X[28XOpposite( FiniteStrictCoproductCompletion( Opposite([128X[104X
     [4X[28XFreeCategory( RightQuiver( "Q(a,b)[]" ) ) ) ) )[128X[104X
     [4X[25Xgap>[125X [27Xa := PC.a;[127X[104X
-    [4X[28X<An object in[128X[104X
+    [4X[28X<An injective object in[128X[104X
     [4X[28X FiniteStrictProductCompletion( FreeCategory( RightQuiver( "Q(a,b)[]" ) ) )>[128X[104X
     [4X[25Xgap>[125X [27Xb := PC.b;[127X[104X
-    [4X[28X<An object in[128X[104X
+    [4X[28X<An injective object in[128X[104X
     [4X[28X FiniteStrictProductCompletion( FreeCategory( RightQuiver( "Q(a,b)[]" ) ) )>[128X[104X
     [4X[25Xgap>[125X [27Xab := DirectProduct( a, b );[127X[104X
     [4X[28X<An object in[128X[104X
@@ -353,7 +353,7 @@
     [4X[28XOpposite( FiniteStrictCoproductCompletion( Opposite([128X[104X
     [4X[28XPathCategory( FinQuiver( "Q(a)[]" ) ) ) ) )[128X[104X
     [4X[25Xgap>[125X [27Xa := PC.a;[127X[104X
-    [4X[28X<An object in[128X[104X
+    [4X[28X<An injective object in[128X[104X
     [4X[28X FiniteStrictProductCompletion( PathCategory( FinQuiver( "Q(a)[]" ) ) )>[128X[104X
     [4X[25Xgap>[125X [27Xaa := DirectProduct( a, a );[127X[104X
     [4X[28X<An object in[128X[104X

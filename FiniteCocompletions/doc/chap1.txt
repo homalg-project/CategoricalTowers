@@ -148,7 +148,7 @@
     [4X[28XFiniteStrictCoproductCompletion([128X[104X
     [4X[28XPathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) )[128X[104X
     [4X[25Xgap>[125X [27XP := UC.P;[127X[104X
-    [4X[28X<An object in FiniteStrictCoproductCompletion([128X[104X
+    [4X[28X<A projective object in FiniteStrictCoproductCompletion([128X[104X
     [4X[28X PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) )>[128X[104X
     [4X[25Xgap>[125X [27XDisplay( P );[127X[104X
     [4X[28X[ 1, [ <(P)> ] ][128X[104X
@@ -156,7 +156,7 @@
     [4X[28XAn object in FiniteStrictCoproductCompletion([128X[104X
     [4X[28XPathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) ) given by the above data[128X[104X
     [4X[25Xgap>[125X [27XL := UC.L;[127X[104X
-    [4X[28X<An object in FiniteStrictCoproductCompletion([128X[104X
+    [4X[28X<A projective object in FiniteStrictCoproductCompletion([128X[104X
     [4X[28X PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) )>[128X[104X
     [4X[25Xgap>[125X [27XDisplay( L );[127X[104X
     [4X[28X[ 1, [ <(L)> ] ][128X[104X
@@ -242,7 +242,7 @@
     [4X[28X6[128X[104X
     [4X[25Xgap>[125X [27XM := Lhat.M;[127X[104X
     [4X[28XAn object in the poset given by: \[128X[104X
-    [4X[28X<An object in FiniteStrictCoproductCompletion( PosetOfCategory( \[128X[104X
+    [4X[28X<A projective object in FiniteStrictCoproductCompletion( PosetOfCategory( \[128X[104X
     [4X[28XPathCategory( FinQuiver( "q(M,A,B,J)[a:M→A,b:M→B,i:A→J,j:B→J]" ) ) ) )>[128X[104X
     [4X[25Xgap>[125X [27XA := Lhat.A;;[127X[104X
     [4X[25Xgap>[125X [27XB := Lhat.B;;[127X[104X
@@ -309,13 +309,13 @@
     [4X[25Xgap>[125X [27XUC := FiniteStrictCoproductCompletion( C );[127X[104X
     [4X[28XFiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b,c)[]" ) ) )[128X[104X
     [4X[25Xgap>[125X [27Xa := UC.a;[127X[104X
-    [4X[28X<An object in[128X[104X
+    [4X[28X<A projective object in[128X[104X
     [4X[28X FiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b,c)[]" ) ) )>[128X[104X
     [4X[25Xgap>[125X [27Xb := UC.b;[127X[104X
-    [4X[28X<An object in[128X[104X
+    [4X[28X<A projective object in[128X[104X
     [4X[28X FiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b,c)[]" ) ) )>[128X[104X
     [4X[25Xgap>[125X [27Xc := UC.c;[127X[104X
-    [4X[28X<An object in[128X[104X
+    [4X[28X<A projective object in[128X[104X
     [4X[28X FiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b,c)[]" ) ) )>[128X[104X
     [4X[25Xgap>[125X [27Xab_c := Coproduct( Coproduct( a, b ), c );[127X[104X
     [4X[28X<An object in[128X[104X
@@ -408,10 +408,10 @@
     [4X[25Xgap>[125X [27XUC := FiniteStrictCoproductCompletion( C );[127X[104X
     [4X[28XFiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b)[]" ) ) )[128X[104X
     [4X[25Xgap>[125X [27Xa := UC.a;[127X[104X
-    [4X[28X<An object in[128X[104X
+    [4X[28X<A projective object in[128X[104X
     [4X[28X FiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b)[]" ) ) )>[128X[104X
     [4X[25Xgap>[125X [27Xb := UC.b;[127X[104X
-    [4X[28X<An object in[128X[104X
+    [4X[28X<A projective object in[128X[104X
     [4X[28X FiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b)[]" ) ) )>[128X[104X
     [4X[25Xgap>[125X [27Xab := Coproduct( a, b );[127X[104X
     [4X[28X<An object in[128X[104X
@@ -520,7 +520,7 @@
     [4X[25Xgap>[125X [27XUC := FiniteStrictCoproductCompletion( C );[127X[104X
     [4X[28XFiniteStrictCoproductCompletion( PathCategory( FinQuiver( "Q(a)[]" ) ) )[128X[104X
     [4X[25Xgap>[125X [27Xa := UC.a;[127X[104X
-    [4X[28X<An object in[128X[104X
+    [4X[28X<A projective object in[128X[104X
     [4X[28X FiniteStrictCoproductCompletion( PathCategory( FinQuiver( "Q(a)[]" ) ) )>[128X[104X
     [4X[25Xgap>[125X [27Xaa := Coproduct( a, a );[127X[104X
     [4X[28X<An object in[128X[104X
@@ -862,10 +862,10 @@
     [4X[28XFiniteStrictCoproductCompletion([128X[104X
     [4X[28XFreeCategory( RightQuiver( "Q(A,B)[f:A->B,g:A->B]" ) ) )[128X[104X
     [4X[25Xgap>[125X [27XA := UC.A;[127X[104X
-    [4X[28X<An object in FiniteStrictCoproductCompletion([128X[104X
+    [4X[28X<A projective object in FiniteStrictCoproductCompletion([128X[104X
     [4X[28X FreeCategory( RightQuiver( "Q(A,B)[f:A->B,g:A->B]" ) ) )>[128X[104X
     [4X[25Xgap>[125X [27XB := UC.B;[127X[104X
-    [4X[28X<An object in FiniteStrictCoproductCompletion([128X[104X
+    [4X[28X<A projective object in FiniteStrictCoproductCompletion([128X[104X
     [4X[28X FreeCategory( RightQuiver( "Q(A,B)[f:A->B,g:A->B]" ) ) )>[128X[104X
     [4X[25Xgap>[125X [27XDisplay( A );[127X[104X
     [4X[28X[ 1, [ C.A ] ][128X[104X

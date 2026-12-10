@@ -221,7 +221,7 @@ FiniteCocompletion( PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) )
 FiniteStrictCoproductCompletion(
 PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P := UC.P;</span>
-&lt;An object in FiniteStrictCoproductCompletion(
+&lt;A projective object in FiniteStrictCoproductCompletion(
  PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) )&gt;
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Display( P );</span>
 [ 1, [ &lt;(P)&gt; ] ]
@@ -229,7 +229,7 @@ PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) )
 An object in FiniteStrictCoproductCompletion(
 PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) ) given by the above data
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">L := UC.L;</span>
-&lt;An object in FiniteStrictCoproductCompletion(
+&lt;A projective object in FiniteStrictCoproductCompletion(
  PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) )&gt;
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Display( L );</span>
 [ 1, [ &lt;(L)&gt; ] ]
@@ -316,7 +316,7 @@ PathCategory( FinQuiver( "q(M,A,B,J)[a:M→A,b:M→B,i:A→J,j:B→J]" ) ) ) ) )
 6
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">M := Lhat.M;</span>
 An object in the poset given by: \
-&lt;An object in FiniteStrictCoproductCompletion( PosetOfCategory( \
+&lt;A projective object in FiniteStrictCoproductCompletion( PosetOfCategory( \
 PathCategory( FinQuiver( "q(M,A,B,J)[a:M→A,b:M→B,i:A→J,j:B→J]" ) ) ) )&gt;
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := Lhat.A;;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := Lhat.B;;</span>
@@ -395,13 +395,13 @@ FreeCategory( RightQuiver( "Q(a,b,c)[]" ) )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">UC := FiniteStrictCoproductCompletion( C );</span>
 FiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b,c)[]" ) ) )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a := UC.a;</span>
-&lt;An object in
+&lt;A projective object in
  FiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b,c)[]" ) ) )&gt;
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b := UC.b;</span>
-&lt;An object in
+&lt;A projective object in
  FiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b,c)[]" ) ) )&gt;
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">c := UC.c;</span>
-&lt;An object in
+&lt;A projective object in
  FiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b,c)[]" ) ) )&gt;
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ab_c := Coproduct( Coproduct( a, b ), c );</span>
 &lt;An object in
@@ -496,10 +496,10 @@ FreeCategory( RightQuiver( "Q(a,b)[]" ) )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">UC := FiniteStrictCoproductCompletion( C );</span>
 FiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b)[]" ) ) )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a := UC.a;</span>
-&lt;An object in
+&lt;A projective object in
  FiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b)[]" ) ) )&gt;
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b := UC.b;</span>
-&lt;An object in
+&lt;A projective object in
  FiniteStrictCoproductCompletion( FreeCategory( RightQuiver( "Q(a,b)[]" ) ) )&gt;
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ab := Coproduct( a, b );</span>
 &lt;An object in
@@ -610,7 +610,7 @@ PathCategory( FinQuiver( "Q(a)[]" ) )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">UC := FiniteStrictCoproductCompletion( C );</span>
 FiniteStrictCoproductCompletion( PathCategory( FinQuiver( "Q(a)[]" ) ) )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a := UC.a;</span>
-&lt;An object in
+&lt;A projective object in
  FiniteStrictCoproductCompletion( PathCategory( FinQuiver( "Q(a)[]" ) ) )&gt;
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">aa := Coproduct( a, a );</span>
 &lt;An object in
@@ -956,10 +956,10 @@ FreeCategory( RightQuiver( "Q(A,B)[f:A-&gt;B,g:A-&gt;B]" ) )
 FiniteStrictCoproductCompletion(
 FreeCategory( RightQuiver( "Q(A,B)[f:A-&gt;B,g:A-&gt;B]" ) ) )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := UC.A;</span>
-&lt;An object in FiniteStrictCoproductCompletion(
+&lt;A projective object in FiniteStrictCoproductCompletion(
  FreeCategory( RightQuiver( "Q(A,B)[f:A-&gt;B,g:A-&gt;B]" ) ) )&gt;
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := UC.B;</span>
-&lt;An object in FiniteStrictCoproductCompletion(
+&lt;A projective object in FiniteStrictCoproductCompletion(
  FreeCategory( RightQuiver( "Q(A,B)[f:A-&gt;B,g:A-&gt;B]" ) ) )&gt;
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Display( A );</span>
 [ 1, [ C.A ] ]

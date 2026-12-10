@@ -153,10 +153,10 @@ and not yet algorithmically
   "UniversalMorphismFromCoequalizerOfIdentityAndAutomorphisms",
   "UniversalMorphismFromCoequalizer" ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P := C_hat.P;</span>
-&lt;A projective object in FiniteColimitCompletionWithStrictCoproducts(
+&lt;An object in FiniteColimitCompletionWithStrictCoproducts(
  PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) )&gt;
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">L := C_hat.L;</span>
-&lt;A projective object in FiniteColimitCompletionWithStrictCoproducts(
+&lt;An object in FiniteColimitCompletionWithStrictCoproducts(
  PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) )&gt;
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b := C_hat.b;</span>
 &lt;A morphism in FiniteColimitCompletionWithStrictCoproducts(
@@ -657,7 +657,7 @@ SkeletalFinSets ) given by the above data
 
 
 <div class="example"><pre>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories" );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories", false );</span>
 true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SkeletalFinBool := Opposite( SkeletalFinSets );</span>
 Opposite( SkeletalFinSets )
