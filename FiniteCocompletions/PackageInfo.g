@@ -10,9 +10,9 @@ SetPackageInfo( rec(
 
 PackageName := "FiniteCocompletions",
 Subtitle := "Finite (co)product/(co)limit (co)completions",
-Version := "2026.12-05",
-Date := "2026-12-10",
-Date := "2026-12-10",
+Version := "2026.12-06",
+Date := "2026-12-11",
+Date := "2026-12-11",
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -97,8 +97,8 @@ Dependencies := rec(
                    [ "Toposes", ">= 2024.02-08" ],
                    [ "FinSetsForCAP", ">= 2025.12-08" ],
                    [ "QuotientCategories", ">= 2026.12-02" ],
-                   [ "LocalesForCAP", ">= 2026.12-07" ],
-                   [ "FpCategories", ">= 2026.12-05" ],
+                   [ "LocalesForCAP", ">= 2026.12-09" ],
+                   [ "FpCategories", ">= 2026.12-07" ],
                    [ "PresheafCategories", ">= 2026.12-03" ],
                    ],
   SuggestedOtherPackages := [ ],
