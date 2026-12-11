@@ -132,6 +132,42 @@ InstallOtherMethod( AssignSetOfGeneratingMorphisms,
 end );
 
 ##
+InstallMethod( RelationsOfFpCategoryDefinedByQuiverAlgebra,
+        "for a f.p category",
+        [ IsFpCategoryDefinedByQuiverAlgebra and HasUnderlyingQuiverAlgebra ],
+        
+  function( C )
+    local A;
+    
+    A := UnderlyingQuiverAlgebra( C );
+    
+    if not IsQuotientOfPathAlgebra( A ) then
+        return [ ];
+    fi;
+    
+    ## a relation p - q of the quiver algebra corresponds to the pair [ p, q ] of paths
+    return List( Filtered( RelationsOfAlgebra( A ), relation -> not IsZero( relation ) ),
+                 function( relation )
+                   local paths, coefficients;
+                   
+                   paths := Paths( relation );
+                   coefficients := Coefficients( relation );
+                   
+                   if not ( Length( paths ) = 2 and
+                            IsZero( coefficients[1] + coefficients[2] ) and
+                            ( IsOne( coefficients[1] ) or IsOne( coefficients[2] ) ) ) then
+                       
+                       Error( "the relation ", relation, " of the underlying quiver algebra is not a difference of two paths\n" );
+                       
+                   fi;
+                   
+                   return [ paths[1], paths[2] ];
+                   
+                 end );
+    
+end );
+
+##
 InstallMethod( SetOfDefiningRelationsAsUnresolvableAttribute,
         "for a f.p category",
         [ IsFpCategoryDefinedByQuiverAlgebra ],
@@ -149,7 +185,8 @@ InstallMethod( SetOfDefiningRelationsAsUnresolvableAttribute,
     
     objs := List( SetOfObjects( C ), UnderlyingVertex );
     
-    mors := List( SetOfGeneratingMorphisms( C ), p -> BasisPathOfPathAlgebraBasisElement( UnderlyingQuiverAlgebraElement( p ) ) );
+    ## the i-th generating morphism corresponds to the i-th arrow of the underlying quiver
+    mors := Arrows( UnderlyingQuiver( C ) );
     
     func :=
       function( path )
@@ -245,7 +282,7 @@ InstallMethod( DecompositionIndicesOfAllMorphismsFromHomStructure,
     
     return List( objs, t ->
                  List( objs, s ->
-                       List( MorphismsOfExternalHom( C, s, t ), mor -> DecompositionIndicesOfMorphism( C, mor ) ) ) );
+                       List( MorphismsOfExternalHom( C, s, t ), mor -> DecompositionOfMorphismInFinitelyGeneratedCategory( C, mor ) ) ) );
     
 end );
 
@@ -361,7 +398,30 @@ InstallGlobalFunction( ADD_FUNCTIONS_FOR_FP_CATEGORY,
     AddSetOfDefiningRelationsOfCategory( category,
       function ( category )
         
-        return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_for_defining_relations", category ) );
+        return SetOfDefiningRelationsAsUnresolvableAttribute( category );
+        
+    end );
+    
+    ##
+    AddDecompositionOfMorphismInFinitelyGeneratedCategory( category,
+      function( category, mor )
+        local cmp, gmors;
+        
+        if IsEqualToIdentityMorphism( category, mor ) then
+            return CapJitTypedExpression( [ ], { } -> CapJitDataTypeOfListOf( IsInt ) );
+        fi;
+        
+        cmp := DecomposeQuiverAlgebraElement( UnderlyingQuiverAlgebraElement( mor ) );
+        
+        #% CAP_JIT_DROP_NEXT_STATEMENT
+        Assert( 0, ForAll( cmp[1], IsOne ) );
+        
+        #% CAP_JIT_DROP_NEXT_STATEMENT
+        Assert( 0, Length( cmp[2] ) = 1 );
+        
+        gmors := List( SetOfGeneratingMorphisms( category ), p -> BasisPathOfPathAlgebraBasisElement( UnderlyingQuiverAlgebraElement( p ) ) );
+        
+        return List( cmp[2][1], g -> -1 + SafePosition( gmors, g ) );
         
     end );
     
