@@ -79,9 +79,10 @@ BindGlobal( "QUOTIENT_CATEGORY_OF_LINEAR_CLOSURE_OF_PATH_CATEGORY",
         
         kC := AmbientCategory( quo_kC );
         
-        ## decompose the canonical representative,
+        ## decompose the canonical representative which is computed via ReductionOfMorphism( kC, MorphismDatum( quo_kC, mor ), GroebnerBasisOfDefiningRelations( quo_kC ) );
         ## in particular, the morphisms which are zero in the quotient category yield the empty linear combination
-        representative := ReductionOfMorphism( kC, MorphismDatum( quo_kC, mor ), GroebnerBasisOfDefiningRelations( quo_kC ) );
+        ## Decomposing the datum of <mor> would also yield a valid decomposition but we learn nothing new from it.
+        representative := CanonicalRepresentative( mor );
         
         ## the i-th generating morphism of quo_kC is the class of the i-th generating morphism of kC
         return DecompositionOfMorphismInFinitelyGeneratedLinearCategory( kC, representative );

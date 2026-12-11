@@ -81,6 +81,33 @@ InstallOtherMethod( QuotientCategory,
                         nr_arguments_of_congruence_func := 1 ) : FinalizeCategory := false );
     
     ##
+    AddSetOfGeneratingMorphismsOfCategory( quo_A,
+      function( quo_A )
+        local A;
+        
+        A := AmbientCategory( quo_A );
+        
+        return List( SetOfGeneratingMorphisms( A ), m ->
+                     MorphismConstructor( quo_A,
+                             ObjectConstructor( quo_A, Source( m ) ),
+                             m,
+                             ObjectConstructor( quo_A, Target( m ) ) ) );
+        
+    end );
+    
+    ##
+    AddDecompositionOfMorphismInFinitelyGeneratedLinearCategory( quo_A,
+      function( quo_A, mor )
+        local A;
+        
+        A := AmbientCategory( quo_A );
+        
+        ## the i-th generating morphism of quo_A is the class of the i-th generating morphism of A
+        return DecompositionOfMorphismInFinitelyGeneratedLinearCategory( A, MorphismDatum( quo_A, mor ) );
+        
+    end );
+    
+    ##
     ## Adding the Hom-Structure
     ##
     
