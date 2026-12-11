@@ -8,12 +8,13 @@ T := FiniteStrictProductCompletion( InitialCategory( ) );
 Display( T );
 #! A CAP category with name FiniteStrictProductCompletion( InitialCategory( ) ):
 #! 
-#! 135 primitive operations were used to derive 674 operations for this category \
+#! 137 primitive operations were used to derive 675 operations for this category
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
 #! * IsFiniteCategory
 #! * IsFinitelyPresentedCategory
+#! * IsFinitelyPresentedLinearCategory
 #! * IsEquippedWithHomomorphismStructure
 #! * IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms
 #! * IsLeftClosedMonoidalCategory
@@ -26,8 +27,6 @@ Display( T );
 #! * IsSymmetricClosedMonoidalLattice
 #! * IsSymmetricCoclosedMonoidalLattice
 #! * IsBooleanAlgebra
-#! and not yet algorithmically
-#! * IsFinitelyPresentedLinearCategory
 #! and furthermore mathematically
 #! * IsLinearClosureOfACategory
 #! * IsLocallyOfFiniteInjectiveDimension

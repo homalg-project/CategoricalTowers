@@ -22,8 +22,8 @@ Display( Dist );
 #! A CAP category with name FreeDistributiveCompletion(
 #! PosetOfCategory( PathCategory( FinQuiver( "quiver(p,q)[]" ) ) ) ):
 #! 
-#! 23 primitive operations were used to derive 311 operations for this category w\
-#! hich algorithmically
+#! 23 primitive operations were used to derive 311 operations for this category
+#! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
 #! * IsFiniteCategory

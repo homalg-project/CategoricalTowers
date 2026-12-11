@@ -1086,6 +1086,23 @@ InstallMethodWithCache( PreSheaves,
         
     end, 1 );
     
+    ## the unique endomorphism is the identity morphism, which is represented by the empty word
+    AddDecompositionOfMorphismInFinitelyGeneratedCategory( PSh_I_I,
+      function( PSh_I_I, morphism )
+        
+        return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_integers", PSh_I_I ) );
+        
+    end, 1 );
+    
+    ## the unique endomorphism is the zero morphism, which is represented by the empty linear combination
+    AddDecompositionOfMorphismInFinitelyGeneratedLinearCategory( PSh_I_I,
+      function( PSh_I_I, morphism )
+        
+        return Pair( CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_elements_of_commutative_semiring_of_linear_structure", PSh_I_I ) ),
+                     CapJitTypedExpression( [ ], {} -> CapJitDataTypeOfListOf( CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_integers", PSh_I_I ) ) ) );
+        
+    end, 1 );
+    
     ##
     AddSetOfDefiningRelationsOfCategory( PSh_I_I,
       function( PSh_I_I )
@@ -1098,7 +1115,7 @@ InstallMethodWithCache( PreSheaves,
     AddSetOfDefiningLinearRelationsOfLinearCategory( PSh_I_I,
       function( PSh_I_I )
         
-        return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_morphisms", PSh_I_I ) );
+        return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_for_defining_linear_relations", PSh_I_I ) );
         
     end, 1 );
     
