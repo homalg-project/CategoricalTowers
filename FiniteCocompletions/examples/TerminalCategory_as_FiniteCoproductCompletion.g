@@ -8,11 +8,12 @@ T := FiniteStrictCoproductCompletion( InitialCategory( ) );
 Display( T );
 #! A CAP category with name FiniteStrictCoproductCompletion( InitialCategory( ) ):
 #! 
-#! 133 primitive operations were used to derive 733 operations for this category
+#! 133 primitive operations were used to derive 734 operations for this category \
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
 #! * IsFiniteCategory
+#! * IsFinitelyPresentedCategory
 #! * IsEquippedWithHomomorphismStructure
 #! * IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms
 #! * IsLeftClosedMonoidalCategory
@@ -27,7 +28,6 @@ Display( T );
 #! * IsBooleanAlgebra
 #! * IsElementaryTopos
 #! and not yet algorithmically
-#! * IsFinitelyPresentedCategory
 #! * IsFinitelyPresentedLinearCategory
 #! and furthermore mathematically
 #! * IsLinearClosureOfACategory

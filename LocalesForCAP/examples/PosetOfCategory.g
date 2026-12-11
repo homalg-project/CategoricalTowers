@@ -20,15 +20,14 @@ Display( P );
 #! PosetOfCategory( PathCategory( FinQuiver( "q(a,b)[f:a→b,g:b→a]" ) )
 #! / [ f⋅g = id(a), g⋅f = id(b) ] ):
 #! 
-#! 9 primitive operations were used to derive 87 operations for this category
-#! which algorithmically
+#! 9 primitive operations were used to derive 88 operations for this category whi\
+#! ch algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
 #! * IsPosetCategory
 #! * IsFiniteCategory
-#! * IsEquippedWithHomomorphismStructure
-#! and not yet algorithmically
 #! * IsFinitelyGeneratedCategory
+#! * IsEquippedWithHomomorphismStructure
 SetOfObjects( P );
 #! [ An object in the poset given by: (a) ]
 P.a = P.b;

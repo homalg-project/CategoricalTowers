@@ -20,15 +20,14 @@ Display( P );
 #! ProsetOfCategory( PathCategory( FinQuiver( "q(a,b)[f:a→b,g:b→a]" ) )
 #! / [ f⋅g = id(a), g⋅f = id(b) ] ):
 #! 
-#! 11 primitive operations were used to derive 85 operations for this category
-#! which algorithmically
+#! 12 primitive operations were used to derive 86 operations for this category wh\
+#! ich algorithmically
 #! * IsThinCategory
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
 #! * IsFiniteCategory
-#! * IsEquippedWithHomomorphismStructure
-#! and not yet algorithmically
 #! * IsFinitelyGeneratedCategory
+#! * IsEquippedWithHomomorphismStructure
 Display( SetOfObjects( P ) );
 #! [ An object in the proset given by: (a), An object in the proset given by: (b) ]
 P.a = P.b;

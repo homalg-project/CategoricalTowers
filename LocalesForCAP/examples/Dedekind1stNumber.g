@@ -12,15 +12,14 @@ IntervalCategory;
 Display( IntervalCategory );
 #! A CAP category with name IntervalCategory:
 #! 
-#! 21 primitive operations were used to derive 353 operations for this category
-#!  which algorithmically
+#! 21 primitive operations were used to derive 354 operations for this category w\
+#! hich algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
 #! * IsFiniteCategory
+#! * IsFinitelyGeneratedCategory
 #! * IsEquippedWithHomomorphismStructure
 #! * IsBooleanAlgebra
-#! and not yet algorithmically
-#! * IsFinitelyGeneratedCategory
 SetOfObjects( IntervalCategory );
 #! [ <(⊥)>, <(⊤)> ]
 SetOfGeneratingMorphisms( IntervalCategory );
@@ -30,15 +29,15 @@ PSh := PreSheaves( IntervalCategory );
 Display( PSh );
 #! A CAP category with name PreSheaves( IntervalCategory, IntervalCategory ):
 #! 
-#! 23 primitive operations were used to derive 310 operations for this category
-#! which algorithmically
+#! 23 primitive operations were used to derive 311 operations for this category w\
+#! hich algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
 #! * IsFiniteCategory
+#! * IsFinitelyGeneratedCategory
 #! * IsEquippedWithHomomorphismStructure
 #! * IsHeytingAlgebra
 #! and not yet algorithmically
-#! * IsFinitelyGeneratedCategory
 #! * IsBiHeytingAlgebra
 Y := YonedaEmbeddingOfSourceCategory( PSh );
 #! Yoneda embedding functor

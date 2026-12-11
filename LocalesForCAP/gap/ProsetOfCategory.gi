@@ -394,6 +394,19 @@ InstallMethod( CreateProsetOrPosetOfCategory,
         
     fi;
     
+    if not skeletal_ and CanCompute( C, "SetOfGeneratingMorphismsOfCategory" ) and CanCompute( C, "DecompositionOfMorphismInFinitelyGeneratedCategory" ) then
+        
+        ## the i-th generating morphism of P is the image of the i-th generating morphism of the ambient category,
+        ## and parallel morphisms in P are congruent
+        AddDecompositionOfMorphismInFinitelyGeneratedCategory( P,
+          function( P, mor )
+            
+            return DecompositionOfMorphismInFinitelyGeneratedCategory( AmbientCategory( P ), MorphismDatum( P, mor ) );
+            
+        end );
+        
+    fi;
+    
     if CanCompute( C, "IsWeakTerminal" ) then
         
         AddIsTerminal( P,
