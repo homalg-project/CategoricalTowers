@@ -32,12 +32,17 @@ Display( SetOfObjects( P ) );
 #! [ An object in the proset given by: (a), An object in the proset given by: (b) ]
 P.a = P.b;
 #! false
-Length( SetOfMorphisms( P ) );
-#! 4
+Display( SetOfMorphisms( P ) );
+#! [ A morphism in the proset given by: [id(a)]:(a) → (a),
+#!   A morphism in the proset given by: [g]:(b) → (a),
+#!   A morphism in the proset given by: [f]:(a) → (b),
+#!   A morphism in the proset given by: [id(b)]:(b) → (b) ]
 Size( P );
 #! 4
 Display( SetOfGeneratingMorphisms( P ) );
 #! [ A morphism in the proset given by: [f]:(a) → (b),
 #!   A morphism in the proset given by: [g]:(b) → (a) ]
+List( SetOfMorphisms( P ), DecompositionOfMorphismInFinitelyGeneratedCategory );
+#! [ [  ], [ 1 ], [ 0 ], [  ] ]
 # @drop_example_in_Julia
 #! @EndExample

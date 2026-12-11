@@ -155,7 +155,7 @@ if IsPackageMarkedForLoading( "Digraphs", ">= 1.3.1" ) then
 AddDerivationToCAP( SetOfGeneratingMorphismsOfCategory,
         "SetOfGeneratingMorphismsOfCategory using DigraphReflexiveTransitiveReduction",
         [ [ SetOfObjectsOfCategory, 1 ],
-          [ IsHomSetInhabited, 1 ],
+          [ IsHomSetInhabited, 2 ],
           [ UniqueMorphism, 4 ] ],
         
   function( cat )
@@ -165,11 +165,61 @@ AddDerivationToCAP( SetOfGeneratingMorphismsOfCategory,
     
     l := Length( objects );
     
-    digraph := DigraphReflexiveTransitiveReduction( Digraph( objects, IsHomSetInhabited ) );
+    digraph := DigraphReflexiveTransitiveReduction( Digraph( objects, { obj1, obj2 } -> IsHomSetInhabited( cat, obj1, obj2 ) ) );
     
     return Concatenation( List( [ 1 .. l ], s ->
                    List( OutNeighborsOfVertex( digraph, s ), t ->
                          UniqueMorphism( cat, objects[s], objects[t] ) ) ) );
+    
+end : CategoryFilter := cat -> HasIsPosetCategory( cat ) and IsPosetCategory( cat ) and HasIsFiniteCategory( cat ) and IsFiniteCategory( cat ) );
+
+##
+AddDerivationToCAP( DecompositionOfMorphismInFinitelyGeneratedCategory,
+        "SetOfGeneratingMorphismsOfCategory using DigraphShortestPath",
+        [ [ SetOfObjectsOfCategory, 1 ],
+          [ IsHomSetInhabited, 2 ],
+          [ IsEqualForObjects, 5 ],
+          [ UniqueMorphism, 2 ],
+          [ IsEqualForMorphismsOnMor, 4 ],
+          [ IsCongruentForMorphisms, 4 ] ],
+        
+  function( cat, mor )
+    local objects, l, digraph, source, target, s, t, path, func;
+    
+    objects := SetOfObjectsOfCategory( cat );
+    
+    l := Length( objects );
+    
+    digraph := DigraphReflexiveTransitiveReduction( Digraph( objects, { obj1, obj2 } -> IsHomSetInhabited( cat, obj1, obj2 ) ) );
+    
+    source := Source( mor );
+    target := Target( mor );
+    
+    if IsEqualForObjects( cat, source, target ) then
+        
+        return CapJitTypedExpression( [ ], { } -> CapJitDataTypeOfListOf( IsInt ) );
+        
+    else
+        
+        s := SafeUniquePositionProperty( objects, obj -> IsEqualForObjects( cat, source, obj ) );
+        t := SafeUniquePositionProperty( objects, obj -> IsEqualForObjects( cat, target, obj ) );
+        
+        path := DigraphShortestPath( digraph, s, t )[1];
+        
+        func :=
+          function( i )
+            local mor;
+            
+            mor := UniqueMorphism( cat, objects[path[i]], objects[path[i + 1]] );
+            
+            return -1 + SafeUniquePositionProperty( SetOfGeneratingMorphisms( cat ), gen ->
+                   IsEqualForMorphismsOnMor( cat, mor, gen ) and IsCongruentForMorphisms( cat, mor, gen ) );
+            
+        end;
+        
+        return List( [ 1 .. Length( path ) - 1 ], func );
+        
+    fi;
     
 end : CategoryFilter := cat -> HasIsPosetCategory( cat ) and IsPosetCategory( cat ) and HasIsFiniteCategory( cat ) and IsFiniteCategory( cat ) );
 
