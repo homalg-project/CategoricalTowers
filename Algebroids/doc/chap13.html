@@ -40,25 +40,28 @@
 <div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap13.html#X78025C1C7D9D931E">13.6 <span class="Heading">Adelman snake lemma</span></a>
 </span>
 </div>
-<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap13.html#X81E566BA7826B881">13.7 <span class="Heading">Exactness conditions</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap13.html#X804F7DAF86450C79">13.7 <span class="Heading">Defining relations</span></a>
 </span>
 </div>
-<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap13.html#X816C8E7A811E9438">13.8 <span class="Heading">Quiver rows bascis</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap13.html#X81E566BA7826B881">13.8 <span class="Heading">Exactness conditions</span></a>
 </span>
 </div>
-<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap13.html#X7A3B76387B5880D4">13.9 <span class="Heading">Quiver rows over the integers</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap13.html#X816C8E7A811E9438">13.9 <span class="Heading">Quiver rows bascis</span></a>
 </span>
 </div>
-<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap13.html#X8438072885E4F598">13.10 <span class="Heading">Snake lemma first proof</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap13.html#X7A3B76387B5880D4">13.10 <span class="Heading">Quiver rows over the integers</span></a>
 </span>
 </div>
-<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap13.html#X80ABE43A7CC9CA81">13.11 <span class="Heading">Snake lemma second proof</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap13.html#X8438072885E4F598">13.11 <span class="Heading">Snake lemma first proof</span></a>
 </span>
 </div>
-<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap13.html#X7CA9460078765CA9">13.12 <span class="Heading">Subobject lattice</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap13.html#X80ABE43A7CC9CA81">13.12 <span class="Heading">Snake lemma second proof</span></a>
 </span>
 </div>
-<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap13.html#X7C93B0F6874AB31E">13.13 <span class="Heading">Adelman category theorem</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap13.html#X7CA9460078765CA9">13.13 <span class="Heading">Subobject lattice</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap13.html#X7C93B0F6874AB31E">13.14 <span class="Heading">Adelman category theorem</span></a>
 </span>
 </div>
 </div>
@@ -422,9 +425,39 @@ true
 true
 </pre></div>
 
+<p><a id="X804F7DAF86450C79" name="X804F7DAF86450C79"></a></p>
+
+<h4>13.7 <span class="Heading">Defining relations</span></h4>
+
+<p>The CAP operation <code class="code">SetOfDefiningRelationsOfCategory</code> returns the defining relations of a category defined by a quiver algebra, each as a pair of words in the generating morphisms. The CAP operation <code class="code">SetOfDefiningLinearRelationsOfLinearCategory</code> returns the defining relations of an algebroid defined by a quiver algebra, each as a linear combination of words which is zero. A word lists the <span class="Math">0</span>-based positions of the generating morphisms in the order in which they are traversed.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "Algebroids", false );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">q := RightQuiver( "q(u,v)[a:u-&gt;v,e:u-&gt;u,f:u-&gt;u]" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := Category( q, [ [ q.e * q.e, q.e ], [ q.e * q.a, q.f * q.a ] ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningRelationsOfCategory( C );</span>
+[ [ 0, 0, [ 1, 1 ], [ 1 ] ], [ 0, 1, [ 1, 0 ], [ 2, 0 ] ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningRelationsOfCategory( FreeCategory( q ) );</span>
+[  ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D := QuotientCategory( C, [ [ C.f, C.e ] ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningRelationsOfCategory( D );</span>
+[ [ 0, 0, [ 1, 1 ], [ 1 ] ], [ 0, 1, [ 1, 0 ], [ 2, 0 ] ],
+  [ 0, 0, [ 2 ], [ 1 ] ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">kq := PathAlgebra( HomalgFieldOfRationals( ), q );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := Algebroid( kq, [ kq.e * kq.e - kq.e - kq.u,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                      2 * kq.e * kq.a - 3 * kq.f * kq.a ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningLinearRelationsOfLinearCategory( A );</span>
+[ [ 0, 0, [ 1, -1, -1 ], [ [ 1, 1 ], [ 1 ], [  ] ] ],
+  [ 0, 1, [ -3, 2 ], [ [ 2, 0 ], [ 1, 0 ] ] ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningLinearRelationsOfLinearCategory( Algebroid( kq ) );</span>
+[  ]
+</pre></div>
+
 <p><a id="X81E566BA7826B881" name="X81E566BA7826B881"></a></p>
 
-<h4>13.7 <span class="Heading">Exactness conditions</span></h4>
+<h4>13.8 <span class="Heading">Exactness conditions</span></h4>
 
 
 <div class="example"><pre>
@@ -464,7 +497,7 @@ false
 
 <p><a id="X816C8E7A811E9438" name="X816C8E7A811E9438"></a></p>
 
-<h4>13.8 <span class="Heading">Quiver rows bascis</span></h4>
+<h4>13.9 <span class="Heading">Quiver rows bascis</span></h4>
 
 
 <div class="example"><pre>
@@ -564,7 +597,7 @@ true
 
 <p><a id="X7A3B76387B5880D4" name="X7A3B76387B5880D4"></a></p>
 
-<h4>13.9 <span class="Heading">Quiver rows over the integers</span></h4>
+<h4>13.10 <span class="Heading">Quiver rows over the integers</span></h4>
 
 <p>Well-defined morphisms</p>
 
@@ -661,7 +694,7 @@ false
 
 <p><a id="X8438072885E4F598" name="X8438072885E4F598"></a></p>
 
-<h4>13.10 <span class="Heading">Snake lemma first proof</span></h4>
+<h4>13.11 <span class="Heading">Snake lemma first proof</span></h4>
 
 
 <div class="example"><pre>
@@ -735,7 +768,7 @@ true
 
 <p><a id="X80ABE43A7CC9CA81" name="X80ABE43A7CC9CA81"></a></p>
 
-<h4>13.11 <span class="Heading">Snake lemma second proof</span></h4>
+<h4>13.12 <span class="Heading">Snake lemma second proof</span></h4>
 
 
 <div class="example"><pre>
@@ -786,7 +819,7 @@ true
 
 <p><a id="X7CA9460078765CA9" name="X7CA9460078765CA9"></a></p>
 
-<h4>13.12 <span class="Heading">Subobject lattice</span></h4>
+<h4>13.13 <span class="Heading">Subobject lattice</span></h4>
 
 <p>We compute the number of the generic subobject lattice generated by 2 independent subobjects y,z and one subobject x of y.</p>
 
@@ -814,7 +847,7 @@ true
 
 <p><a id="X7C93B0F6874AB31E" name="X7C93B0F6874AB31E"></a></p>
 
-<h4>13.13 <span class="Heading">Adelman category theorem</span></h4>
+<h4>13.14 <span class="Heading">Adelman category theorem</span></h4>
 
 
 <div class="example"><pre>

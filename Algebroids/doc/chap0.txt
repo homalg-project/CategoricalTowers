@@ -7,7 +7,7 @@
                                     quivers [101X
   
   
-                                   2026.12-03
+                                   2026.12-04
   
   
                                 11 December 2026
@@ -291,13 +291,14 @@
     QuiverRows )[133X
     13.5 [33X[0;0YAdelman category basics[133X
     13.6 [33X[0;0YAdelman snake lemma[133X
-    13.7 [33X[0;0YExactness conditions[133X
-    13.8 [33X[0;0YQuiver rows bascis[133X
-    13.9 [33X[0;0YQuiver rows over the integers[133X
-    13.10 [33X[0;0YSnake lemma first proof[133X
-    13.11 [33X[0;0YSnake lemma second proof[133X
-    13.12 [33X[0;0YSubobject lattice[133X
-    13.13 [33X[0;0YAdelman category theorem[133X
+    13.7 [33X[0;0YDefining relations[133X
+    13.8 [33X[0;0YExactness conditions[133X
+    13.9 [33X[0;0YQuiver rows bascis[133X
+    13.10 [33X[0;0YQuiver rows over the integers[133X
+    13.11 [33X[0;0YSnake lemma first proof[133X
+    13.12 [33X[0;0YSnake lemma second proof[133X
+    13.13 [33X[0;0YSubobject lattice[133X
+    13.14 [33X[0;0YAdelman category theorem[133X
   
   
   [32X
