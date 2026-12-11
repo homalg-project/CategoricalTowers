@@ -10,8 +10,8 @@ SetPackageInfo( rec(
 
 PackageName := "FpLinearCategories",
 Subtitle := "Finitely presented linear categories by generating quivers and relations",
-Version := "2026.12-03",
-Date := "2026-12-08",
+Version := "2026.12-04",
+Date := "2026-12-11",
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -84,8 +84,8 @@ PackageDoc := rec(
 
 Dependencies := rec(
   GAP := ">= 4.13.0",
-  NeededOtherPackages := [ [ "CAP", ">= 2026.12-07" ],
-                           [ "FpCategories", ">= 2026.09-02" ],
+  NeededOtherPackages := [ [ "CAP", ">= 2026.12-15" ],
+                           [ "FpCategories", ">= 2026.12-08" ],
                            [ "QuotientCategories", ">= 2026.04-01" ],
                            [ "LinearClosuresForCAP", ">= 2026.06-01" ],
                            [ "AdditiveClosuresForCAP", ">= 2026.04-02" ],
