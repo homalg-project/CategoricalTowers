@@ -42,7 +42,8 @@ Size( P );
 Display( SetOfGeneratingMorphisms( P ) );
 #! [ A morphism in the proset given by: [f]:(a) → (b),
 #!   A morphism in the proset given by: [g]:(b) → (a) ]
-List( SetOfMorphisms( P ), DecompositionOfMorphismInFinitelyGeneratedCategory );
+Display( List( SetOfMorphisms( P ),
+        DecompositionOfMorphismInFinitelyGeneratedCategory ) );
 #! [ [  ], [ 1 ], [ 0 ], [  ] ]
 # @drop_example_in_Julia
 #! @EndExample

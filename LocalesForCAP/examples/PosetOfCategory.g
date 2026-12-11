@@ -38,7 +38,8 @@ Display( SetOfMorphisms( P ) );
 #! [ A morphism in the poset given by: [id(a)]:(a) → (a) ]
 Display( SetOfGeneratingMorphisms( P ) );
 #! [  ]
-List( SetOfMorphisms( P ), DecompositionOfMorphismInFinitelyGeneratedCategory );
+Display( List( SetOfMorphisms( P ),
+        DecompositionOfMorphismInFinitelyGeneratedCategory ) );
 #! [ [  ] ]
 # @drop_example_in_Julia (the operation SetOfGeneratingMorphisms requires Digraphs)
 #! @EndExample
