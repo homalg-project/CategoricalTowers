@@ -91,6 +91,64 @@ AddDerivationToCAP( SetOfGeneratingMorphismsOfCategory,
     
 end : CategoryFilter := cat -> HasIsPosetCategory( cat ) and IsPosetCategory( cat ) and HasIsFiniteCategory( cat ) and IsFiniteCategory( cat ) );
 
+##
+AddDerivationToCAP( DecompositionOfMorphismInFinitelyGeneratedCategory,
+        "DecompositionOfMorphismInFinitelyGeneratedCategory using SetOfGeneratingMorphismsOfCategory, IsEqualForObjects, and IsHomSetInhabited",
+        [ [ SetOfGeneratingMorphismsOfCategory, 1 ],
+          [ IsEqualForObjects, 10 ],
+          [ IsHomSetInhabited, 4 ] ],
+        
+  function( cat, mor )
+    local gmors, target, predicate, func, initial;
+    
+    gmors := SetOfGeneratingMorphismsOfCategory( cat );
+    
+    target := Target( mor );
+    
+    ## Parallel morphisms in a poset are equal, so any chain of generating morphisms
+    ## from the source to the target of `mor` represents `mor`.
+    ## Such a chain is computed as a fixpoint on pairs consisting of
+    ## a word in the generating morphisms starting at the source of `mor` and the object at which this word ends.
+    
+    ## the fixpoint is reached once the word is not extended anymore
+    predicate := { pair, pair_new } -> Length( pair[1] ) = Length( pair_new[1] );
+    
+    func :=
+      function( pair )
+        local word, current, pos;
+        
+        word := pair[1];
+        current := pair[2];
+        
+        if IsEqualForObjects( cat, current, target ) then
+            
+            return pair;
+            
+        else
+            
+            ## `current` is strictly smaller than `target`, so the morphism from `current` to `target`
+            ## is a nonempty composite of generating morphisms. Hence there is a generating morphism
+            ## which starts in `current`, properly increases `current`, and ends below `target`.
+            ## If there is none, then the generating morphisms do not generate the morphism `mor`.
+            pos := SafePositionProperty( gmors, g ->
+                           IsEqualForObjects( cat, Source( g ), current ) and
+                           not IsEqualForObjects( cat, Target( g ), current ) and
+                           IsHomSetInhabited( cat, Target( g ), target ) );
+            
+            return Pair( Concatenation( word, [ -1 + pos ] ), Target( gmors[pos] ) );
+            
+        fi;
+        
+    end;
+    
+    ## the empty word ends at the source of `mor`
+    initial := Pair( CapJitTypedExpression( [ ], { } -> CapJitDataTypeOfListOf( IsInt ) ), Source( mor ) );
+    
+    ## each step properly increases the object at which the word ends, so the fixpoint is reached since the poset is finite
+    return CapFixpoint( predicate, func, initial )[1];
+    
+end : CategoryFilter := cat -> HasIsPosetCategory( cat ) and IsPosetCategory( cat ) and HasIsFiniteCategory( cat ) and IsFiniteCategory( cat ) );
+
 if IsPackageMarkedForLoading( "Digraphs", ">= 1.3.1" ) then
 
 ##

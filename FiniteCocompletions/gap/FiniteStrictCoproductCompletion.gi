@@ -1696,6 +1696,23 @@ InstallMethod( FiniteStrictCoproductCompletion,
         
     end );
     
+    ## the unique endomorphism is the identity morphism, which is represented by the empty word
+    AddDecompositionOfMorphismInFinitelyGeneratedCategory( UI,
+      function( UI, morphism )
+        
+        return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_integers", UI ) );
+        
+    end, 1 );
+    
+    ## the unique endomorphism is the zero morphism, which is represented by the empty linear combination
+    AddDecompositionOfMorphismInFinitelyGeneratedLinearCategory( UI,
+      function( UI, morphism )
+        
+        return Pair( CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_elements_of_commutative_semiring_of_linear_structure", UI ) ),
+                     CapJitTypedExpression( [ ], {} -> CapJitDataTypeOfListOf( CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_integers", UI ) ) ) );
+        
+    end, 1 );
+    
     ##
     AddSetOfDefiningRelationsOfCategory( UI,
       function( UI )
@@ -1708,7 +1725,7 @@ InstallMethod( FiniteStrictCoproductCompletion,
     AddSetOfDefiningLinearRelationsOfLinearCategory( UI,
       function( UI )
         
-        return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_morphisms", UI ) );
+        return CapJitTypedExpression( [ ], {} -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_for_defining_linear_relations", UI ) );
         
     end, 1 );
     
