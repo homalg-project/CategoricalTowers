@@ -805,7 +805,8 @@ true
 [ (C2)-[(it)]-&gt;(C1), (C1)-[(id)]-&gt;(C0), (C0)-[(t)]-&gt;(C1) ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">mor := PreComposeList( L );</span>
 (C2)-[(it*pt*is)]-&gt;(C1)
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfGeneratingMorphisms( Delta2 ){1 + DecompositionOfMorphismInFinitelyGeneratedCategory( mor )};</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">dec := DecompositionOfMorphismInFinitelyGeneratedCategory( mor );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfGeneratingMorphisms( Delta2 ){1 + dec};</span>
 [ (C2)-[(it)]-&gt;(C1), (C1)-[(pt)]-&gt;(C2), (C2)-[(is)]-&gt;(C1) ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">NL := N( mor );</span>
 |7| → |26|
