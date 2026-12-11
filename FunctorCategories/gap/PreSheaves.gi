@@ -3198,19 +3198,6 @@ InstallOtherMethod( \/,
     
 end );
 
-#= comment for Julia
-##
-InstallMethod( \.,
-        "for a presheaf and a positive integer",
-        [ IsObjectInPreSheafCategory, IsPosInt ],
-        
-  function( presheaf, string_as_int )
-    
-    return presheaf( Source( presheaf ).(NameRNam( string_as_int )) );
-    
-end );
-# =#
-
 ##
 InstallOtherMethod( \/,
         "for a presheaf morphism and a positive integer",
@@ -3224,15 +3211,8 @@ end );
 
 #= comment for Julia
 ##
-InstallMethod( \.,
-        "for a presheaf morphism and a positive integer",
-        [ IsMorphismInPreSheafCategory, IsPosInt ],
-        
-  function( morphism, string_as_int )
-    
-    return morphism( Source( Source( morphism ) ).(NameRNam( string_as_int )) );;
-    
-end );
+INSTALL_DOT_METHOD( IsObjectInPreSheafCategory );
+INSTALL_DOT_METHOD( IsMorphismInPreSheafCategory );
 # =#
 
 ##
