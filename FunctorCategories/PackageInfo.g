@@ -10,7 +10,7 @@ SetPackageInfo( rec(
 
 PackageName := "FunctorCategories",
 Subtitle := "Categories of functors",
-Version := "2026.12-09",
+Version := "2026.12-10",
 Date := "2026-12-11",
 Date := "2026-12-11",
 License := "GPL-2.0-or-later",
