@@ -72,6 +72,48 @@ BindGlobal( "QUOTIENT_CATEGORY_OF_LINEAR_CLOSURE_OF_PATH_CATEGORY",
         
     end );
     
+    ##
+    AddDecompositionOfMorphismInFinitelyGeneratedLinearCategory( quo_kC,
+      function( quo_kC, mor )
+        local kC, representative;
+        
+        kC := AmbientCategory( quo_kC );
+        
+        ## decompose the canonical representative,
+        ## in particular, the morphisms which are zero in the quotient category yield the empty linear combination
+        representative := ReductionOfMorphism( kC, MorphismDatum( quo_kC, mor ), GroebnerBasisOfDefiningRelations( quo_kC ) );
+        
+        ## the i-th generating morphism of quo_kC is the class of the i-th generating morphism of kC
+        return DecompositionOfMorphismInFinitelyGeneratedLinearCategory( kC, representative );
+        
+    end );
+    
+    ## the defining linear relations of kC together with the defining relations of quo_kC,
+    ## the latter are morphisms in kC and are decomposed there
+    AddSetOfDefiningLinearRelationsOfLinearCategory( quo_kC,
+      function( quo_kC )
+        local kC;
+        
+        kC := AmbientCategory( quo_kC );
+        
+        return Concatenation(
+                       SetOfDefiningLinearRelationsOfLinearCategory( kC ),
+                       List( DefiningRelations( quo_kC ),
+                             function( relation )
+                               local linear_combination;
+                               
+                               linear_combination := DecompositionOfMorphismInFinitelyGeneratedLinearCategory( kC, relation );
+                               
+                               return NTuple( 4,
+                                              -1 + Int( ObjectIndex( ObjectDatum( kC, Source( relation ) ) ) ),
+                                              -1 + Int( ObjectIndex( ObjectDatum( kC, Target( relation ) ) ) ),
+                                              linear_combination[1],
+                                              linear_combination[2] );
+                               
+                             end ) );
+        
+    end );
+    
     # Hom-Structure
     
     leading_monomials := List( reduced_gb, g -> SupportMorphisms( g )[1] );
@@ -401,6 +443,44 @@ BindGlobal( "QUOTIENT_CATEGORY_OF_LINEAR_CLOSURE_OF_QUOTIENT_OF_PATH_CATEGORY",
                               SetOfObjects( quo_k_quo_C )[s],
                               m,
                               SetOfObjects( quo_k_quo_C )[t] ) );
+        
+    end );
+    
+    ##
+    AddDecompositionOfMorphismInFinitelyGeneratedLinearCategory( quo_k_quo_C,
+      function( quo_k_quo_C, mor )
+        local quo_kC;
+        
+        quo_kC := ModelingCategory( quo_k_quo_C );
+        
+        ## the i-th generating morphism of quo_k_quo_C is the reinterpretation of the i-th generating morphism of quo_kC
+        return DecompositionOfMorphismInFinitelyGeneratedLinearCategory( quo_kC, ModelingMorphism( quo_k_quo_C, mor ) );
+        
+    end );
+    
+    ## the defining linear relations of k_quo_C together with the defining relations of quo_k_quo_C,
+    ## the latter are morphisms in k_quo_C and are decomposed there
+    AddSetOfDefiningLinearRelationsOfLinearCategory( quo_k_quo_C,
+      function( quo_k_quo_C )
+        local k_quo_C;
+        
+        k_quo_C := AmbientCategory( quo_k_quo_C );
+        
+        return Concatenation(
+                       SetOfDefiningLinearRelationsOfLinearCategory( k_quo_C ),
+                       List( DefiningRelations( quo_k_quo_C ),
+                             function( relation )
+                               local linear_combination;
+                               
+                               linear_combination := DecompositionOfMorphismInFinitelyGeneratedLinearCategory( k_quo_C, relation );
+                               
+                               return NTuple( 4,
+                                              -1 + Int( ObjectIndex( ObjectDatum( k_quo_C, Source( relation ) ) ) ),
+                                              -1 + Int( ObjectIndex( ObjectDatum( k_quo_C, Target( relation ) ) ) ),
+                                              linear_combination[1],
+                                              linear_combination[2] );
+                               
+                             end ) );
         
     end );
     
