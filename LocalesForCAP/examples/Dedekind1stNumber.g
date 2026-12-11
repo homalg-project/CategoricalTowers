@@ -24,6 +24,9 @@ SetOfObjects( IntervalCategory );
 #! [ <(⊥)>, <(⊤)> ]
 SetOfGeneratingMorphisms( IntervalCategory );
 #! [ (⊥)-[(⇒)]->(⊤) ]
+Display( List( SetOfMorphisms( IntervalCategory ),
+      DecompositionOfMorphismInFinitelyGeneratedCategory ) );
+#! [ [  ], [  ], [ 0 ] ]
 PSh := PreSheaves( IntervalCategory );
 #! PreSheaves( IntervalCategory, IntervalCategory )
 Display( PSh );
@@ -115,6 +118,7 @@ coYgens := List( gens, CoYonedaLemmaOnMorphisms );
 #!    FiniteColimitCompletionWithStrictCoproducts( IntervalCategory )> ]
 List( coYgens, IsWellDefined );
 #! [ true, true ]
-List( SetOfMorphisms( PSh ), DecompositionOfMorphismInFinitelyGeneratedCategory );
+Display( List( SetOfMorphisms( PSh ),
+        DecompositionOfMorphismInFinitelyGeneratedCategory ) );
 #! [ [  ], [ 0 ], [  ], [ 0, 1 ], [ 1 ], [  ] ]
 #! @EndExample
