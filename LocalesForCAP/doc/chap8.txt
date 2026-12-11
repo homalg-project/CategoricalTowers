@@ -51,13 +51,19 @@
     [4X[28X[ An object in the proset given by: (a), An object in the proset given by: (b) ][128X[104X
     [4X[25Xgap>[125X [27XP.a = P.b;[127X[104X
     [4X[28Xfalse[128X[104X
-    [4X[25Xgap>[125X [27XLength( SetOfMorphisms( P ) );[127X[104X
-    [4X[28X4[128X[104X
+    [4X[25Xgap>[125X [27XDisplay( SetOfMorphisms( P ) );[127X[104X
+    [4X[28X[ A morphism in the proset given by: [id(a)]:(a) → (a),[128X[104X
+    [4X[28X  A morphism in the proset given by: [g]:(b) → (a),[128X[104X
+    [4X[28X  A morphism in the proset given by: [f]:(a) → (b),[128X[104X
+    [4X[28X  A morphism in the proset given by: [id(b)]:(b) → (b) ][128X[104X
     [4X[25Xgap>[125X [27XSize( P );[127X[104X
     [4X[28X4[128X[104X
     [4X[25Xgap>[125X [27XDisplay( SetOfGeneratingMorphisms( P ) );[127X[104X
     [4X[28X[ A morphism in the proset given by: [f]:(a) → (b),[128X[104X
     [4X[28X  A morphism in the proset given by: [g]:(b) → (a) ][128X[104X
+    [4X[25Xgap>[125X [27XDisplay( List( SetOfMorphisms( P ),[127X[104X
+    [4X[25X>[125X [27X        DecompositionOfMorphismInFinitelyGeneratedCategory ) );[127X[104X
+    [4X[28X[ [  ], [ 1 ], [ 0 ], [  ] ][128X[104X
     [4X[25Xgap>[125X [27X# @drop_example_in_Julia[127X[104X
   [4X[32X[104X
   
@@ -101,12 +107,15 @@
     [4X[28X[ An object in the poset given by: (a) ][128X[104X
     [4X[25Xgap>[125X [27XP.a = P.b;[127X[104X
     [4X[28Xtrue[128X[104X
-    [4X[25Xgap>[125X [27XLength( SetOfMorphisms( P ) );[127X[104X
-    [4X[28X1[128X[104X
     [4X[25Xgap>[125X [27XSize( P );[127X[104X
     [4X[28X1[128X[104X
-    [4X[25Xgap>[125X [27XSetOfGeneratingMorphisms( P );[127X[104X
+    [4X[25Xgap>[125X [27XDisplay( SetOfMorphisms( P ) );[127X[104X
+    [4X[28X[ A morphism in the poset given by: [id(a)]:(a) → (a) ][128X[104X
+    [4X[25Xgap>[125X [27XDisplay( SetOfGeneratingMorphisms( P ) );[127X[104X
     [4X[28X[  ][128X[104X
+    [4X[25Xgap>[125X [27XDisplay( List( SetOfMorphisms( P ),[127X[104X
+    [4X[25X>[125X [27X        DecompositionOfMorphismInFinitelyGeneratedCategory ) );[127X[104X
+    [4X[28X[ [  ] ][128X[104X
     [4X[25Xgap>[125X [27X# @drop_example_in_Julia (the operation SetOfGeneratingMorphisms requires Digraphs)[127X[104X
   [4X[32X[104X
   

@@ -76,7 +76,7 @@ IntervalCategory
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Display( IntervalCategory );</span>
 A CAP category with name IntervalCategory:
 
-21 primitive operations were used to derive 354 operations for this category
+22 primitive operations were used to derive 354 operations for this category
  which algorithmically
 * IsCategoryWithDecidableColifts
 * IsCategoryWithDecidableLifts
@@ -88,6 +88,9 @@ A CAP category with name IntervalCategory:
 [ &lt;(⊥)&gt;, &lt;(⊤)&gt; ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfGeneratingMorphisms( IntervalCategory );</span>
 [ (⊥)-[(⇒)]-&gt;(⊤) ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Display( List( SetOfMorphisms( IntervalCategory ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">      DecompositionOfMorphismInFinitelyGeneratedCategory ) );</span>
+[ [  ], [  ], [ 0 ] ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PSh := PreSheaves( IntervalCategory );</span>
 PreSheaves( IntervalCategory, IntervalCategory )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Display( PSh );</span>
@@ -179,6 +182,9 @@ given by the above data
    FiniteColimitCompletionWithStrictCoproducts( IntervalCategory )&gt; ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( coYgens, IsWellDefined );</span>
 [ true, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Display( List( SetOfMorphisms( PSh ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        DecompositionOfMorphismInFinitelyGeneratedCategory ) );</span>
+[ [  ], [ 0 ], [  ], [ 0, 1 ], [ 1 ], [  ] ]
 </pre></div>
 
 <p><a id="X7C701DBF7BAE649A" name="X7C701DBF7BAE649A"></a></p>
