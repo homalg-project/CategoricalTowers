@@ -170,7 +170,7 @@ BindGlobal( "DATA_TABLES_OF_CATEGORY_FOR_QUOTIENT_CATEGORY_OF_ALGEBROID_FROM_DAT
               CommutativeSemiringOfLinearCategory( A ),
               q,
               List( objs, s -> List( objs, t -> List( BasisOfExternalHom( qA, s, t ), m ->
-                List( DecompositionIndicesOfMorphismInAlgebroid( MorphismDatum( m ) )[1][2], index -> SafePosition( support_gmors, index ) ) ) ) ),
+                List( DecompositionOfMorphismInFinitelyGeneratedLinearCategory( A, MorphismDatum( qA, m ) )[2][1], index -> SafePosition( support_gmors, 1 + index ) ) ) ) ),
               List( objs, o -> List( gmors, gm ->
                 EntriesOfHomalgMatrixAsListList( UnderlyingMatrix( HomomorphismStructureOnMorphisms( qA, IdentityMorphism( qA, o ), gm ) ) ) ) ),
               List( objs, o -> List( gmors, gm ->

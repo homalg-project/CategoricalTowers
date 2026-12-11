@@ -80,3 +80,5 @@ D := kC / [ kC.id_0, kC.id_1, kC.id_2, kC.id_3, kC.id_4, kC.id_5 ];;
 Dimension( D );
 #! 0
 #! @EndExample
+
+#! @EndChunk

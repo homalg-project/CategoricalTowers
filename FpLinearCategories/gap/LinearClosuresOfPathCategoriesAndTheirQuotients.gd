@@ -130,6 +130,10 @@ DeclareOperation( "GroebnerBasis", [ IsLinearClosure, IsDenseList ] );
 DeclareOperation( "ReducedGroebnerBasis", [ IsLinearClosure, IsDenseList ] );
 #! @InsertChunk GroebnerBasisForLinearClosuresOfPathCategories
 
+#! @InsertChunk DecompositionOfMorphismInFinitelyGeneratedLinearCategory
+
+#! @InsertChunk SetOfDefiningLinearRelationsOfLinearCategory
+
 DeclareOperation( "ReducedGroebnerBasisWithGivenGroebnerBasis", [ IsLinearClosure, IsDenseList ] );
 
 DeclareGlobalFunction( "INSTALL_VIEW_AND_DISPLAY_METHODS_IN_LINEAR_CLOSURES_OF_PATH_CATEGORIES_OR_THEIR_QUOTIENTS" );
