@@ -188,6 +188,14 @@ InstallGlobalFunction( "CreateIntervalCategory",
     end );
     
     ##
+    AddDecompositionOfMorphismInFinitelyGeneratedCategory( IntervalCategory,
+      function( cat, mor )
+        
+        return MorphismDatum( cat, mor );
+        
+    end, 1 );
+    
+    ##
     AddCoproduct( IntervalCategory,
       function( cat, L )
         

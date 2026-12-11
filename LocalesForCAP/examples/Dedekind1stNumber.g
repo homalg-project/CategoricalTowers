@@ -12,7 +12,7 @@ IntervalCategory;
 Display( IntervalCategory );
 #! A CAP category with name IntervalCategory:
 #! 
-#! 21 primitive operations were used to derive 354 operations for this category
+#! 22 primitive operations were used to derive 354 operations for this category
 #!  which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
@@ -115,4 +115,6 @@ coYgens := List( gens, CoYonedaLemmaOnMorphisms );
 #!    FiniteColimitCompletionWithStrictCoproducts( IntervalCategory )> ]
 List( coYgens, IsWellDefined );
 #! [ true, true ]
+List( SetOfMorphisms( PSh ), DecompositionOfMorphismInFinitelyGeneratedCategory );
+#! [ [  ], [ 0 ], [  ], [ 0, 1 ], [ 1 ], [  ] ]
 #! @EndExample

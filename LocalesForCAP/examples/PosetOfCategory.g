@@ -32,11 +32,13 @@ SetOfObjects( P );
 #! [ An object in the poset given by: (a) ]
 P.a = P.b;
 #! true
-Length( SetOfMorphisms( P ) );
-#! 1
 Size( P );
 #! 1
-SetOfGeneratingMorphisms( P );
+Display( SetOfMorphisms( P ) );
+#! [ A morphism in the poset given by: [id(a)]:(a) → (a) ]
+Display( SetOfGeneratingMorphisms( P ) );
 #! [  ]
+List( SetOfMorphisms( P ), DecompositionOfMorphismInFinitelyGeneratedCategory );
+#! [ [  ] ]
 # @drop_example_in_Julia (the operation SetOfGeneratingMorphisms requires Digraphs)
 #! @EndExample
