@@ -39,15 +39,14 @@
     [4X[28XProsetOfCategory( PathCategory( FinQuiver( "q(a,b)[f:a→b,g:b→a]" ) )[128X[104X
     [4X[28X/ [ f⋅g = id(a), g⋅f = id(b) ] ):[128X[104X
     [4X[28X[128X[104X
-    [4X[28X11 primitive operations were used to derive 85 operations for this category[128X[104X
+    [4X[28X12 primitive operations were used to derive 86 operations for this category[128X[104X
     [4X[28Xwhich algorithmically[128X[104X
     [4X[28X* IsThinCategory[128X[104X
     [4X[28X* IsCategoryWithDecidableColifts[128X[104X
     [4X[28X* IsCategoryWithDecidableLifts[128X[104X
     [4X[28X* IsFiniteCategory[128X[104X
-    [4X[28X* IsEquippedWithHomomorphismStructure[128X[104X
-    [4X[28Xand not yet algorithmically[128X[104X
     [4X[28X* IsFinitelyGeneratedCategory[128X[104X
+    [4X[28X* IsEquippedWithHomomorphismStructure[128X[104X
     [4X[25Xgap>[125X [27XDisplay( SetOfObjects( P ) );[127X[104X
     [4X[28X[ An object in the proset given by: (a), An object in the proset given by: (b) ][128X[104X
     [4X[25Xgap>[125X [27XP.a = P.b;[127X[104X
@@ -90,15 +89,14 @@
     [4X[28XPosetOfCategory( PathCategory( FinQuiver( "q(a,b)[f:a→b,g:b→a]" ) )[128X[104X
     [4X[28X/ [ f⋅g = id(a), g⋅f = id(b) ] ):[128X[104X
     [4X[28X[128X[104X
-    [4X[28X9 primitive operations were used to derive 87 operations for this category[128X[104X
+    [4X[28X9 primitive operations were used to derive 88 operations for this category[128X[104X
     [4X[28Xwhich algorithmically[128X[104X
     [4X[28X* IsCategoryWithDecidableColifts[128X[104X
     [4X[28X* IsCategoryWithDecidableLifts[128X[104X
     [4X[28X* IsPosetCategory[128X[104X
     [4X[28X* IsFiniteCategory[128X[104X
-    [4X[28X* IsEquippedWithHomomorphismStructure[128X[104X
-    [4X[28Xand not yet algorithmically[128X[104X
     [4X[28X* IsFinitelyGeneratedCategory[128X[104X
+    [4X[28X* IsEquippedWithHomomorphismStructure[128X[104X
     [4X[25Xgap>[125X [27XSetOfObjects( P );[127X[104X
     [4X[28X[ An object in the poset given by: (a) ][128X[104X
     [4X[25Xgap>[125X [27XP.a = P.b;[127X[104X

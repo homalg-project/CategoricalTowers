@@ -29,15 +29,14 @@
     [4X[25Xgap>[125X [27XDisplay( IntervalCategory );[127X[104X
     [4X[28XA CAP category with name IntervalCategory:[128X[104X
     [4X[28X[128X[104X
-    [4X[28X21 primitive operations were used to derive 353 operations for this category[128X[104X
+    [4X[28X21 primitive operations were used to derive 354 operations for this category[128X[104X
     [4X[28X which algorithmically[128X[104X
     [4X[28X* IsCategoryWithDecidableColifts[128X[104X
     [4X[28X* IsCategoryWithDecidableLifts[128X[104X
     [4X[28X* IsFiniteCategory[128X[104X
+    [4X[28X* IsFinitelyGeneratedCategory[128X[104X
     [4X[28X* IsEquippedWithHomomorphismStructure[128X[104X
     [4X[28X* IsBooleanAlgebra[128X[104X
-    [4X[28Xand not yet algorithmically[128X[104X
-    [4X[28X* IsFinitelyGeneratedCategory[128X[104X
     [4X[25Xgap>[125X [27XSetOfObjects( IntervalCategory );[127X[104X
     [4X[28X[ <(⊥)>, <(⊤)> ][128X[104X
     [4X[25Xgap>[125X [27XSetOfGeneratingMorphisms( IntervalCategory );[127X[104X
@@ -47,15 +46,15 @@
     [4X[25Xgap>[125X [27XDisplay( PSh );[127X[104X
     [4X[28XA CAP category with name PreSheaves( IntervalCategory, IntervalCategory ):[128X[104X
     [4X[28X[128X[104X
-    [4X[28X23 primitive operations were used to derive 310 operations for this category[128X[104X
+    [4X[28X23 primitive operations were used to derive 311 operations for this category[128X[104X
     [4X[28Xwhich algorithmically[128X[104X
     [4X[28X* IsCategoryWithDecidableColifts[128X[104X
     [4X[28X* IsCategoryWithDecidableLifts[128X[104X
     [4X[28X* IsFiniteCategory[128X[104X
+    [4X[28X* IsFinitelyGeneratedCategory[128X[104X
     [4X[28X* IsEquippedWithHomomorphismStructure[128X[104X
     [4X[28X* IsHeytingAlgebra[128X[104X
     [4X[28Xand not yet algorithmically[128X[104X
-    [4X[28X* IsFinitelyGeneratedCategory[128X[104X
     [4X[28X* IsBiHeytingAlgebra[128X[104X
     [4X[25Xgap>[125X [27XY := YonedaEmbeddingOfSourceCategory( PSh );[127X[104X
     [4X[28XYoneda embedding functor[128X[104X
