@@ -323,6 +323,76 @@ InstallMethod( AlgebroidFromDataTables,
     end );
     
     ##
+    AddDecompositionOfMorphismInFinitelyGeneratedLinearCategory( A,
+      function ( A, mor )
+        local coeffs, dec, support;
+        
+        coeffs := CoefficientsList( mor );
+        
+        dec := DecompositionIndicesOfBasesElements( A )[ObjectIndex( Source( mor ) )][ObjectIndex( Target( mor ) )];
+        
+        support := IndicesOfSupportMorphisms( mor );
+        
+        ## the indices in the data tables are 1-based
+        return Pair( List( support, i -> coeffs[i] ), List( support, i -> List( dec[i], j -> -1 + j ) ) );
+        
+    end );
+    
+    ## The value of the composition of a basis element b: s → t with a generating morphism g: t → u
+    ## is a linear combination of the basis elements of Hom(s,u).
+    ## Since each basis element is represented by a word in the generating morphisms (the identities by the empty word),
+    ## this yields the relation
+    ##   word(b)⋅g - ∑_l c_l ⋅ word(b_l) = 0.
+    ## These relations suffice to rewrite any word as a linear combination of the words of the basis elements,
+    ## hence they form a set of defining relations.
+    ## The relations in which word(b)⋅g is the word of a basis element are trivial and are omitted.
+    AddSetOfDefiningLinearRelationsOfLinearCategory( A,
+      function ( A )
+        local nr_objs, gmors, bases, dec, one;
+        
+        nr_objs := Length( SetOfObjects( A ) );
+        
+        gmors := SetOfGeneratingMorphisms( A );
+        
+        bases := BasesElements( A );
+        
+        dec := DecompositionIndicesOfBasesElements( A );
+        
+        one := One( CommutativeSemiringOfLinearCategory( A ) );
+        
+        return Concatenation( List( [ 1 .. nr_objs ], s ->
+                 Concatenation( List( [ 1 .. nr_objs ], t ->
+                   Concatenation( List( [ 1 .. Length( bases[s][t] ) ], i ->
+                     Concatenation( List( Filtered( [ 1 .. Length( gmors ) ], j -> ObjectIndex( Source( gmors[j] ) ) = t ),
+                       function ( j )
+                         local u, word, product, coeffs, support;
+                         
+                         u := ObjectIndex( Target( gmors[j] ) );
+                         
+                         word := Concatenation( dec[s][t][i], [ j ] );
+                         
+                         product := PreCompose( A, bases[s][t][i], gmors[j] );
+                         
+                         coeffs := CoefficientsList( product );
+                         
+                         support := IndicesOfSupportMorphisms( product );
+                         
+                         if Length( support ) = 1 and IsOne( coeffs[support[1]] ) and dec[s][u][support[1]] = word then
+                             return [ ];
+                         fi;
+                         
+                         ## the indices in the data tables are 1-based
+                         return [ NTuple( 4,
+                                          -1 + s,
+                                          -1 + u,
+                                          Concatenation( [ one ], List( support, l -> -coeffs[l] ) ),
+                                          List( Concatenation( [ word ], List( support, l -> dec[s][u][l] ) ), w -> List( w, i -> -1 + i ) ) ) ];
+                         
+                       end ) ) ) ) ) ) ) );
+        
+    end );
+    
+    ##
     AddIsWellDefinedForObjects( A,
       
       function ( A, obj )
@@ -666,6 +736,17 @@ InstallMethodForCompilerForCAP( SetOfGeneratingMorphisms,
   function( cat )
     
     return SetOfGeneratingMorphismsAsUnresolvableAttribute( cat );
+    
+end );
+
+##
+InstallMethodForCompilerForCAP( SetOfDefiningLinearRelations,
+        "for an algebroid from data tables",
+        [ IsFpAlgebroidFromDataTables ],
+        
+  function( cat )
+    
+    return SetOfDefiningLinearRelationsAsUnresolvableAttribute( cat );
     
 end );
 
@@ -1174,10 +1255,14 @@ InstallOtherMethod( CreateFunctor,
     
     AddMorphismFunction( F,
       function ( F_s, mor, F_t )
+        local dec;
+        
+        dec := DecompositionOfMorphismInFinitelyGeneratedLinearCategory( A, mor );
         
         return SumOfMorphisms( C,
                   F_s,
-                  List( DecompositionIndicesOfMorphismInAlgebroid( mor ), p -> p[1] * PreComposeList( C, F_s, ListOfValues( imgs_of_gmors ){ p[2] }, F_t ) ),
+                  ListN( dec[1], dec[2],
+                         { c, word } -> c * PreComposeList( C, F_s, ListOfValues( imgs_of_gmors ){1 + word}, F_t ) ),
                   F_t );
         
     end );

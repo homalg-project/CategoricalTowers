@@ -107,17 +107,17 @@ Display( CoefficientsOfSupportMorphisms( alpha ) );
 Perform( SupportMorphisms( alpha ), Display );
 #! <1*a⋅b:(0) → (3)>
 #! <1*c⋅d⋅e^2:(0) → (3)>
-Display( DecompositionIndicesOfMorphismInAlgebroid( alpha ) );
-#! [ [ 2, [ 1, 2 ] ], [ 3, [ 3, 4, 5, 5 ] ] ]
-d := DecompositionOfMorphismInAlgebroid( alpha );;
+d := DecompositionOfMorphismInFinitelyGeneratedLinearCategory( alpha );;
+Display( d );
+#! [ [ 2, 3 ], [ [ 0, 1 ], [ 2, 3, 4, 4 ] ] ]
 d[1][1];
 #! 2
-Perform( d[1][2], Display );
+Perform( SetOfGeneratingMorphisms( A ){1 + d[2][1]}, Display );
 #! <1*a:(0) → (1)>
 #! <1*b:(1) → (3)>
-d[2][1];
+d[1][2];
 #! 3
-Perform( d[2][2], Display );
+Perform( SetOfGeneratingMorphisms( A ){1 + d[2][2]}, Display );
 #! <1*c:(0) → (2)>
 #! <1*d:(2) → (3)>
 #! <1*e:(3) → (3)>
@@ -159,6 +159,12 @@ v := RandomMorphism( T, T, 5 );;
 w := RandomMorphism( T, T, 5 );;
 HomStructure( PreCompose( [ u, v, w ] ) ) = PreCompose( HomStructure( v ), HomStructure( u, w ) );
 #! true
+Perform( SetOfDefiningLinearRelations( A ), Display );
+#! [ 0, 3, [ 1 ], [ [ 0, 1, 4, 4, 4 ] ] ]
+#! [ 0, 3, [ 1 ], [ [ 2, 3, 4, 4, 4 ] ] ]
+#! [ 1, 3, [ 1 ], [ [ 1, 4, 4, 4 ] ] ]
+#! [ 2, 3, [ 1 ], [ [ 3, 4, 4, 4 ] ] ]
+#! [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ]
 AA := TensorProductOfAlgebroids( A, A );
 #! Q-algebroid( {0⊗0,0⊗1,0⊗2,..,3⊗1,3⊗2,3⊗3}[0⊗a:0⊗0→0⊗1,0⊗b:0⊗1→0⊗3,
 #! 0⊗c:0⊗0→0⊗2,..,e⊗1:3⊗1→3⊗1,e⊗2:3⊗2→3⊗2,e⊗3:3⊗3→3⊗3] ) defined

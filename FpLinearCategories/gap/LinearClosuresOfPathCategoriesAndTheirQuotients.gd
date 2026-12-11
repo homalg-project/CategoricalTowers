@@ -130,6 +130,8 @@ DeclareOperation( "GroebnerBasis", [ IsLinearClosure, IsDenseList ] );
 DeclareOperation( "ReducedGroebnerBasis", [ IsLinearClosure, IsDenseList ] );
 #! @InsertChunk GroebnerBasisForLinearClosuresOfPathCategories
 
+#! @InsertChunk DecompositionOfMorphismInFinitelyGeneratedLinearCategory
+
 #! @InsertChunk SetOfDefiningLinearRelationsOfLinearCategory
 
 DeclareOperation( "ReducedGroebnerBasisWithGivenGroebnerBasis", [ IsLinearClosure, IsDenseList ] );
