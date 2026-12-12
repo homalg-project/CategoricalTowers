@@ -192,13 +192,24 @@ InstallMethod( AddAdditionalMonoidalStructureToFunctorCategory,
         
         functor_on_morphisms :=
           function ( new_source, morB_index, new_range )
-            local S;
+            local S_mor, S;
             
-            S := DecompositionOfMorphismInAlgebroid( ApplyFunctor( antipode, mors[morB_index] ) );
+            S_mor := ApplyFunctor( antipode, mors[morB_index] );
             
-            return Sum( List( S,
-                           s -> s[1] * PreComposeList( D, List( s[2],
-                                   t -> DualOnMorphisms( D, F( t ) ) ) ) ) );
+            S := DecompositionOfMorphismInFinitelyGeneratedLinearCategory( B, S_mor );
+            
+            return Sum( ListN( S[1], S[2],
+                           function ( c, word )
+                             
+                             ## the empty word represents the identity morphism
+                             if IsEmpty( word ) then
+                                 return c * DualOnMorphisms( D, F( IdentityMorphism( B, Source( S_mor ) ) ) );
+                             fi;
+                             
+                             return c * PreComposeList( D, List( word,
+                                            t -> DualOnMorphisms( D, F( mors[1 + t] ) ) ) );
+                             
+                           end ) );
         
         end;
         
