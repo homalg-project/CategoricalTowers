@@ -10,7 +10,7 @@ SetPackageInfo( rec(
 
 PackageName := "FunctorCategories",
 Subtitle := "Categories of functors",
-Version := "2026.12-12",
+Version := "2026.12-13",
 Date := "2026-12-12",
 Date := "2026-12-12",
 License := "GPL-2.0-or-later",
@@ -101,7 +101,7 @@ Dependencies := rec(
                    [ "FpCategories", ">= 2026.12-08" ],
                    [ "PresheafCategories", ">= 2026.12-03" ],
                    [ "FiniteCocompletions", ">= 2026.12-03" ],
-                   [ "Algebroids", ">= 2026.12-03" ],
+                   [ "Algebroids", ">= 2026.12-04" ],
                    [ "SubcategoriesForCAP", ">= 2026.04-01" ],
                    [ "SliceCategories", ">= 2026.10-01" ],
                    ],

@@ -8,6 +8,98 @@
   
   [33X[1;0Y[29X[2XPreSheaves[102X( [3XB[103X, [3Xk[103X ) [32X operation[133X
   
+  [33X[0;0YA  presheaf  on  a  path category, on a quotient of a path category, or on a
+  linear  closure  thereof  is  given  by its values on the objects and on the
+  generating  morphisms.  Its  value  on  an arbitrary morphism is computed by
+  writing the morphism as a word resp. as a linear combination of words in the
+  generating  morphisms.  The presheaf is well-defined if these values respect
+  the  defining  relations  of the category, which are given by words resp. by
+  linear combinations of words in the generating morphisms.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XC := PathCategory( FinQuiver( "q(u,v)[a:u->v,e:u->u,f:u->u]" ) );[127X[104X
+    [4X[28XPathCategory( FinQuiver( "q(u,v)[a:u→v,e:u→u,f:u→u]" ) )[128X[104X
+    [4X[25Xgap>[125X [27XPSh := PreSheaves( C, SkeletalFinSets );;[127X[104X
+    [4X[25Xgap>[125X [27Xu := FinSet( SkeletalFinSets, 3 );[127X[104X
+    [4X[28X|3|[128X[104X
+    [4X[25Xgap>[125X [27Xv := FinSet( SkeletalFinSets, 1 );[127X[104X
+    [4X[28X|1|[128X[104X
+    [4X[25Xgap>[125X [27Xa := MapOfFinSets( SkeletalFinSets, v, [ 2 ], u );[127X[104X
+    [4X[28X|1| → |3|[128X[104X
+    [4X[25Xgap>[125X [27Xe := MapOfFinSets( SkeletalFinSets, u, [ 1, 2, 0 ], u );[127X[104X
+    [4X[28X|3| → |3|[128X[104X
+    [4X[25Xgap>[125X [27Xf := MapOfFinSets( SkeletalFinSets, u, [ 1, 0, 2 ], u );[127X[104X
+    [4X[28X|3| → |3|[128X[104X
+    [4X[25Xgap>[125X [27XF := CreatePreSheafByValues( PSh, [ u, v ], [ a, e, f ] );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( F );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XDisplay( F( PreComposeList( [ C.e, C.f, C.a ] ) ) );[127X[104X
+    [4X[28X{ 0 } ⱶ[ 0 ]→ { 0, 1, 2 }[128X[104X
+    [4X[25Xgap>[125X [27XDisplay( F( PreComposeList( [ C.f, C.e, C.a ] ) ) );[127X[104X
+    [4X[28X{ 0 } ⱶ[ 1 ]→ { 0, 1, 2 }[128X[104X
+    [4X[25Xgap>[125X [27XDisplay( F( IdentityMorphism( C.u ) ) );[127X[104X
+    [4X[28X{ 0, 1, 2 } ⱶ[ 0 .. 2 ]→ { 0, 1, 2 }[128X[104X
+    [4X[25Xgap>[125X [27XqC := C / [ [ PreCompose( C.e, C.f ), PreCompose( C.f, C.e ) ] ];[127X[104X
+    [4X[28XPathCategory( FinQuiver( "q(u,v)[a:u→v,e:u→u,f:u→u]" ) ) / [ e⋅f = f⋅e ][128X[104X
+    [4X[25Xgap>[125X [27XPSh := PreSheaves( qC, SkeletalFinSets );;[127X[104X
+    [4X[25Xgap>[125X [27XF := CreatePreSheafByValues( PSh, [ u, v ], [ a, e, f ] );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( F );[127X[104X
+    [4X[28Xfalse[128X[104X
+    [4X[25Xgap>[125X [27XG := CreatePreSheafByValues( PSh, [ u, v ], [ a, e, PreCompose( e, e ) ] );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( G );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XDisplay( G( PreComposeList( [ qC.f, qC.e, qC.a ] ) ) );[127X[104X
+    [4X[28X{ 0 } ⱶ[ 2 ]→ { 0, 1, 2 }[128X[104X
+    [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );[127X[104X
+    [4X[28XQ[128X[104X
+    [4X[25Xgap>[125X [27XkqC := k[qC];[127X[104X
+    [4X[28XQ-LinearClosure( PathCategory( FinQuiver( "q(u,v)[a:u→v,e:u→u,f:u→u]" ) )[128X[104X
+    [4X[28X/ [ e⋅f = f⋅e ] )[128X[104X
+    [4X[25Xgap>[125X [27Xrows := CategoryOfRows( k );[127X[104X
+    [4X[28XRows( Q )[128X[104X
+    [4X[25Xgap>[125X [27XPSh := PreSheaves( kqC, rows );;[127X[104X
+    [4X[25Xgap>[125X [27Xa := HomalgMatrix( [ [ 1, 0 ] ], 1, 2, k ) / rows;[127X[104X
+    [4X[28X<A morphism in Rows( Q )>[128X[104X
+    [4X[25Xgap>[125X [27Xe := HomalgMatrix( [ [ 0, 1 ], [ 1, 1 ] ], 2, 2, k ) / rows;[127X[104X
+    [4X[28X<A morphism in Rows( Q )>[128X[104X
+    [4X[25Xgap>[125X [27Xf := HomalgMatrix( [ [ 0, 1 ], [ 0, 0 ] ], 2, 2, k ) / rows;[127X[104X
+    [4X[28X<A morphism in Rows( Q )>[128X[104X
+    [4X[25Xgap>[125X [27XF := CreatePreSheafByValues( PSh, [ 2 / rows, 1 / rows ], [ a, e, f ] );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( F );[127X[104X
+    [4X[28Xfalse[128X[104X
+    [4X[25Xgap>[125X [27XG := CreatePreSheafByValues( PSh,[127X[104X
+    [4X[25X>[125X [27X             [ 2 / rows, 1 / rows ], [ a, e, PreCompose( e, e ) ] );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( G );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xm := 2 * PreCompose( kqC.e, kqC.a ) - 3 * PreCompose( kqC.f, kqC.a );[127X[104X
+    [4X[28X2*[e⋅a] + (-3)*[f⋅a]:(u) → (v)[128X[104X
+    [4X[25Xgap>[125X [27XDisplay( G( m ) );[127X[104X
+    [4X[28XSource: [128X[104X
+    [4X[28XA row module over Q of rank 1[128X[104X
+    [4X[28X[128X[104X
+    [4X[28XMatrix: [128X[104X
+    [4X[28X[ [  -3,  -1 ] ][128X[104X
+    [4X[28X[128X[104X
+    [4X[28XRange: [128X[104X
+    [4X[28XA row module over Q of rank 2[128X[104X
+    [4X[28X[128X[104X
+    [4X[28XA morphism in Rows( Q )[128X[104X
+    [4X[25Xgap>[125X [27XIsZero( G( ZeroMorphism( kqC.u, kqC.v ) ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XA := kqC / [ PreCompose( kqC.e, kqC.e ) - kqC.e - IdentityMorphism( kqC.u ),[127X[104X
+    [4X[25X>[125X [27X             kqC.f - kqC.e - IdentityMorphism( kqC.u ) ];;[127X[104X
+    [4X[25Xgap>[125X [27XPSh := PreSheaves( A, rows );;[127X[104X
+    [4X[25Xgap>[125X [27XG := CreatePreSheafByValues( PSh,[127X[104X
+    [4X[25X>[125X [27X             [ 2 / rows, 1 / rows ], [ a, e, PreCompose( e, e ) ] );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( G );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XH := CreatePreSheafByValues( PSh, [ 2 / rows, 1 / rows ], [ a, e, e ] );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( H );[127X[104X
+    [4X[28Xfalse[128X[104X
+  [4X[32X[104X
+  
   [1X2.1-2 CreatePreSheaf[101X
   
   [33X[1;0Y[29X[2XCreatePreSheaf[102X( [3XF[103X ) [32X attribute[133X
