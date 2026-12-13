@@ -70,7 +70,8 @@
   [33X[1;0Y[29X[2XCategoryDatum[102X( [3XA[103X ) [32X attribute[133X
   [6XReturns:[106X  [33X[0;10Ya record[133X
   
-  [33X[0;0YThe data tables used to define [23XA[123X.[133X
+  [33X[0;0YThe  data  tables  used  to  define [23XA[123X. They always consist of [23X7[123X entries, see
+  [10XAlgebroidFromDataTables[110X.[133X
   
   [1X1.2-6 BasesElements[101X
   
@@ -269,33 +270,105 @@
   [33X[1;0Y[29X[2XAlgebroidFromDataTables[102X( [3Xdata_tables[103X ) [32X operation[133X
   [6XReturns:[106X  [33X[0;10Ya CAP category[133X
   
-  [33X[0;0YConstruct  an  enrichted  algebroid [23XA[123X out of the [3Xdata_tables[103X consisting of [23X6[123X
-  entries:[133X
+  [33X[0;0YConstruct  an  enriched  algebroid  [23XA[123X out of the [3Xdata_tables[103X consisting of [23X7[123X
+  entries.  The last two entries may be omitted, in which case the constructor
+  sets  them  to  [10Xfail[110X,  so  [10XCategoryDatum[110X  of  the resulting algebroid always
+  consists  of  [23X7[123X  entries.  The idea behind the data tables is the following:
+  each external hom of [23XA[123X is a free [23Xk[123X-module with a chosen basis, a morphism in
+  [23XA[123X  is stored as the list of its coefficients with respect to this basis (see
+  [10XCoefficientsList[110X), and the tables record how the basis elements compose with
+  the  generating  morphisms.  Below, [23Xx \cdot y[123X stands for [10XPreCompose[110X( [23Xx[123X, [23Xy[123X ),
+  i.e.,  [23Xx[123X  is  traversed first, and all indices in the entries [23X3[123X, [23X4[123X and [23X5[123X are
+  [23X1[123X-based.[133X
   
   [30X    [33X[0;6Y[3Xdata_tables[103X[1] is the commutative ring [23Xk[123X over which [23XA[123X is linear.[133X
   
   [30X    [33X[0;6Y[3Xdata_tables[103X[2]  is  the underlying quiver or a string that can be used
-        to  constructe  a CAP quiver. Suppose the number of objects is [10Xnr_objs[110X
-        and the number of morphisms is [10Xnr_mors[110X.[133X
+        to  construct  a  quiver. Suppose the number of its objects is [10Xnr_objs[110X
+        and the number of its morphisms is [10Xnr_mors[110X. The [23Xi[123X'th object [23Xv_i[123X of the
+        quiver  is  the  [23Xi[123X'th object of [23XA[123X and the [23Xj[123X'th morphism [23Xm_j \colon s_j
+        \to t_j[123X of the quiver is the [23Xj[123X'th generating morphism of [23XA[123X.[133X
   
-  [30X    [33X[0;6Y[3Xdata_tables[103X[3]:  an  array  [23XL[123X  containing  [10Xnr_objs[110X  rows  and  [10Xnr_objs[110X
-        columns.  The  entry  [23XL[i][j][123X  is the list of the indices of the basis
-        elements  of  [23X\mathrm{Hom}_{A}(v_i,v_j)[123X where [23Xv_i[123X and [23Xv_j[123X are the [23Xi[123X'th
-        resp. [23Xj[123X'th objects.[133X
+  [30X    [33X[0;6Y[3Xdata_tables[103X[3]  (the  bases):  an  array [23XL[123X containing [10Xnr_objs[110X rows and
+        [10Xnr_objs[110X  columns. The entry [23XL[i][i'][123X is a list with one entry for each
+        element of the chosen basis of [23X\mathrm{Hom}_{A}(v_i,v_{i'})[123X. The entry
+        of  the  basis  element  [23Xb[123X is a word in the generating morphisms whose
+        value is [23Xb[123X, i.e., a list [23X[ j_1, \ldots, j_n ][123X of indices of generating
+        morphisms  such that [23Xb = m_{j_1} \cdot \ldots \cdot m_{j_n}[123X. The empty
+        word  [10X[  ][110X  stands  for an identity morphism, so it must occur in each
+        [23XL[i][i][123X.[133X
   
-  [30X    [33X[0;6Y[3Xdata_tables[103X[4]:  an  array  [23XL[123X  containing  [10Xnr_objs[110X  rows  and  [10Xnr_mors[110X
-        columns.  The entry [23XL[i][j][123X contains the matrices of the [23Xk[123X-linear maps
-        [23X\mathrm{Hom}_{A}(v_i,m_j)[123X  where  [23Xu_i[123X  and [23Xm_j[123X are the [23Xi[123X'th object and
-        the [23Xj[123X'th generating morphism.[133X
+  [30X    [33X[0;6Y[3Xdata_tables[103X[4]  (composing with a generating morphism from the right):
+        an  array  [23XL[123X  containing  [10Xnr_objs[110X  rows and [10Xnr_mors[110X columns. The entry
+        [23XL[i][j][123X  is  the  matrix of the [23Xk[123X-linear map [23X\mathrm{Hom}_{A}(v_i,m_j)
+        \colon   \mathrm{Hom}_{A}(v_i,s_j)  \to  \mathrm{Hom}_{A}(v_i,t_j),  x
+        \mapsto  x \cdot m_j[123X with respect to the chosen bases: its [23Xr[123X'th row is
+        the list of coefficients of [23Xb_r \cdot m_j[123X, where [23Xb_r[123X is the [23Xr[123X'th basis
+        element of [23X\mathrm{Hom}_{A}(v_i,s_j)[123X.[133X
   
-  [30X    [33X[0;6Y[3Xdata_tables[103X[5]:  an  array  [23XL[123X  containing  [10Xnr_objs[110X  rows  and  [10Xnr_mors[110X
-        columns.  The entry [23XL[i][j][123X contains the matrices of the [23Xk[123X-linear maps
-        [23X\mathrm{Hom}_{A}(m_j,v_i)[123X  where  [23Xu_i[123X  and [23Xm_j[123X are the [23Xi[123X'th object and
-        the [23Xj[123X'th generating morphism.[133X
+  [30X    [33X[0;6Y[3Xdata_tables[103X[5]  (composing  with a generating morphism from the left):
+        an  array  [23XL[123X  containing  [10Xnr_objs[110X  rows and [10Xnr_mors[110X columns. The entry
+        [23XL[i][j][123X  is  the  matrix of the [23Xk[123X-linear map [23X\mathrm{Hom}_{A}(m_j,v_i)
+        \colon   \mathrm{Hom}_{A}(t_j,v_i)  \to  \mathrm{Hom}_{A}(s_j,v_i),  x
+        \mapsto  m_j \cdot x[123X with respect to the chosen bases: its [23Xr[123X'th row is
+        the list of coefficients of [23Xm_j \cdot b_r[123X, where [23Xb_r[123X is the [23Xr[123X'th basis
+        element  of  [23X\mathrm{Hom}_{A}(t_j,v_i)[123X. The matrices in [3Xdata_tables[103X[4]
+        and  [3Xdata_tables[103X[5]  must  be  given by their lists of rows, e.g., a [23X2
+        \times  3[123X  matrix  as  [10X[  [  1, 0, 0 ], [ 0, 1, 0 ] ][110X and a [23X2 \times 0[123X
+        matrix as [10X[ [ ], [ ] ][110X; the constructor raises an error otherwise.[133X
   
   [30X    [33X[0;6Y[3Xdata_tables[103X[6]: [10Xtrue[110X or [10Xfalse[110X if the admissibility of the algebroid is
         known,  and  [10Xfail[110X  otherwise. When not [10Xfail[110X, this value is used to set
         the property [10XIsAdmissibleAlgebroid[110X on the resulting algebroid.[133X
+  
+  [30X    [33X[0;6Y[3Xdata_tables[103X[7]: a presentation of [23XA[123X by defining linear relations among
+        the  generating  morphisms,  or [10Xfail[110X. The presentation is given in the
+        output  format  of [10XSetOfDefiningLinearRelationsOfLinearCategory[110X, i.e.,
+        as  a  list of quadruples [23X[ s, t, [ c_1, \ldots, c_n ], [ w_1, \ldots,
+        w_n ] ][123X where [23Xs[123X and [23Xt[123X are the [23X0[123X-based indices of the source and target
+        objects,  the [23Xc_j[123X are elements of [23Xk[123X, and each [23Xw_j[123X is a list of [23X0[123X-based
+        indices  of  generating  morphisms  forming  a  path  from [23Xs[123X to [23Xt[123X. The
+        quadruple  states  that the linear combination [23X\sum_j c_j \cdot w_j[123X is
+        zero   in   [23XA[123X.   When   not   [10Xfail[110X,   this   list  is  the  output  of
+        [10XSetOfDefiningLinearRelationsOfLinearCategory[110X    for    the   resulting
+        algebroid;  the  constructor verifies that the relations hold in [23XA[123X but
+        not  that  they generate all relations among the generating morphisms.
+        When  [10Xfail[110X  or  omitted,  [10XSetOfDefiningLinearRelationsOfLinearCategory[110X
+        computes  a  (in general not minimal) set of defining linear relations
+        from the remaining data tables.[133X
+  
+  [33X[0;0YThe  entries  [23X3[123X,  [23X4[123X  and  [23X5[123X  determine  the  generating  morphisms  and  the
+  composition of [23XA[123X:[133X
+  
+  [30X    [33X[0;6YThe generating morphism [23Xm_j[123X equals [23X\mathrm{id}_{s_j} \cdot m_j[123X. Hence,
+        if [23Xs_j = v_i[123X, the list of coefficients of [23Xm_j[123X is the row of the matrix
+        [3Xdata_tables[103X[4][[23Xi[123X][[23Xj[123X]  which  belongs to the identity of [23Xv_i[123X, i.e., the
+        row  at  the  position  of  the empty word in [3Xdata_tables[103X[3][[23Xi[123X][[23Xi[123X]. In
+        particular,  a generating morphism need not be a basis element: if [23Xm_1[123X
+        and  [23Xm_2[123X  are  parallel  with  [23Xm_1  =  3 m_2[123X and [23Xm_2[123X is the only basis
+        element  of their external hom, then this row is [10X[ 3 ][110X for [23Xm_1[123X and [10X[ 1
+        ][110X for [23Xm_2[123X.[133X
+  
+  [30X    [33X[0;6YIf  [23Xb[123X  is a basis element with the word [23X[ j_1, \ldots, j_n ][123X, then the
+        matrix  of  [23Xx  \mapsto  x  \cdot  b[123X  on [23X\mathrm{Hom}_{A}(v_i,-)[123X is the
+        product    of    the    matrices    [3Xdata_tables[103X[4][[23Xi[123X][[23Xj_1[123X],    [23X\ldots[123X,
+        [3Xdata_tables[103X[4][[23Xi[123X][[23Xj_n[123X]  in  this  order, and the matrix of [23Xx \mapsto b
+        \cdot  x[123X  on  [23X\mathrm{Hom}_{A}(-,v_i)[123X  is  the product of the matrices
+        [3Xdata_tables[103X[5][[23Xi[123X][[23Xj_n[123X], [23X\ldots[123X, [3Xdata_tables[103X[5][[23Xi[123X][[23Xj_1[123X] in the reversed
+        order.   By   linearity  this  yields  the  composition  of  arbitrary
+        morphisms.[133X
+  
+  [30X    [33X[0;6YIn  the  same  way the value of an arbitrary word [23X[ j_1, \ldots, j_n ][123X
+        starting  at  [23Xv_i[123X  can  be  read  off  from  the  tables:  its list of
+        coefficients  is  the  row  belonging  to  the  identity of [23Xv_i[123X in the
+        product    of    the    matrices    [3Xdata_tables[103X[4][[23Xi[123X][[23Xj_1[123X],    [23X\ldots[123X,
+        [3Xdata_tables[103X[4][[23Xi[123X][[23Xj_n[123X].[133X
+  
+  [33X[0;0YFor  the  tables  to  be consistent, the value of the word of the [23Xr[123X'th basis
+  element  of  an  external hom, computed as above, must be this basis element
+  itself,  i.e.,  its  list  of coefficients must be the [23Xr[123X'th unit vector. The
+  constructor checks the shapes of the matrices but neither this condition nor
+  that the tables define an associative composition.[133X
   
   [4X[32X  Example  [32X[104X
     [4X[25Xgap>[125X [27XLoadPackage( "FpLinearCategories", false );[127X[104X
@@ -326,6 +399,12 @@
     [4X[28X[ [  ], [ [ 1, 0, 0 ] ], [  ], [  ], [ [ 0, 1, 0 ], [ 0, 0, 1 ], [ 0, 0, 0 ] ] ][128X[104X
     [4X[28X[ [  ], [  ], [  ], [ [ 1, 0, 0 ] ], [ [ 0, 1, 0 ], [ 0, 0, 1 ], [ 0, 0, 0 ] ] ][128X[104X
     [4X[28X[ [  ], [  ], [  ], [  ], [ [ 0, 1, 0 ], [ 0, 0, 1 ], [ 0, 0, 0 ] ] ][128X[104X
+    [4X[25Xgap>[125X [27Xdata_tables[6];[127X[104X
+    [4X[28Xfail[128X[104X
+    [4X[25Xgap>[125X [27Xdata_tables[7] = SetOfDefiningLinearRelationsOfLinearCategory( B );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xdata_tables[7];[127X[104X
+    [4X[28X[ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ] ][128X[104X
     [4X[25Xgap>[125X [27XA := AlgebroidFromDataTables( data_tables );[127X[104X
     [4X[28XQ-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by[128X[104X
     [4X[28X4 objects and 5 generating morphisms[128X[104X
@@ -344,6 +423,12 @@
     [4X[28X<1*c:(0) → (2)>[128X[104X
     [4X[28X<1*d:(2) → (3)>[128X[104X
     [4X[28X<1*e:(3) → (3)>[128X[104X
+    [4X[25Xgap>[125X [27XDisplay( data_tables[3][4][4] );[127X[104X
+    [4X[28X[ [  ], [ 5 ], [ 5, 5 ] ][128X[104X
+    [4X[25Xgap>[125X [27XDisplay( data_tables[4][4][5] );[127X[104X
+    [4X[28X[ [ 0, 1, 0 ], [ 0, 0, 1 ], [ 0, 0, 0 ] ][128X[104X
+    [4X[25Xgap>[125X [27XCoefficientsList( A.("e") ) = data_tables[4][4][5][1];[127X[104X
+    [4X[28Xtrue[128X[104X
     [4X[25Xgap>[125X [27XHomStructure( A.("0"), A.("3") );[127X[104X
     [4X[28X<A row module over Q of rank 6>[128X[104X
     [4X[25Xgap>[125X [27Xhom_03 := BasisOfExternalHom( A.("0"), A.("3") );;[127X[104X
@@ -417,14 +502,27 @@
     [4X[25Xgap>[125X [27Xu := RandomMorphism( T, T, 5 );;[127X[104X
     [4X[25Xgap>[125X [27Xv := RandomMorphism( T, T, 5 );;[127X[104X
     [4X[25Xgap>[125X [27Xw := RandomMorphism( T, T, 5 );;[127X[104X
-    [4X[25Xgap>[125X [27XHomStructure( PreCompose( [ u, v, w ] ) ) = PreCompose( HomStructure( v ), HomStructure( u, w ) );[127X[104X
+    [4X[25Xgap>[125X [27XHomStructure( PreCompose( [ u, v, w ] ) ) [127X[104X
+    [4X[25X>[125X [27X    = PreCompose( HomStructure( v ), HomStructure( u, w ) );[127X[104X
     [4X[28Xtrue[128X[104X
-    [4X[25Xgap>[125X [27XPerform( SetOfDefiningLinearRelations( A ), Display );[127X[104X
+    [4X[25Xgap>[125X [27XSetOfDefiningLinearRelations( A );[127X[104X
+    [4X[28X[ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ] ][128X[104X
+    [4X[25Xgap>[125X [27XA_fail := AlgebroidFromDataTables([127X[104X
+    [4X[25X>[125X [27X                  Concatenation( data_tables{[ 1 .. 6 ]}, [ fail ] ) );;[127X[104X
+    [4X[25Xgap>[125X [27XPerform( SetOfDefiningLinearRelations( A_fail ), Display );[127X[104X
     [4X[28X[ 0, 3, [ 1 ], [ [ 0, 1, 4, 4, 4 ] ] ][128X[104X
     [4X[28X[ 0, 3, [ 1 ], [ [ 2, 3, 4, 4, 4 ] ] ][128X[104X
     [4X[28X[ 1, 3, [ 1 ], [ [ 1, 4, 4, 4 ] ] ][128X[104X
     [4X[28X[ 2, 3, [ 1 ], [ [ 3, 4, 4, 4 ] ] ][128X[104X
     [4X[28X[ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ][128X[104X
+    [4X[25Xgap>[125X [27XSetOfDefiningLinearRelations( OppositeOfObjectFiniteCategory( A ) );[127X[104X
+    [4X[28X[ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ] ][128X[104X
+    [4X[25Xgap>[125X [27XA_5 := AlgebroidFromDataTables( data_tables{[ 1 .. 5 ]} );;[127X[104X
+    [4X[25Xgap>[125X [27XCategoryDatum( A_5 ){[ 6, 7 ]};[127X[104X
+    [4X[28X[ fail, fail ][128X[104X
+    [4X[25Xgap>[125X [27XOppositeOfObjectFiniteCategory( A_5 );[127X[104X
+    [4X[28XQ-algebroid( {0,1,2,3}[a:1→0,b:3→1,c:2→0,d:3→2,e:3→3] ) defined by[128X[104X
+    [4X[28X4 objects and 5 generating morphisms[128X[104X
     [4X[25Xgap>[125X [27XAA := TensorProductOfAlgebroids( A, A );[127X[104X
     [4X[28XQ-algebroid( {0⊗0,0⊗1,0⊗2,..,3⊗1,3⊗2,3⊗3}[0⊗a:0⊗0→0⊗1,0⊗b:0⊗1→0⊗3,[128X[104X
     [4X[28X0⊗c:0⊗0→0⊗2,..,e⊗1:3⊗1→3⊗1,e⊗2:3⊗2→3⊗2,e⊗3:3⊗3→3⊗3] ) defined[128X[104X
@@ -444,8 +542,22 @@
     [4X[25Xgap>[125X [27Xu := RandomMorphism( o, o, 15 );;[127X[104X
     [4X[25Xgap>[125X [27Xv := RandomMorphism( o, o, 15 );;[127X[104X
     [4X[25Xgap>[125X [27Xw := RandomMorphism( o, o, 15 );;[127X[104X
-    [4X[25Xgap>[125X [27XHomStructure( PreCompose( [ u, v, w ] ) ) = PreCompose( HomStructure( v ), HomStructure( u, w ) );[127X[104X
+    [4X[25Xgap>[125X [27XHomStructure( PreCompose( [ u, v, w ] ) )[127X[104X
+    [4X[25X>[125X [27X    = PreCompose( HomStructure( v ), HomStructure( u, w ) );[127X[104X
     [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XkC := k[PathCategory( FinQuiver( "q(u,v)[a:u->v,b:u->v]" ) )];;[127X[104X
+    [4X[25Xgap>[125X [27XA_ab := AlgebroidFromDataTables( kC / [ kC.a - 3 * kC.b ] );[127X[104X
+    [4X[28XQ-algebroid( {u,v}[a:u→v,b:u→v] ) defined by[128X[104X
+    [4X[28X2 objects and 2 generating morphisms[128X[104X
+    [4X[25Xgap>[125X [27XDisplay( DecompositionIndicesOfBasesElements( A_ab ) );[127X[104X
+    [4X[28X[ [ [ [  ] ], [ [ 2 ] ] ], [ [  ], [ [  ] ] ] ][128X[104X
+    [4X[25Xgap>[125X [27XPerform( SetOfGeneratingMorphisms( A_ab ), Display );[127X[104X
+    [4X[28X<3*b:(u) → (v)>[128X[104X
+    [4X[28X<1*b:(u) → (v)>[128X[104X
+    [4X[25Xgap>[125X [27XA_ab.("a") = 3 * A_ab.("b");[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XSetOfDefiningLinearRelations( A_ab );[127X[104X
+    [4X[28X[ [ 0, 1, [ 1, -3 ], [ [ 0 ], [ 1 ] ] ] ][128X[104X
   [4X[32X[104X
   
   [1X1.4-2 DataTablesOfLinearCategory[101X
@@ -453,10 +565,13 @@
   [33X[1;0Y[29X[2XDataTablesOfLinearCategory[102X( [3XA[103X ) [32X attribute[133X
   [6XReturns:[106X  [33X[0;10Ya list[133X
   
-  [33X[0;0YReturns  the  6-tuple  data  tables  of a linear category. The output can be
+  [33X[0;0YReturns  the  7-tuple  data  tables  of a linear category. The output can be
   passed  to the constructor [10XAlgebroidFromDataTables[110X. The 6th entry is [10Xtrue[110X or
   [10Xfalse[110X   if   [10XHasIsAdmissibleAlgebroid[110X  holds  for  the  category,  and  [10Xfail[110X
-  otherwise.[133X
+  otherwise.  The  7th  entry consists of the defining linear relations of the
+  category  (see  [10XSetOfDefiningLinearRelationsOfLinearCategory[110X),  rewritten in
+  terms  of  the  objects  and generating morphisms which are not zero, if the
+  category can compute them, and is [10Xfail[110X otherwise.[133X
   
   
   [1X1.5 [33X[0;0YGAP categories[133X[101X

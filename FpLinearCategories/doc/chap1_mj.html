@@ -148,7 +148,7 @@
 <div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; CategoryDatum</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
 <p>Returns: a record</p>
 
-<p>The data tables used to define <span class="SimpleMath">\(A\)</span>.</p>
+<p>The data tables used to define <span class="SimpleMath">\(A\)</span>. They always consist of <span class="SimpleMath">\(7\)</span> entries, see <code class="code">AlgebroidFromDataTables</code>.</p>
 
 <p><a id="X7F39B304870A79BE" name="X7F39B304870A79BE"></a></p>
 
@@ -345,29 +345,48 @@
 <div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AlgebroidFromDataTables</code>( <var class="Arg">data_tables</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
 <p>Returns: a CAP category</p>
 
-<p>Construct an enrichted algebroid <span class="SimpleMath">\(A\)</span> out of the <var class="Arg">data_tables</var> consisting of <span class="SimpleMath">\(6\)</span> entries:</p>
+<p>Construct an enriched algebroid <span class="SimpleMath">\(A\)</span> out of the <var class="Arg">data_tables</var> consisting of <span class="SimpleMath">\(7\)</span> entries. The last two entries may be omitted, in which case the constructor sets them to <code class="code">fail</code>, so <code class="code">CategoryDatum</code> of the resulting algebroid always consists of <span class="SimpleMath">\(7\)</span> entries. The idea behind the data tables is the following: each external hom of <span class="SimpleMath">\(A\)</span> is a free <span class="SimpleMath">\(k\)</span>-module with a chosen basis, a morphism in <span class="SimpleMath">\(A\)</span> is stored as the list of its coefficients with respect to this basis (see <code class="code">CoefficientsList</code>), and the tables record how the basis elements compose with the generating morphisms. Below, <span class="SimpleMath">\(x \cdot y\)</span> stands for <code class="code">PreCompose</code>( <span class="SimpleMath">\(x\)</span>, <span class="SimpleMath">\(y\)</span> ), i.e., <span class="SimpleMath">\(x\)</span> is traversed first, and all indices in the entries <span class="SimpleMath">\(3\)</span>, <span class="SimpleMath">\(4\)</span> and <span class="SimpleMath">\(5\)</span> are <span class="SimpleMath">\(1\)</span>-based.</p>
 
 
 <ul>
 <li><p><var class="Arg">data_tables</var>[1] is the commutative ring <span class="SimpleMath">\(k\)</span> over which <span class="SimpleMath">\(A\)</span> is linear.</p>
 
 </li>
-<li><p><var class="Arg">data_tables</var>[2] is the underlying quiver or a string that can be used to constructe a CAP quiver. Suppose the number of objects is <code class="code">nr_objs</code> and the number of morphisms is <code class="code">nr_mors</code>.</p>
+<li><p><var class="Arg">data_tables</var>[2] is the underlying quiver or a string that can be used to construct a quiver. Suppose the number of its objects is <code class="code">nr_objs</code> and the number of its morphisms is <code class="code">nr_mors</code>. The <span class="SimpleMath">\(i\)</span>'th object <span class="SimpleMath">\(v_i\)</span> of the quiver is the <span class="SimpleMath">\(i\)</span>'th object of <span class="SimpleMath">\(A\)</span> and the <span class="SimpleMath">\(j\)</span>'th morphism <span class="SimpleMath">\(m_j \colon s_j \to t_j\)</span> of the quiver is the <span class="SimpleMath">\(j\)</span>'th generating morphism of <span class="SimpleMath">\(A\)</span>.</p>
 
 </li>
-<li><p><var class="Arg">data_tables</var>[3]: an array <span class="SimpleMath">\(L\)</span> containing <code class="code">nr_objs</code> rows and <code class="code">nr_objs</code> columns. The entry <span class="SimpleMath">\(L[i][j]\)</span> is the list of the indices of the basis elements of <span class="SimpleMath">\(\mathrm{Hom}_{A}(v_i,v_j)\)</span> where <span class="SimpleMath">\(v_i\)</span> and <span class="SimpleMath">\(v_j\)</span> are the <span class="SimpleMath">\(i\)</span>'th resp. <span class="SimpleMath">\(j\)</span>'th objects.</p>
+<li><p><var class="Arg">data_tables</var>[3] (the bases): an array <span class="SimpleMath">\(L\)</span> containing <code class="code">nr_objs</code> rows and <code class="code">nr_objs</code> columns. The entry <span class="SimpleMath">\(L[i][i']\)</span> is a list with one entry for each element of the chosen basis of <span class="SimpleMath">\(\mathrm{Hom}_{A}(v_i,v_{i'})\)</span>. The entry of the basis element <span class="SimpleMath">\(b\)</span> is a word in the generating morphisms whose value is <span class="SimpleMath">\(b\)</span>, i.e., a list <span class="SimpleMath">\([ j_1, \ldots, j_n ]\)</span> of indices of generating morphisms such that <span class="SimpleMath">\(b = m_{j_1} \cdot \ldots \cdot m_{j_n}\)</span>. The empty word <code class="code">[ ]</code> stands for an identity morphism, so it must occur in each <span class="SimpleMath">\(L[i][i]\)</span>.</p>
 
 </li>
-<li><p><var class="Arg">data_tables</var>[4]: an array <span class="SimpleMath">\(L\)</span> containing <code class="code">nr_objs</code> rows and <code class="code">nr_mors</code> columns. The entry <span class="SimpleMath">\(L[i][j]\)</span> contains the matrices of the <span class="SimpleMath">\(k\)</span>-linear maps <span class="SimpleMath">\(\mathrm{Hom}_{A}(v_i,m_j)\)</span> where <span class="SimpleMath">\(u_i\)</span> and <span class="SimpleMath">\(m_j\)</span> are the <span class="SimpleMath">\(i\)</span>'th object and the <span class="SimpleMath">\(j\)</span>'th generating morphism.</p>
+<li><p><var class="Arg">data_tables</var>[4] (composing with a generating morphism from the right): an array <span class="SimpleMath">\(L\)</span> containing <code class="code">nr_objs</code> rows and <code class="code">nr_mors</code> columns. The entry <span class="SimpleMath">\(L[i][j]\)</span> is the matrix of the <span class="SimpleMath">\(k\)</span>-linear map <span class="SimpleMath">\(\mathrm{Hom}_{A}(v_i,m_j) \colon \mathrm{Hom}_{A}(v_i,s_j) \to \mathrm{Hom}_{A}(v_i,t_j), x \mapsto x \cdot m_j\)</span> with respect to the chosen bases: its <span class="SimpleMath">\(r\)</span>'th row is the list of coefficients of <span class="SimpleMath">\(b_r \cdot m_j\)</span>, where <span class="SimpleMath">\(b_r\)</span> is the <span class="SimpleMath">\(r\)</span>'th basis element of <span class="SimpleMath">\(\mathrm{Hom}_{A}(v_i,s_j)\)</span>.</p>
 
 </li>
-<li><p><var class="Arg">data_tables</var>[5]: an array <span class="SimpleMath">\(L\)</span> containing <code class="code">nr_objs</code> rows and <code class="code">nr_mors</code> columns. The entry <span class="SimpleMath">\(L[i][j]\)</span> contains the matrices of the <span class="SimpleMath">\(k\)</span>-linear maps <span class="SimpleMath">\(\mathrm{Hom}_{A}(m_j,v_i)\)</span> where <span class="SimpleMath">\(u_i\)</span> and <span class="SimpleMath">\(m_j\)</span> are the <span class="SimpleMath">\(i\)</span>'th object and the <span class="SimpleMath">\(j\)</span>'th generating morphism.</p>
+<li><p><var class="Arg">data_tables</var>[5] (composing with a generating morphism from the left): an array <span class="SimpleMath">\(L\)</span> containing <code class="code">nr_objs</code> rows and <code class="code">nr_mors</code> columns. The entry <span class="SimpleMath">\(L[i][j]\)</span> is the matrix of the <span class="SimpleMath">\(k\)</span>-linear map <span class="SimpleMath">\(\mathrm{Hom}_{A}(m_j,v_i) \colon \mathrm{Hom}_{A}(t_j,v_i) \to \mathrm{Hom}_{A}(s_j,v_i), x \mapsto m_j \cdot x\)</span> with respect to the chosen bases: its <span class="SimpleMath">\(r\)</span>'th row is the list of coefficients of <span class="SimpleMath">\(m_j \cdot b_r\)</span>, where <span class="SimpleMath">\(b_r\)</span> is the <span class="SimpleMath">\(r\)</span>'th basis element of <span class="SimpleMath">\(\mathrm{Hom}_{A}(t_j,v_i)\)</span>. The matrices in <var class="Arg">data_tables</var>[4] and <var class="Arg">data_tables</var>[5] must be given by their lists of rows, e.g., a <span class="SimpleMath">\(2 \times 3\)</span> matrix as <code class="code">[ [ 1, 0, 0 ], [ 0, 1, 0 ] ]</code> and a <span class="SimpleMath">\(2 \times 0\)</span> matrix as <code class="code">[ [ ], [ ] ]</code>; the constructor raises an error otherwise.</p>
 
 </li>
 <li><p><var class="Arg">data_tables</var>[6]: <code class="code">true</code> or <code class="code">false</code> if the admissibility of the algebroid is known, and <code class="code">fail</code> otherwise. When not <code class="code">fail</code>, this value is used to set the property <code class="code">IsAdmissibleAlgebroid</code> on the resulting algebroid.</p>
 
 </li>
+<li><p><var class="Arg">data_tables</var>[7]: a presentation of <span class="SimpleMath">\(A\)</span> by defining linear relations among the generating morphisms, or <code class="code">fail</code>. The presentation is given in the output format of <code class="code">SetOfDefiningLinearRelationsOfLinearCategory</code>, i.e., as a list of quadruples <span class="SimpleMath">\([ s, t, [ c_1, \ldots, c_n ], [ w_1, \ldots, w_n ] ]\)</span> where <span class="SimpleMath">\(s\)</span> and <span class="SimpleMath">\(t\)</span> are the <span class="SimpleMath">\(0\)</span>-based indices of the source and target objects, the <span class="SimpleMath">\(c_j\)</span> are elements of <span class="SimpleMath">\(k\)</span>, and each <span class="SimpleMath">\(w_j\)</span> is a list of <span class="SimpleMath">\(0\)</span>-based indices of generating morphisms forming a path from <span class="SimpleMath">\(s\)</span> to <span class="SimpleMath">\(t\)</span>. The quadruple states that the linear combination <span class="SimpleMath">\(\sum_j c_j \cdot w_j\)</span> is zero in <span class="SimpleMath">\(A\)</span>. When not <code class="code">fail</code>, this list is the output of <code class="code">SetOfDefiningLinearRelationsOfLinearCategory</code> for the resulting algebroid; the constructor verifies that the relations hold in <span class="SimpleMath">\(A\)</span> but not that they generate all relations among the generating morphisms. When <code class="code">fail</code> or omitted, <code class="code">SetOfDefiningLinearRelationsOfLinearCategory</code> computes a (in general not minimal) set of defining linear relations from the remaining data tables.</p>
+
+</li>
 </ul>
+<p>The entries <span class="SimpleMath">\(3\)</span>, <span class="SimpleMath">\(4\)</span> and <span class="SimpleMath">\(5\)</span> determine the generating morphisms and the composition of <span class="SimpleMath">\(A\)</span>:</p>
+
+
+<ul>
+<li><p>The generating morphism <span class="SimpleMath">\(m_j\)</span> equals <span class="SimpleMath">\(\mathrm{id}_{s_j} \cdot m_j\)</span>. Hence, if <span class="SimpleMath">\(s_j = v_i\)</span>, the list of coefficients of <span class="SimpleMath">\(m_j\)</span> is the row of the matrix <var class="Arg">data_tables</var>[4][<span class="SimpleMath">\(i\)</span>][<span class="SimpleMath">\(j\)</span>] which belongs to the identity of <span class="SimpleMath">\(v_i\)</span>, i.e., the row at the position of the empty word in <var class="Arg">data_tables</var>[3][<span class="SimpleMath">\(i\)</span>][<span class="SimpleMath">\(i\)</span>]. In particular, a generating morphism need not be a basis element: if <span class="SimpleMath">\(m_1\)</span> and <span class="SimpleMath">\(m_2\)</span> are parallel with <span class="SimpleMath">\(m_1 = 3 m_2\)</span> and <span class="SimpleMath">\(m_2\)</span> is the only basis element of their external hom, then this row is <code class="code">[ 3 ]</code> for <span class="SimpleMath">\(m_1\)</span> and <code class="code">[ 1 ]</code> for <span class="SimpleMath">\(m_2\)</span>.</p>
+
+</li>
+<li><p>If <span class="SimpleMath">\(b\)</span> is a basis element with the word <span class="SimpleMath">\([ j_1, \ldots, j_n ]\)</span>, then the matrix of <span class="SimpleMath">\(x \mapsto x \cdot b\)</span> on <span class="SimpleMath">\(\mathrm{Hom}_{A}(v_i,-)\)</span> is the product of the matrices <var class="Arg">data_tables</var>[4][<span class="SimpleMath">\(i\)</span>][<span class="SimpleMath">\(j_1\)</span>], <span class="SimpleMath">\(\ldots\)</span>, <var class="Arg">data_tables</var>[4][<span class="SimpleMath">\(i\)</span>][<span class="SimpleMath">\(j_n\)</span>] in this order, and the matrix of <span class="SimpleMath">\(x \mapsto b \cdot x\)</span> on <span class="SimpleMath">\(\mathrm{Hom}_{A}(-,v_i)\)</span> is the product of the matrices <var class="Arg">data_tables</var>[5][<span class="SimpleMath">\(i\)</span>][<span class="SimpleMath">\(j_n\)</span>], <span class="SimpleMath">\(\ldots\)</span>, <var class="Arg">data_tables</var>[5][<span class="SimpleMath">\(i\)</span>][<span class="SimpleMath">\(j_1\)</span>] in the reversed order. By linearity this yields the composition of arbitrary morphisms.</p>
+
+</li>
+<li><p>In the same way the value of an arbitrary word <span class="SimpleMath">\([ j_1, \ldots, j_n ]\)</span> starting at <span class="SimpleMath">\(v_i\)</span> can be read off from the tables: its list of coefficients is the row belonging to the identity of <span class="SimpleMath">\(v_i\)</span> in the product of the matrices <var class="Arg">data_tables</var>[4][<span class="SimpleMath">\(i\)</span>][<span class="SimpleMath">\(j_1\)</span>], <span class="SimpleMath">\(\ldots\)</span>, <var class="Arg">data_tables</var>[4][<span class="SimpleMath">\(i\)</span>][<span class="SimpleMath">\(j_n\)</span>].</p>
+
+</li>
+</ul>
+<p>For the tables to be consistent, the value of the word of the <span class="SimpleMath">\(r\)</span>'th basis element of an external hom, computed as above, must be this basis element itself, i.e., its list of coefficients must be the <span class="SimpleMath">\(r\)</span>'th unit vector. The constructor checks the shapes of the matrices but neither this condition nor that the tables define an associative composition.</p>
+
 
 <div class="example"><pre>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FpLinearCategories", false );</span>
@@ -398,6 +417,12 @@ FinQuiver( "q(0,1,2,3)[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3]" )
 [ [  ], [ [ 1, 0, 0 ] ], [  ], [  ], [ [ 0, 1, 0 ], [ 0, 0, 1 ], [ 0, 0, 0 ] ] ]
 [ [  ], [  ], [  ], [ [ 1, 0, 0 ] ], [ [ 0, 1, 0 ], [ 0, 0, 1 ], [ 0, 0, 0 ] ] ]
 [ [  ], [  ], [  ], [  ], [ [ 0, 1, 0 ], [ 0, 0, 1 ], [ 0, 0, 0 ] ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[6];</span>
+fail
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[7] = SetOfDefiningLinearRelationsOfLinearCategory( B );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[7];</span>
+[ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ] ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( data_tables );</span>
 Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
 4 objects and 5 generating morphisms
@@ -416,6 +441,12 @@ true
 &lt;1*c:(0) → (2)&gt;
 &lt;1*d:(2) → (3)&gt;
 &lt;1*e:(3) → (3)&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Display( data_tables[3][4][4] );</span>
+[ [  ], [ 5 ], [ 5, 5 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Display( data_tables[4][4][5] );</span>
+[ [ 0, 1, 0 ], [ 0, 0, 1 ], [ 0, 0, 0 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">CoefficientsList( A.("e") ) = data_tables[4][4][5][1];</span>
+true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">HomStructure( A.("0"), A.("3") );</span>
 &lt;A row module over Q of rank 6&gt;
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">hom_03 := BasisOfExternalHom( A.("0"), A.("3") );;</span>
@@ -489,14 +520,27 @@ by 4 underlying objects&gt;
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">u := RandomMorphism( T, T, 5 );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">v := RandomMorphism( T, T, 5 );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">w := RandomMorphism( T, T, 5 );;</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">HomStructure( PreCompose( [ u, v, w ] ) ) = PreCompose( HomStructure( v ), HomStructure( u, w ) );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">HomStructure( PreCompose( [ u, v, w ] ) ) </span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    = PreCompose( HomStructure( v ), HomStructure( u, w ) );</span>
 true
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Perform( SetOfDefiningLinearRelations( A ), Display );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningLinearRelations( A );</span>
+[ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A_fail := AlgebroidFromDataTables(</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                  Concatenation( data_tables{[ 1 .. 6 ]}, [ fail ] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Perform( SetOfDefiningLinearRelations( A_fail ), Display );</span>
 [ 0, 3, [ 1 ], [ [ 0, 1, 4, 4, 4 ] ] ]
 [ 0, 3, [ 1 ], [ [ 2, 3, 4, 4, 4 ] ] ]
 [ 1, 3, [ 1 ], [ [ 1, 4, 4, 4 ] ] ]
 [ 2, 3, [ 1 ], [ [ 3, 4, 4, 4 ] ] ]
 [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningLinearRelations( OppositeOfObjectFiniteCategory( A ) );</span>
+[ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A_5 := AlgebroidFromDataTables( data_tables{[ 1 .. 5 ]} );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">CategoryDatum( A_5 ){[ 6, 7 ]};</span>
+[ fail, fail ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">OppositeOfObjectFiniteCategory( A_5 );</span>
+Q-algebroid( {0,1,2,3}[a:1→0,b:3→1,c:2→0,d:3→2,e:3→3] ) defined by
+4 objects and 5 generating morphisms
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AA := TensorProductOfAlgebroids( A, A );</span>
 Q-algebroid( {0⊗0,0⊗1,0⊗2,..,3⊗1,3⊗2,3⊗3}[0⊗a:0⊗0→0⊗1,0⊗b:0⊗1→0⊗3,
 0⊗c:0⊗0→0⊗2,..,e⊗1:3⊗1→3⊗1,e⊗2:3⊗2→3⊗2,e⊗3:3⊗3→3⊗3] ) defined
@@ -516,8 +560,22 @@ by 16 objects and 40 generating morphisms
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">u := RandomMorphism( o, o, 15 );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">v := RandomMorphism( o, o, 15 );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">w := RandomMorphism( o, o, 15 );;</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">HomStructure( PreCompose( [ u, v, w ] ) ) = PreCompose( HomStructure( v ), HomStructure( u, w ) );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">HomStructure( PreCompose( [ u, v, w ] ) )</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    = PreCompose( HomStructure( v ), HomStructure( u, w ) );</span>
 true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">kC := k[PathCategory( FinQuiver( "q(u,v)[a:u-&gt;v,b:u-&gt;v]" ) )];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A_ab := AlgebroidFromDataTables( kC / [ kC.a - 3 * kC.b ] );</span>
+Q-algebroid( {u,v}[a:u→v,b:u→v] ) defined by
+2 objects and 2 generating morphisms
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Display( DecompositionIndicesOfBasesElements( A_ab ) );</span>
+[ [ [ [  ] ], [ [ 2 ] ] ], [ [  ], [ [  ] ] ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Perform( SetOfGeneratingMorphisms( A_ab ), Display );</span>
+&lt;3*b:(u) → (v)&gt;
+&lt;1*b:(u) → (v)&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A_ab.("a") = 3 * A_ab.("b");</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningLinearRelations( A_ab );</span>
+[ [ 0, 1, [ 1, -3 ], [ [ 0 ], [ 1 ] ] ] ]
 </pre></div>
 
 <p><a id="X81CDEC228408F122" name="X81CDEC228408F122"></a></p>
@@ -527,7 +585,7 @@ true
 <div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; DataTablesOfLinearCategory</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
 <p>Returns: a list</p>
 
-<p>Returns the 6-tuple data tables of a linear category. The output can be passed to the constructor <code class="code">AlgebroidFromDataTables</code>. The 6th entry is <code class="code">true</code> or <code class="code">false</code> if <code class="code">HasIsAdmissibleAlgebroid</code> holds for the category, and <code class="code">fail</code> otherwise.</p>
+<p>Returns the 7-tuple data tables of a linear category. The output can be passed to the constructor <code class="code">AlgebroidFromDataTables</code>. The 6th entry is <code class="code">true</code> or <code class="code">false</code> if <code class="code">HasIsAdmissibleAlgebroid</code> holds for the category, and <code class="code">fail</code> otherwise. The 7th entry consists of the defining linear relations of the category (see <code class="code">SetOfDefiningLinearRelationsOfLinearCategory</code>), rewritten in terms of the objects and generating morphisms which are not zero, if the category can compute them, and is <code class="code">fail</code> otherwise.</p>
 
 <p><a id="X7D03633A7D98026B" name="X7D03633A7D98026B"></a></p>
 
