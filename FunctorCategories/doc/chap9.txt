@@ -12,6 +12,49 @@
   
   [33X[0;0YConstruct a finite completion category.[133X
   
+  [33X[0;0YThe relative diagonal embedding:[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xq := FinQuiver( "q(S,T)[f:S->T]" );[127X[104X
+    [4X[28XFinQuiver( "q(S,T)[f:S→T]" )[128X[104X
+    [4X[25Xgap>[125X [27XC := PathCategory( q );[127X[104X
+    [4X[28XPathCategory( FinQuiver( "q(S,T)[f:S→T]" ) )[128X[104X
+    [4X[25Xgap>[125X [27XcoPSh := FiniteCompletion( C );[127X[104X
+    [4X[28XFiniteCompletion( PathCategory( FinQuiver( "q(S,T)[f:S→T]" ) ) )[128X[104X
+    [4X[25Xgap>[125X [27XS := coPSh.S;[127X[104X
+    [4X[28X<An injective object in FiniteCompletion(\[128X[104X
+    [4X[28X PathCategory( FinQuiver( "q(S,T)[f:S→T]" ) ) )>[128X[104X
+    [4X[25Xgap>[125X [27XT := coPSh.T;[127X[104X
+    [4X[28X<An injective object in FiniteCompletion(\[128X[104X
+    [4X[28X PathCategory( FinQuiver( "q(S,T)[f:S→T]" ) ) )>[128X[104X
+    [4X[25Xgap>[125X [27Xf := coPSh.f;[127X[104X
+    [4X[28X<An epimorphism in FiniteCompletion(\[128X[104X
+    [4X[28X PathCategory( FinQuiver( "q(S,T)[f:S→T]" ) ) )>[128X[104X
+    [4X[25Xgap>[125X [27Xpi1 := ProjectionInFactorOfFiberProduct( [ f, f ], 1 );[127X[104X
+    [4X[28X<A morphism in FiniteCompletion(\[128X[104X
+    [4X[28X PathCategory( FinQuiver( "q(S,T)[f:S→T]" ) ) )>[128X[104X
+    [4X[25Xgap>[125X [27XIsEpimorphism( pi1 );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xpi2 := ProjectionInFactorOfFiberProduct( [ f, f ], 2 );[127X[104X
+    [4X[28X<A morphism in FiniteCompletion(\[128X[104X
+    [4X[28X PathCategory( FinQuiver( "q(S,T)[f:S→T]" ) ) )>[128X[104X
+    [4X[25Xgap>[125X [27XIsEpimorphism( pi2 );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xid_S := IdentityMorphism( S );[127X[104X
+    [4X[28X<An identity morphism in FiniteCompletion(\[128X[104X
+    [4X[28X PathCategory( FinQuiver( "q(S,T)[f:S→T]" ) ) )>[128X[104X
+    [4X[25Xgap>[125X [27Xdelta_f := UniversalMorphismIntoFiberProduct( [ f, f ], [ id_S, id_S ] );[127X[104X
+    [4X[28X<A morphism in FiniteCompletion(\[128X[104X
+    [4X[28X PathCategory( FinQuiver( "q(S,T)[f:S→T]" ) ) )>[128X[104X
+    [4X[25Xgap>[125X [27XIsMonomorphism( delta_f );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xdelta_f;[127X[104X
+    [4X[28X<A monomorphism in FiniteCompletion(\[128X[104X
+    [4X[28X PathCategory( FinQuiver( "q(S,T)[f:S→T]" ) ) )>[128X[104X
+  [4X[32X[104X
+  
   
   [1X9.2 [33X[0;0YAttributes[133X[101X
   
