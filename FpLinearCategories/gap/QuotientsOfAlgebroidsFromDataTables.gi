@@ -107,6 +107,34 @@ InstallOtherMethod( QuotientCategory,
         
     end );
     
+    SetDefiningRelations( quo_A, relations );
+    
+    ## the defining linear relations of A together with the defining relations of quo_A,
+    ## the latter are morphisms in A and are decomposed there
+    AddSetOfDefiningLinearRelationsOfLinearCategory( quo_A,
+      function( quo_A )
+        local A;
+        
+        A := AmbientCategory( quo_A );
+        
+        return Concatenation(
+                       SetOfDefiningLinearRelationsOfLinearCategory( A ),
+                       List( DefiningRelations( quo_A ),
+                             function( relation )
+                               local linear_combination;
+                               
+                               linear_combination := DecompositionOfMorphismInFinitelyGeneratedLinearCategory( A, relation );
+                               
+                               return NTuple( 4,
+                                              -1 + ObjectIndex( Source( relation ) ),
+                                              -1 + ObjectIndex( Target( relation ) ),
+                                              linear_combination[1],
+                                              linear_combination[2] );
+                               
+                             end ) );
+        
+    end );
+    
     ##
     ## Adding the Hom-Structure
     ##

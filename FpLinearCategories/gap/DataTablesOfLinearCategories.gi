@@ -4,6 +4,43 @@
 # Implementations
 #
 
+## The input is a linear category B and the lists of the (1-based) positions of those objects resp. generating morphisms of B
+## which are not zero. Only these objects and generating morphisms occur in the data tables of B.
+## The output is the 7th entry of the data tables of B:
+## the defining linear relations of B rewritten in terms of the remaining objects and generating morphisms,
+## or `fail` if B cannot compute its defining linear relations.
+## The identities of the zero objects and the words containing a generating morphism which is zero
+## are zero and are dropped from the relations.
+BindGlobal( "DEFINING_LINEAR_RELATIONS_FOR_DATA_TABLES_OF_LINEAR_CATEGORY",
+  
+  function ( B, support_objs, support_gmors )
+    local relations;
+    
+    if not CanCompute( B, "SetOfDefiningLinearRelationsOfLinearCategory" ) then
+        return fail;
+    fi;
+    
+    relations := Filtered( SetOfDefiningLinearRelationsOfLinearCategory( B ),
+                         r -> 1 + r[1] in support_objs and 1 + r[2] in support_objs );
+    
+    relations := List( relations,
+                   function ( r )
+                     local positions;
+                     
+                     positions := Filtered( [ 1 .. Length( r[4] ) ], i -> ForAll( r[4][i], j -> 1 + j in support_gmors ) );
+                     
+                     return NTuple( 4,
+                                    -1 + SafePosition( support_objs, 1 + r[1] ),
+                                    -1 + SafePosition( support_objs, 1 + r[2] ),
+                                    r[3]{positions},
+                                    List( r[4]{positions}, word -> List( word, j -> -1 + SafePosition( support_gmors, 1 + j ) ) ) );
+                     
+                   end );
+    
+    return Filtered( relations, r -> not IsEmpty( r[3] ) );
+    
+end );
+
 ##
 BindGlobal( "DATA_TABLES_OF_CATEGORY_FOR_LINEAR_CLOSURE_OF_PATH_CATEGORY_OR_QUOTIENT_OF_PATH_CATEGORY",
   
@@ -30,7 +67,7 @@ BindGlobal( "DATA_TABLES_OF_CATEGORY_FOR_LINEAR_CLOSURE_OF_PATH_CATEGORY_OR_QUOT
         is_admissible := fail;
     fi;
     
-    return NTuple( 6,
+    return NTuple( 7,
               #coefficients_ring,
               UnderlyingRing( kC ),
               #quiver
@@ -46,7 +83,9 @@ BindGlobal( "DATA_TABLES_OF_CATEGORY_FOR_LINEAR_CLOSURE_OF_PATH_CATEGORY_OR_QUOT
               List( objs,
                 o -> List( gmors,
                   gm -> EntriesOfHomalgMatrixAsListList( UnderlyingMatrix( HomomorphismStructureOnMorphisms( kC, gm, IdentityMorphism( kC, o ) ) ) ) ) ),
-              is_admissible );
+              is_admissible,
+              #defining_linear_relations
+              DEFINING_LINEAR_RELATIONS_FOR_DATA_TABLES_OF_LINEAR_CATEGORY( kC, [ 1 .. Length( objs ) ], [ 1 .. Length( gmors ) ] ) );
     
 end );
 
@@ -94,7 +133,7 @@ BindGlobal( "DATA_TABLES_OF_CATEGORY_FOR_QUOTIENT_CATEGORY_OF_LINEAR_CLOSURE_OF_
       
     fi;
     
-    return NTuple( 6,
+    return NTuple( 7,
               #coefficients_ring,
               CommutativeSemiringOfLinearCategory( quo_kC ),
               #quiver
@@ -108,7 +147,9 @@ BindGlobal( "DATA_TABLES_OF_CATEGORY_FOR_QUOTIENT_CATEGORY_OF_LINEAR_CLOSURE_OF_
               #hom_structure_gmors_objs
               List( objs, o -> List( gmors, gm ->
                 EntriesOfHomalgMatrixAsListList( UnderlyingMatrix( HomomorphismStructureOnMorphisms( quo_kC, gm, IdentityMorphism( quo_kC, o ) ) ) ) ) ),
-              is_admissible );
+              is_admissible,
+              #defining_linear_relations
+              DEFINING_LINEAR_RELATIONS_FOR_DATA_TABLES_OF_LINEAR_CATEGORY( quo_kC, support_objs, support_gmors ) );
     
 end );
 
@@ -166,7 +207,7 @@ BindGlobal( "DATA_TABLES_OF_CATEGORY_FOR_QUOTIENT_CATEGORY_OF_ALGEBROID_FROM_DAT
       
     fi;
     
-    return NTuple( 6,
+    return NTuple( 7,
               CommutativeSemiringOfLinearCategory( A ),
               q,
               List( objs, s -> List( objs, t -> List( BasisOfExternalHom( qA, s, t ), m ->
@@ -175,7 +216,8 @@ BindGlobal( "DATA_TABLES_OF_CATEGORY_FOR_QUOTIENT_CATEGORY_OF_ALGEBROID_FROM_DAT
                 EntriesOfHomalgMatrixAsListList( UnderlyingMatrix( HomomorphismStructureOnMorphisms( qA, IdentityMorphism( qA, o ), gm ) ) ) ) ),
               List( objs, o -> List( gmors, gm ->
                 EntriesOfHomalgMatrixAsListList( UnderlyingMatrix( HomomorphismStructureOnMorphisms( qA, gm, IdentityMorphism( qA, o ) ) ) ) ) ),
-              is_admissible );
+              is_admissible,
+              DEFINING_LINEAR_RELATIONS_FOR_DATA_TABLES_OF_LINEAR_CATEGORY( qA, support_objs, support_gmors ) );
     
 end );
 
