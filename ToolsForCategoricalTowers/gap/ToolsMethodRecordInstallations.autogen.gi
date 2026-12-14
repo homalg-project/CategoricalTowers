@@ -153,56 +153,6 @@ AddDerivationToCAP( InjectionOfCofactorOfColimit,
     
 end : is_with_given_derivation := true );
 
-## IsWeakInitial
-InstallMethod( AddIsWeakInitial,
-               [ IsCapCategory, IsFunction ],
-               
-  function( category, func )
-    
-    AddCapOperation( "IsWeakInitial", category, func, -1 );
-    
-end );
-
-InstallMethod( AddIsWeakInitial,
-               [ IsCapCategory, IsFunction, IsInt ],
-               
-    FunctionWithNamedArguments(
-        [
-            [ "IsPrecompiledDerivation", false ],
-        ],
-        function( CAP_NAMED_ARGUMENTS, category, func, weight )
-            
-            AddCapOperation( "IsWeakInitial", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
-            
-        end
-    )
-);
-
-## IsWeakTerminal
-InstallMethod( AddIsWeakTerminal,
-               [ IsCapCategory, IsFunction ],
-               
-  function( category, func )
-    
-    AddCapOperation( "IsWeakTerminal", category, func, -1 );
-    
-end );
-
-InstallMethod( AddIsWeakTerminal,
-               [ IsCapCategory, IsFunction, IsInt ],
-               
-    FunctionWithNamedArguments(
-        [
-            [ "IsPrecompiledDerivation", false ],
-        ],
-        function( CAP_NAMED_ARGUMENTS, category, func, weight )
-            
-            AddCapOperation( "IsWeakTerminal", category, func, weight : IsPrecompiledDerivation := CAP_NAMED_ARGUMENTS.IsPrecompiledDerivation );
-            
-        end
-    )
-);
-
 ## Limit
 InstallMethod( AddLimit,
                [ IsCapCategory, IsFunction ],

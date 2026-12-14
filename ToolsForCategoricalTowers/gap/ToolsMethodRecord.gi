@@ -180,18 +180,6 @@ MorphismBetweenDirectProductsWithGivenDirectProducts := rec(
   end
 ),
 
-IsWeakTerminal := rec(
-  filter_list := [ "category", "object" ],
-  return_type := "bool",
-  dual_operation := "IsWeakInitial",
-),
-
-IsWeakInitial := rec(
-  filter_list := [ "category", "object" ],
-  return_type := "bool",
-  dual_operation := "IsWeakTerminal",
-),
-
 RelativeLift := rec(
   filter_list := [ "category", "morphism", "morphism", "morphism" ],
   input_arguments_names := [ "cat", "beta", "alpha", "nu" ],
