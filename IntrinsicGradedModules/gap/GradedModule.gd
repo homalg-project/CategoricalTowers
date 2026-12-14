@@ -29,7 +29,6 @@ if false then
 #! @Returns a &homalg; graded left module
 DeclareOperation( "LeftPresentationWithDegrees",
         [ IsHomalgMatrix ] );
-#! @InsertChunk LeftPresentationWithDegrees
 
 #! @Description
 #!  This constructor returns the finitely presented right module with homogeneous relations
@@ -38,6 +37,5 @@ DeclareOperation( "LeftPresentationWithDegrees",
 #! @Returns a &homalg; graded right module
 DeclareOperation( "RightPresentationWithDegrees",
         [ IsHomalgMatrix ] );
-#! @InsertChunk RightPresentationWithDegrees
 
 fi;
