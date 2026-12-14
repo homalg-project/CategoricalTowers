@@ -115,6 +115,17 @@ Dependencies := rec(
   ExternalConditions := [ ],
 ),
 
+Extensions := [
+  rec(
+    needed := [ [ "Digraphs", ">= 1.3.1" ] ],
+    filename := "gap/ToolsUsingDigraphs.gi",
+  ),
+  rec(
+    needed := [ [ "JuliaInterface", ">= 0.2" ], [ "Digraphs", ">= 1.3.1" ] ],
+    filename := "gap/JuliaWithDigraphs.gi",
+  ),
+],
+
 AvailabilityTest := function()
         return true;
     end,
