@@ -511,34 +511,39 @@ end
         
 ########
 function ( cat_1, a_1 )
-    local deduped_1_1, hoisted_2_1, hoisted_3_1, hoisted_4_1, hoisted_6_1, hoisted_7_1, deduped_10_1, deduped_11_1, deduped_12_1;
+    local deduped_1_1, hoisted_2_1, deduped_4_1, hoisted_6_1, hoisted_7_1, hoisted_8_1, deduped_10_1, deduped_11_1, deduped_12_1;
     deduped_12_1 := UnderlyingCategory( cat_1 );
     deduped_11_1 := ObjectList( a_1 );
     deduped_10_1 := [ 1 .. Length( deduped_11_1 ) ];
-    hoisted_7_1 := ZeroImmutable( CommutativeSemiringOfLinearCategory( cat_1 ) );
-    hoisted_6_1 := HomomorphismStructureOnObjectsRanks( deduped_12_1 );
-    hoisted_4_1 := CapJitTypedExpression( [  ], function (  )
+    hoisted_8_1 := CapJitTypedExpression( [  ], function (  )
             return rec(
                 filter := IsList,
                 element_type := rec(
                     filter := IsInt ) );
         end );
-    hoisted_3_1 := DecompositionIndicesOfBasesElements( deduped_12_1 );
-    hoisted_2_1 := BasesElements( deduped_12_1 );
+    hoisted_7_1 := DecompositionIndicesOfBasesElements( deduped_12_1 );
+    hoisted_6_1 := BasesElements( deduped_12_1 );
+    deduped_4_1 := ZeroImmutable( CommutativeSemiringOfLinearCategory( cat_1 ) );
+    hoisted_2_1 := HomomorphismStructureOnObjectsRanks( deduped_12_1 );
     deduped_1_1 := List( deduped_11_1, ObjectIndex );
     return CreateCapCategoryMorphismWithAttributes( cat_1, a_1, a_1, MorphismMatrix, List( deduped_10_1, function ( i_2 )
-              local hoisted_1_2, hoisted_2_2, hoisted_3_2, deduped_4_2;
-              deduped_4_2 := deduped_1_1[i_2];
-              hoisted_3_2 := deduped_11_1[i_2];
-              hoisted_2_2 := hoisted_6_1[deduped_4_2];
-              hoisted_1_2 := hoisted_2_1[deduped_4_2][deduped_4_2][SafePositionProperty( hoisted_3_1[deduped_4_2][deduped_4_2], function ( indices_3 )
-                       return indices_3 = hoisted_4_1;
-                   end )];
+              local hoisted_1_2, deduped_4_2, deduped_5_2, deduped_6_2, deduped_7_2;
+              deduped_7_2 := deduped_11_1[i_2];
+              deduped_6_2 := deduped_1_1[i_2];
+              deduped_5_2 := hoisted_2_1[deduped_6_2];
+              deduped_4_2 := deduped_5_2[deduped_6_2];
+              if deduped_4_2 = 0 then
+                  hoisted_1_2 := CreateCapCategoryMorphismWithAttributes( deduped_12_1, deduped_7_2, deduped_7_2, CoefficientsList, ListWithIdenticalEntries( deduped_4_2, deduped_4_1 ) );
+              else
+                  hoisted_1_2 := hoisted_6_1[deduped_6_2][deduped_6_2][SafePositionProperty( hoisted_7_1[deduped_6_2][deduped_6_2], function ( indices_3 )
+                           return indices_3 = hoisted_8_1;
+                       end )];
+              fi;
               return List( deduped_10_1, function ( j_3 )
                       if i_2 = j_3 then
                           return hoisted_1_2;
                       else
-                          return CreateCapCategoryMorphismWithAttributes( deduped_12_1, hoisted_3_2, deduped_11_1[j_3], CoefficientsList, ListWithIdenticalEntries( hoisted_2_2[deduped_1_1[j_3]], hoisted_7_1 ) );
+                          return CreateCapCategoryMorphismWithAttributes( deduped_12_1, deduped_7_2, deduped_11_1[j_3], CoefficientsList, ListWithIdenticalEntries( deduped_5_2[deduped_1_1[j_3]], deduped_4_1 ) );
                       fi;
                       return;
                   end );
@@ -1066,7 +1071,7 @@ end
         
 ########
 function ( cat_1, alpha_1, beta_1 )
-    local hoisted_5_1, deduped_6_1, hoisted_7_1, hoisted_8_1, hoisted_9_1, hoisted_10_1, hoisted_11_1, hoisted_13_1, hoisted_14_1, hoisted_15_1, hoisted_16_1, hoisted_17_1, hoisted_18_1, deduped_19_1, hoisted_20_1, hoisted_21_1, hoisted_22_1, hoisted_23_1, hoisted_24_1, hoisted_25_1, hoisted_26_1, hoisted_28_1, deduped_29_1, deduped_30_1, deduped_31_1, deduped_32_1, deduped_33_1, deduped_34_1, deduped_35_1, deduped_36_1, deduped_37_1;
+    local hoisted_5_1, deduped_6_1, hoisted_7_1, hoisted_8_1, hoisted_9_1, hoisted_10_1, hoisted_11_1, deduped_13_1, hoisted_14_1, hoisted_15_1, hoisted_16_1, hoisted_17_1, hoisted_18_1, hoisted_19_1, hoisted_20_1, hoisted_21_1, hoisted_22_1, hoisted_23_1, hoisted_24_1, hoisted_25_1, hoisted_26_1, hoisted_28_1, deduped_29_1, deduped_30_1, deduped_31_1, deduped_32_1, deduped_33_1, deduped_34_1, deduped_35_1, deduped_36_1, deduped_37_1;
     deduped_37_1 := CommutativeSemiringOfLinearCategory( cat_1 );
     deduped_36_1 := MorphismMatrix( beta_1 );
     deduped_35_1 := UnderlyingCategory( cat_1 );
@@ -1092,34 +1097,34 @@ function ( cat_1, alpha_1, beta_1 )
     hoisted_20_1 := List( deduped_34_1, function ( logic_new_func_list_2 )
             return List( logic_new_func_list_2, CoefficientsList );
         end );
-    deduped_19_1 := ZeroImmutable( deduped_37_1 );
-    hoisted_18_1 := CAP_JIT_INCOMPLETE_LOGIC( 1 );
-    hoisted_17_1 := List( deduped_31_1, function ( logic_new_func_list_2 )
+    hoisted_19_1 := CAP_JIT_INCOMPLETE_LOGIC( 1 );
+    hoisted_18_1 := List( deduped_31_1, function ( logic_new_func_list_2 )
             return List( logic_new_func_list_2, function ( logic_new_func_list_3 )
                     return List( logic_new_func_list_3, function ( logic_new_func_x_4 )
                             return ObjectIndex( Target( logic_new_func_x_4 ) );
                         end );
                 end );
         end );
-    hoisted_16_1 := List( deduped_31_1, function ( logic_new_func_list_2 )
+    hoisted_17_1 := List( deduped_31_1, function ( logic_new_func_list_2 )
             return List( logic_new_func_list_2, function ( logic_new_func_list_3 )
                     return List( logic_new_func_list_3, function ( logic_new_func_x_4 )
                             return ObjectIndex( Source( logic_new_func_x_4 ) );
                         end );
                 end );
         end );
-    hoisted_15_1 := CapJitTypedExpression( [  ], function (  )
+    hoisted_16_1 := CapJitTypedExpression( [  ], function (  )
             return rec(
                 filter := IsList,
                 element_type := rec(
                     filter := IsInt ) );
         end );
-    hoisted_14_1 := DecompositionIndicesOfBasesElements( deduped_35_1 );
-    hoisted_13_1 := List( deduped_31_1, function ( logic_new_func_list_2 )
+    hoisted_15_1 := DecompositionIndicesOfBasesElements( deduped_35_1 );
+    hoisted_14_1 := List( deduped_31_1, function ( logic_new_func_list_2 )
             return List( logic_new_func_list_2, function ( logic_new_func_list_3 )
                     return List( logic_new_func_list_3, CoefficientsList );
                 end );
         end );
+    deduped_13_1 := ZeroImmutable( deduped_37_1 );
     hoisted_11_1 := List( deduped_36_1, function ( logic_new_func_list_2 )
             return List( logic_new_func_list_2, function ( logic_new_func_x_3 )
                     return Length( IndicesOfSupportMorphisms( logic_new_func_x_3 ) );
@@ -1162,38 +1167,56 @@ function ( cat_1, alpha_1, beta_1 )
               hoisted_1_2 := hoisted_5_1[i_2];
               return List( hoisted_28_1, function ( j_3 )
                       return CreateCapCategoryMorphismWithAttributes( deduped_35_1, deduped_8_2, deduped_30_1[j_3], CoefficientsList, Iterated( List( hoisted_25_1, function ( k_4 )
-                                  local deduped_1_4, deduped_3_4, hoisted_4_4, hoisted_5_4, hoisted_6_4, hoisted_7_4, hoisted_8_4, hoisted_9_4, hoisted_10_4, deduped_11_4, deduped_12_4, deduped_13_4, deduped_14_4, deduped_15_4, deduped_16_4, deduped_17_4, deduped_18_4, deduped_19_4, deduped_20_4, deduped_21_4, deduped_22_4;
-                                  deduped_22_4 := hoisted_3_2[k_4];
-                                  deduped_21_4 := hoisted_2_2[k_4];
-                                  deduped_20_4 := hoisted_1_2[k_4];
-                                  deduped_19_4 := hoisted_11_1[k_4][j_3];
-                                  deduped_18_4 := hoisted_10_1[k_4][j_3];
-                                  deduped_17_4 := hoisted_7_1[k_4][j_3];
-                                  deduped_16_4 := deduped_6_1[deduped_22_4][deduped_18_4];
-                                  deduped_15_4 := deduped_6_1[deduped_20_4][deduped_17_4];
-                                  deduped_14_4 := SafePositionProperty( hoisted_14_1[deduped_20_4][deduped_20_4], function ( indices_5 )
-                                          return indices_5 = hoisted_15_1;
+                                  local deduped_1_4, deduped_3_4, hoisted_4_4, hoisted_5_4, hoisted_6_4, hoisted_7_4, hoisted_8_4, hoisted_9_4, hoisted_10_4, deduped_11_4, deduped_12_4, deduped_13_4, deduped_14_4, deduped_15_4, deduped_16_4, deduped_17_4, deduped_18_4, deduped_19_4, deduped_20_4, deduped_21_4, deduped_22_4, deduped_23_4, deduped_24_4, deduped_25_4, deduped_26_4;
+                                  deduped_26_4 := hoisted_3_2[k_4];
+                                  deduped_25_4 := hoisted_2_2[k_4];
+                                  deduped_24_4 := hoisted_1_2[k_4];
+                                  deduped_23_4 := hoisted_11_1[k_4][j_3];
+                                  deduped_22_4 := hoisted_10_1[k_4][j_3];
+                                  deduped_21_4 := hoisted_7_1[k_4][j_3];
+                                  deduped_20_4 := deduped_6_1[deduped_24_4];
+                                  deduped_19_4 := deduped_20_4[deduped_24_4];
+                                  deduped_18_4 := deduped_6_1[deduped_26_4][deduped_22_4];
+                                  deduped_17_4 := deduped_20_4[deduped_21_4];
+                                  deduped_16_4 := deduped_19_4 = 0;
+                                  deduped_15_4 := SafePositionProperty( hoisted_15_1[deduped_24_4][deduped_24_4], function ( indices_5 )
+                                          return indices_5 = hoisted_16_1;
                                       end );
-                                  deduped_12_4 := [ hoisted_13_1[deduped_20_4][deduped_20_4][deduped_14_4] ];
-                                  deduped_3_4 := [ 1 .. NumberColumns( HomalgMatrixListList( deduped_12_4, 1, deduped_6_1[hoisted_16_1[deduped_20_4][deduped_20_4][deduped_14_4]][hoisted_17_1[deduped_20_4][deduped_20_4][deduped_14_4]], deduped_37_1 ) ) ];
-                                  deduped_1_4 := deduped_12_4[hoisted_18_1];
-                                  if deduped_15_4 = 0 or deduped_21_4 = 0 or (deduped_16_4 = 0 or deduped_19_4 = 0) then
-                                      deduped_13_4 := NullMatImmutable( deduped_15_4, deduped_16_4 );
-                                      return CAP_JIT_INCOMPLETE_LOGIC( List( [ 1 .. NumberColumns( HomalgMatrixListList( deduped_13_4, deduped_15_4, deduped_16_4, deduped_37_1 ) ) ], function ( j_5 )
+                                  deduped_14_4 := ListWithIdenticalEntries( deduped_19_4, deduped_13_1 );
+                                  deduped_12_4 := hoisted_14_1[deduped_24_4][deduped_24_4][deduped_15_4];
+                                  deduped_3_4 := [ 1 .. CAP_JIT_EXPR_CASE_WRAPPER( function (  )
+                                                if deduped_16_4 then
+                                                    return NumberColumns( HomalgMatrixListList( [ deduped_14_4 ], 1, deduped_19_4, deduped_37_1 ) );
+                                                else
+                                                    return NumberColumns( HomalgMatrixListList( [ deduped_12_4 ], 1, deduped_6_1[hoisted_17_1[deduped_24_4][deduped_24_4][deduped_15_4]][hoisted_18_1[deduped_24_4][deduped_24_4][deduped_15_4]], deduped_37_1 ) );
+                                                fi;
+                                                return;
+                                            end )(  ) ];
+                                  deduped_1_4 := [ CAP_JIT_EXPR_CASE_WRAPPER( function (  )
+                                                  if deduped_16_4 then
+                                                      return deduped_14_4;
+                                                  else
+                                                      return deduped_12_4;
+                                                  fi;
+                                                  return;
+                                              end )(  ) ][hoisted_19_1];
+                                  if deduped_17_4 = 0 or deduped_25_4 = 0 or (deduped_18_4 = 0 or deduped_23_4 = 0) then
+                                      deduped_13_4 := NullMatImmutable( deduped_17_4, deduped_18_4 );
+                                      return CAP_JIT_INCOMPLETE_LOGIC( List( [ 1 .. NumberColumns( HomalgMatrixListList( deduped_13_4, deduped_17_4, deduped_18_4, deduped_37_1 ) ) ], function ( j_5 )
                                                 return Iterated( List( deduped_3_4, function ( k_6 )
                                                           return deduped_1_4[k_6] * deduped_13_4[k_6][j_5];
                                                       end ), function ( alpha_6, beta_6 )
                                                         return alpha_6 + beta_6;
-                                                    end, deduped_19_1 );
+                                                    end, deduped_13_1 );
                                             end ) );
                                   else
-                                      hoisted_9_4 := [ 1 .. deduped_19_4 ];
-                                      hoisted_8_4 := hoisted_24_1[deduped_22_4][deduped_20_4][deduped_17_4][deduped_18_4];
+                                      hoisted_9_4 := [ 1 .. deduped_23_4 ];
+                                      hoisted_8_4 := hoisted_24_1[deduped_26_4][deduped_24_4][deduped_21_4][deduped_22_4];
                                       hoisted_7_4 := hoisted_22_1[k_4][j_3];
                                       hoisted_6_4 := hoisted_23_1[k_4][j_3];
                                       hoisted_5_4 := hoisted_4_2[k_4];
                                       hoisted_4_4 := hoisted_5_2[k_4];
-                                      deduped_11_4 := Sum( List( [ 1 .. deduped_21_4 ], function ( l_5 )
+                                      deduped_11_4 := Sum( List( [ 1 .. deduped_25_4 ], function ( l_5 )
                                                 local hoisted_1_5, hoisted_2_5, deduped_3_5;
                                                 deduped_3_5 := hoisted_4_4[l_5];
                                                 hoisted_2_5 := hoisted_8_4[deduped_3_5];
@@ -1210,13 +1233,13 @@ function ( cat_1, alpha_1, beta_1 )
                                                           return deduped_1_4[k_6] * hoisted_10_4[k_6][j_5];
                                                       end ), function ( alpha_6, beta_6 )
                                                         return alpha_6 + beta_6;
-                                                    end, deduped_19_1 );
+                                                    end, deduped_13_1 );
                                             end ) );
                                   fi;
                                   return;
                               end ), function ( alpha_4, beta_4 )
                                 return Sum( [ alpha_4, beta_4 ] );
-                            end, ListWithIdenticalEntries( hoisted_6_2[hoisted_26_1[j_3]], deduped_19_1 ) ) );
+                            end, ListWithIdenticalEntries( hoisted_6_2[hoisted_26_1[j_3]], deduped_13_1 ) ) );
                   end );
           end ) );
 end
@@ -1229,7 +1252,7 @@ end
         
 ########
 function ( cat_1, alpha_1, beta_1 )
-    local hoisted_5_1, deduped_6_1, hoisted_7_1, hoisted_8_1, hoisted_9_1, hoisted_10_1, hoisted_11_1, hoisted_12_1, hoisted_13_1, hoisted_14_1, hoisted_15_1, hoisted_16_1, deduped_18_1, hoisted_19_1, hoisted_20_1, hoisted_21_1, hoisted_22_1, hoisted_23_1, hoisted_24_1, hoisted_25_1, hoisted_26_1, hoisted_28_1, deduped_29_1, deduped_30_1, deduped_31_1, deduped_32_1, deduped_33_1, deduped_34_1, deduped_35_1, deduped_36_1, deduped_37_1;
+    local hoisted_5_1, deduped_6_1, hoisted_7_1, hoisted_8_1, hoisted_9_1, hoisted_10_1, hoisted_11_1, deduped_12_1, hoisted_14_1, hoisted_15_1, hoisted_16_1, hoisted_17_1, hoisted_18_1, hoisted_19_1, hoisted_20_1, hoisted_21_1, hoisted_22_1, hoisted_23_1, hoisted_24_1, hoisted_25_1, hoisted_26_1, hoisted_28_1, deduped_29_1, deduped_30_1, deduped_31_1, deduped_32_1, deduped_33_1, deduped_34_1, deduped_35_1, deduped_36_1, deduped_37_1;
     deduped_37_1 := CommutativeSemiringOfLinearCategory( cat_1 );
     deduped_36_1 := MorphismMatrix( beta_1 );
     deduped_35_1 := UnderlyingCategory( cat_1 );
@@ -1256,33 +1279,33 @@ function ( cat_1, alpha_1, beta_1 )
     hoisted_19_1 := List( deduped_34_1, function ( logic_new_func_list_2 )
             return List( logic_new_func_list_2, CoefficientsList );
         end );
-    deduped_18_1 := ZeroImmutable( deduped_37_1 );
-    hoisted_16_1 := List( deduped_31_1, function ( logic_new_func_list_2 )
+    hoisted_18_1 := List( deduped_31_1, function ( logic_new_func_list_2 )
             return List( logic_new_func_list_2, function ( logic_new_func_list_3 )
                     return List( logic_new_func_list_3, function ( logic_new_func_x_4 )
                             return ObjectIndex( Target( logic_new_func_x_4 ) );
                         end );
                 end );
         end );
-    hoisted_15_1 := List( deduped_31_1, function ( logic_new_func_list_2 )
+    hoisted_17_1 := List( deduped_31_1, function ( logic_new_func_list_2 )
             return List( logic_new_func_list_2, function ( logic_new_func_list_3 )
                     return List( logic_new_func_list_3, function ( logic_new_func_x_4 )
                             return ObjectIndex( Source( logic_new_func_x_4 ) );
                         end );
                 end );
         end );
-    hoisted_14_1 := CapJitTypedExpression( [  ], function (  )
+    hoisted_16_1 := CapJitTypedExpression( [  ], function (  )
             return rec(
                 filter := IsList,
                 element_type := rec(
                     filter := IsInt ) );
         end );
-    hoisted_13_1 := DecompositionIndicesOfBasesElements( deduped_35_1 );
-    hoisted_12_1 := List( deduped_31_1, function ( logic_new_func_list_2 )
+    hoisted_15_1 := DecompositionIndicesOfBasesElements( deduped_35_1 );
+    hoisted_14_1 := List( deduped_31_1, function ( logic_new_func_list_2 )
             return List( logic_new_func_list_2, function ( logic_new_func_list_3 )
                     return List( logic_new_func_list_3, CoefficientsList );
                 end );
         end );
+    deduped_12_1 := ZeroImmutable( deduped_37_1 );
     hoisted_11_1 := List( deduped_36_1, function ( logic_new_func_list_2 )
             return List( logic_new_func_list_2, function ( logic_new_func_x_3 )
                     return Length( IndicesOfSupportMorphisms( logic_new_func_x_3 ) );
@@ -1325,44 +1348,71 @@ function ( cat_1, alpha_1, beta_1 )
               hoisted_1_2 := hoisted_5_1[i_2];
               return List( hoisted_28_1, function ( j_3 )
                       return CreateCapCategoryMorphismWithAttributes( deduped_35_1, hoisted_7_2, deduped_30_1[j_3], CoefficientsList, Iterated( List( hoisted_24_1, function ( k_4 )
-                                  local deduped_3_4, hoisted_4_4, hoisted_5_4, hoisted_6_4, hoisted_7_4, hoisted_8_4, hoisted_9_4, hoisted_10_4, hoisted_11_4, hoisted_12_4, deduped_13_4, deduped_14_4, deduped_15_4, deduped_16_4, deduped_17_4, deduped_18_4, deduped_19_4, deduped_20_4, deduped_21_4, deduped_22_4, deduped_23_4, deduped_24_4, deduped_25_4, deduped_26_4;
-                                  deduped_26_4 := hoisted_3_2[k_4];
-                                  deduped_25_4 := hoisted_2_2[k_4];
-                                  deduped_24_4 := hoisted_1_2[k_4];
-                                  deduped_23_4 := hoisted_11_1[k_4][j_3];
-                                  deduped_22_4 := hoisted_10_1[k_4][j_3];
-                                  deduped_21_4 := hoisted_7_1[k_4][j_3];
-                                  deduped_20_4 := deduped_6_1[deduped_26_4][deduped_22_4];
-                                  deduped_19_4 := deduped_6_1[deduped_24_4][deduped_21_4];
-                                  deduped_17_4 := SafePositionProperty( hoisted_13_1[deduped_24_4][deduped_24_4], function ( indices_5 )
-                                          return indices_5 = hoisted_14_1;
+                                  local deduped_1_4, deduped_3_4, hoisted_4_4, hoisted_5_4, hoisted_6_4, hoisted_7_4, hoisted_8_4, hoisted_9_4, hoisted_10_4, hoisted_11_4, hoisted_12_4, deduped_13_4, deduped_14_4, deduped_15_4, deduped_16_4, deduped_17_4, deduped_18_4, deduped_19_4, deduped_20_4, deduped_21_4, deduped_22_4, deduped_23_4, deduped_24_4, deduped_25_4, deduped_26_4, deduped_27_4, deduped_28_4, deduped_29_4, deduped_30_4, deduped_31_4;
+                                  deduped_31_4 := hoisted_3_2[k_4];
+                                  deduped_30_4 := hoisted_2_2[k_4];
+                                  deduped_29_4 := hoisted_1_2[k_4];
+                                  deduped_28_4 := hoisted_11_1[k_4][j_3];
+                                  deduped_27_4 := hoisted_10_1[k_4][j_3];
+                                  deduped_26_4 := hoisted_7_1[k_4][j_3];
+                                  deduped_25_4 := deduped_6_1[deduped_29_4];
+                                  deduped_24_4 := deduped_25_4[deduped_29_4];
+                                  deduped_23_4 := deduped_6_1[deduped_31_4][deduped_27_4];
+                                  deduped_22_4 := deduped_25_4[deduped_26_4];
+                                  deduped_21_4 := deduped_24_4 = 0;
+                                  deduped_19_4 := SafePositionProperty( hoisted_15_1[deduped_29_4][deduped_29_4], function ( indices_5 )
+                                          return indices_5 = hoisted_16_1;
                                       end );
-                                  deduped_16_4 := [ hoisted_12_1[deduped_24_4][deduped_24_4][deduped_17_4] ];
-                                  deduped_15_4 := HomalgMatrixListList( deduped_16_4, 1, deduped_6_1[hoisted_15_1[deduped_24_4][deduped_24_4][deduped_17_4]][hoisted_16_1[deduped_24_4][deduped_24_4][deduped_17_4]], deduped_37_1 );
-                                  deduped_14_4 := [ 1 .. NumberRows( deduped_15_4 ) ];
-                                  deduped_3_4 := [ 1 .. NumberColumns( deduped_15_4 ) ];
-                                  if deduped_19_4 = 0 or deduped_25_4 = 0 or (deduped_20_4 = 0 or deduped_23_4 = 0) then
-                                      deduped_18_4 := NullMatImmutable( deduped_19_4, deduped_20_4 );
-                                      hoisted_4_4 := [ 1 .. NumberColumns( HomalgMatrixListList( deduped_18_4, deduped_19_4, deduped_20_4, deduped_37_1 ) ) ];
-                                      return List( deduped_14_4, function ( i_5 )
+                                  deduped_18_4 := ListWithIdenticalEntries( deduped_24_4, deduped_12_1 );
+                                  deduped_17_4 := hoisted_14_1[deduped_29_4][deduped_29_4][deduped_19_4];
+                                  deduped_16_4 := HomalgMatrixListList( [ deduped_18_4 ], 1, deduped_24_4, deduped_37_1 );
+                                  deduped_15_4 := HomalgMatrixListList( [ deduped_17_4 ], 1, deduped_6_1[hoisted_17_1[deduped_29_4][deduped_29_4][deduped_19_4]][hoisted_18_1[deduped_29_4][deduped_29_4][deduped_19_4]], deduped_37_1 );
+                                  deduped_13_4 := [ 1 .. CAP_JIT_EXPR_CASE_WRAPPER( function (  )
+                                                if deduped_21_4 then
+                                                    return NumberRows( deduped_16_4 );
+                                                else
+                                                    return NumberRows( deduped_15_4 );
+                                                fi;
+                                                return;
+                                            end )(  ) ];
+                                  deduped_3_4 := [ 1 .. CAP_JIT_EXPR_CASE_WRAPPER( function (  )
+                                                if deduped_21_4 then
+                                                    return NumberColumns( deduped_16_4 );
+                                                else
+                                                    return NumberColumns( deduped_15_4 );
+                                                fi;
+                                                return;
+                                            end )(  ) ];
+                                  deduped_1_4 := [ CAP_JIT_EXPR_CASE_WRAPPER( function (  )
+                                                if deduped_21_4 then
+                                                    return deduped_18_4;
+                                                else
+                                                    return deduped_17_4;
+                                                fi;
+                                                return;
+                                            end )(  ) ];
+                                  if deduped_22_4 = 0 or deduped_30_4 = 0 or (deduped_23_4 = 0 or deduped_28_4 = 0) then
+                                      deduped_20_4 := NullMatImmutable( deduped_22_4, deduped_23_4 );
+                                      hoisted_4_4 := [ 1 .. NumberColumns( HomalgMatrixListList( deduped_20_4, deduped_22_4, deduped_23_4, deduped_37_1 ) ) ];
+                                      return List( deduped_13_4, function ( i_5 )
                                                 local hoisted_1_5;
-                                                hoisted_1_5 := deduped_16_4[i_5];
+                                                hoisted_1_5 := deduped_1_4[i_5];
                                                 return List( hoisted_4_4, function ( j_6 )
                                                         return Iterated( List( deduped_3_4, function ( k_7 )
-                                                                  return hoisted_1_5[k_7] * deduped_18_4[k_7][j_6];
+                                                                  return hoisted_1_5[k_7] * deduped_20_4[k_7][j_6];
                                                               end ), function ( alpha_7, beta_7 )
                                                                 return alpha_7 + beta_7;
-                                                            end, deduped_18_1 );
+                                                            end, deduped_12_1 );
                                                     end );
                                             end )[1];
                                   else
-                                      hoisted_10_4 := [ 1 .. deduped_23_4 ];
-                                      hoisted_9_4 := hoisted_23_1[deduped_26_4][deduped_24_4][deduped_21_4][deduped_22_4];
+                                      hoisted_10_4 := [ 1 .. deduped_28_4 ];
+                                      hoisted_9_4 := hoisted_23_1[deduped_31_4][deduped_29_4][deduped_26_4][deduped_27_4];
                                       hoisted_8_4 := hoisted_21_1[k_4][j_3];
                                       hoisted_7_4 := hoisted_22_1[k_4][j_3];
                                       hoisted_6_4 := hoisted_4_2[k_4];
                                       hoisted_5_4 := hoisted_5_2[k_4];
-                                      deduped_13_4 := Sum( List( [ 1 .. deduped_25_4 ], function ( l_5 )
+                                      deduped_14_4 := Sum( List( [ 1 .. deduped_30_4 ], function ( l_5 )
                                                 local hoisted_1_5, hoisted_2_5, deduped_3_5;
                                                 deduped_3_5 := hoisted_5_4[l_5];
                                                 hoisted_2_5 := hoisted_9_4[deduped_3_5];
@@ -1373,24 +1423,24 @@ function ( cat_1, alpha_1, beta_1 )
                                                           return hoisted_1_5 * hoisted_8_4[deduped_1_6] * hoisted_2_5[deduped_1_6];
                                                       end ) );
                                             end ) );
-                                      hoisted_12_4 := [ 1 .. NumberColumns( deduped_13_4 ) ];
-                                      hoisted_11_4 := EntriesOfHomalgMatrixAsListList( deduped_13_4 );
-                                      return List( deduped_14_4, function ( i_5 )
+                                      hoisted_12_4 := [ 1 .. NumberColumns( deduped_14_4 ) ];
+                                      hoisted_11_4 := EntriesOfHomalgMatrixAsListList( deduped_14_4 );
+                                      return List( deduped_13_4, function ( i_5 )
                                                 local hoisted_1_5;
-                                                hoisted_1_5 := deduped_16_4[i_5];
+                                                hoisted_1_5 := deduped_1_4[i_5];
                                                 return List( hoisted_12_4, function ( j_6 )
                                                         return Iterated( List( deduped_3_4, function ( k_7 )
                                                                   return hoisted_1_5[k_7] * hoisted_11_4[k_7][j_6];
                                                               end ), function ( alpha_7, beta_7 )
                                                                 return alpha_7 + beta_7;
-                                                            end, deduped_18_1 );
+                                                            end, deduped_12_1 );
                                                     end );
                                             end )[1];
                                   fi;
                                   return;
                               end ), function ( alpha_4, beta_4 )
                                 return Sum( [ alpha_4, beta_4 ] );
-                            end, ListWithIdenticalEntries( hoisted_6_2[hoisted_26_1[j_3]], deduped_18_1 ) ) );
+                            end, ListWithIdenticalEntries( hoisted_6_2[hoisted_26_1[j_3]], deduped_12_1 ) ) );
                   end );
           end ) );
 end

@@ -68,7 +68,7 @@ InstallMethod( OverlappingCoefficients,
           [ IsPathCategory, IsPathCategoryMorphism, IsPathCategoryMorphism ],
   
   function ( C, f, g )
-    local Q, l_f, i_f, l_g, i_g, pos, overlaps_on_left_of_g, overlaps_on_right_of_g, inner_overlaps;
+    local Q, l_f, i_f, l_g, i_g, pos, overlaps_on_left_of_g, overlaps_on_right_of_g, inner_positions, inner_overlaps;
     
     Q := UnderlyingQuiver( C );
     
@@ -105,10 +105,22 @@ InstallMethod( OverlappingCoefficients,
                   MorphismConstructor( C, Source( f ), Pair( l_f - i, i_f{[ 1 .. l_f - i ]} ), Source( g ) ),
                   IdentityMorphism( C, Target( g ) ) ) ) );
     
+    inner_positions := function ( path, indices, subpath, subindices )
+
+        if IsEmpty( subindices ) then
+            # The empty word represents an identity only at its own vertex.
+            return Positions( Concatenation( [ ObjectIndex( Source( path ) ) ], IndicesOfTargets( Q ){indices} ),
+                              ObjectIndex( Source( subpath ) ) );
+        fi;
+
+        return PositionsOfSublist( indices, subindices );
+
+    end;
+
     if l_f >= l_g then
       
       inner_overlaps :=
-            List( PositionsOfSublist( i_f, i_g ),
+            List( inner_positions( f, i_f, g, i_g ),
               i -> Pair(
                     Pair(
                       IdentityMorphism( C, Source( f ) ),
@@ -122,7 +134,7 @@ InstallMethod( OverlappingCoefficients,
     else
       
       inner_overlaps :=
-            List( PositionsOfSublist( i_g, i_f ),
+            List( inner_positions( g, i_g, f, i_f ),
               i -> Pair(
                     Pair(
                       MorphismConstructor( C, Source( g ), Pair( i - 1, i_g{[ 1 .. i - 1 ]} ), Source( f ) ),
