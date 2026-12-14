@@ -352,7 +352,7 @@
 <li><p><var class="Arg">data_tables</var>[2] is the underlying quiver or a string that can be used to construct a quiver. Suppose the number of its objects is <code class="code">nr_objs</code> and the number of its morphisms is <code class="code">nr_mors</code>. The <span class="Math">i</span>'th object <span class="Math">v_i</span> of the quiver is the <span class="Math">i</span>'th object of <span class="Math">A</span> and the <span class="Math">j</span>'th morphism <span class="Math">m_j \colon s_j \to t_j</span> of the quiver is the <span class="Math">j</span>'th generating morphism of <span class="Math">A</span>.</p>
 
 </li>
-<li><p><var class="Arg">data_tables</var>[3] (the bases): an array <span class="Math">L</span> containing <code class="code">nr_objs</code> rows and <code class="code">nr_objs</code> columns. The entry <span class="Math">L[i][i']</span> is a list with one entry for each element of the chosen basis of <span class="Math">\mathrm{Hom}_{A}(v_i,v_{i'})</span>. The entry of the basis element <span class="Math">b</span> is a word in the generating morphisms whose value is <span class="Math">b</span>, i.e., a list <span class="Math">[ j_1, \ldots, j_n ]</span> of indices of generating morphisms such that <span class="Math">b = m_{j_1} \cdot \ldots \cdot m_{j_n}</span>. The empty word <code class="code">[ ]</code> stands for an identity morphism, so it must occur in each <span class="Math">L[i][i]</span>.</p>
+<li><p><var class="Arg">data_tables</var>[3] (the bases): an array <span class="Math">L</span> containing <code class="code">nr_objs</code> rows and <code class="code">nr_objs</code> columns. The entry <span class="Math">L[i][i']</span> is a list with one entry for each element of the chosen basis of <span class="Math">\mathrm{Hom}_{A}(v_i,v_{i'})</span>. The entry of the basis element <span class="Math">b</span> is a word in the generating morphisms whose value is <span class="Math">b</span>, i.e., a list <span class="Math">[ j_1, \ldots, j_n ]</span> of indices of generating morphisms such that <span class="Math">b = m_{j_1} \cdot \ldots \cdot m_{j_n}</span>. The empty word <code class="code">[ ]</code> stands for an identity morphism, so it must occur in <span class="Math">L[i][i]</span> unless <span class="Math">v_i</span> is a zero object. If <span class="Math">v_i</span> is a zero object, then all the lists <span class="Math">L[i][i']</span> and <span class="Math">L[i'][i]</span> must be empty; the constructor raises an error otherwise.</p>
 
 </li>
 <li><p><var class="Arg">data_tables</var>[4] (composing with a generating morphism from the right): an array <span class="Math">L</span> containing <code class="code">nr_objs</code> rows and <code class="code">nr_mors</code> columns. The entry <span class="Math">L[i][j]</span> is the matrix of the <span class="Math">k</span>-linear map <span class="Math">\mathrm{Hom}_{A}(v_i,m_j) \colon \mathrm{Hom}_{A}(v_i,s_j) \to \mathrm{Hom}_{A}(v_i,t_j), x \mapsto x \cdot m_j</span> with respect to the chosen bases: its <span class="Math">r</span>'th row is the list of coefficients of <span class="Math">b_r \cdot m_j</span>, where <span class="Math">b_r</span> is the <span class="Math">r</span>'th basis element of <span class="Math">\mathrm{Hom}_{A}(v_i,s_j)</span>.</p>
@@ -361,7 +361,7 @@
 <li><p><var class="Arg">data_tables</var>[5] (composing with a generating morphism from the left): an array <span class="Math">L</span> containing <code class="code">nr_objs</code> rows and <code class="code">nr_mors</code> columns. The entry <span class="Math">L[i][j]</span> is the matrix of the <span class="Math">k</span>-linear map <span class="Math">\mathrm{Hom}_{A}(m_j,v_i) \colon \mathrm{Hom}_{A}(t_j,v_i) \to \mathrm{Hom}_{A}(s_j,v_i), x \mapsto m_j \cdot x</span> with respect to the chosen bases: its <span class="Math">r</span>'th row is the list of coefficients of <span class="Math">m_j \cdot b_r</span>, where <span class="Math">b_r</span> is the <span class="Math">r</span>'th basis element of <span class="Math">\mathrm{Hom}_{A}(t_j,v_i)</span>. The matrices in <var class="Arg">data_tables</var>[4] and <var class="Arg">data_tables</var>[5] must be given by their lists of rows, e.g., a <span class="Math">2 \times 3</span> matrix as <code class="code">[ [ 1, 0, 0 ], [ 0, 1, 0 ] ]</code> and a <span class="Math">2 \times 0</span> matrix as <code class="code">[ [ ], [ ] ]</code>; the constructor raises an error otherwise.</p>
 
 </li>
-<li><p><var class="Arg">data_tables</var>[6]: <code class="code">true</code> or <code class="code">false</code> if the admissibility of the algebroid is known, and <code class="code">fail</code> otherwise. When not <code class="code">fail</code>, this value is used to set the property <code class="code">IsAdmissibleAlgebroid</code> on the resulting algebroid.</p>
+<li><p><var class="Arg">data_tables</var>[6]: <code class="code">true</code> or <code class="code">false</code> if the admissibility of the algebroid is known, and <code class="code">fail</code> otherwise. When not <code class="code">fail</code>, this value is used to set the property <code class="code">IsAdmissibleAlgebroid</code> on the resulting algebroid. An algebroid with a zero object is never admissible: if the data tables contain a zero object, then the constructor sets <code class="code">IsAdmissibleAlgebroid</code> to <code class="code">false</code> and raises an error if this entry is <code class="code">true</code>.</p>
 
 </li>
 <li><p><var class="Arg">data_tables</var>[7]: a presentation of <span class="Math">A</span> by defining linear relations among the generating morphisms, or <code class="code">fail</code>. The presentation is given in the output format of <code class="code">SetOfDefiningLinearRelationsOfLinearCategory</code>, i.e., as a list of quadruples <span class="Math">[ s, t, [ c_1, \ldots, c_n ], [ w_1, \ldots, w_n ] ]</span> where <span class="Math">s</span> and <span class="Math">t</span> are the <span class="Math">0</span>-based indices of the source and target objects, the <span class="Math">c_j</span> are elements of <span class="Math">k</span>, and each <span class="Math">w_j</span> is a list of <span class="Math">0</span>-based indices of generating morphisms forming a path from <span class="Math">s</span> to <span class="Math">t</span>. The quadruple states that the linear combination <span class="Math">\sum_j c_j \cdot w_j</span> is zero in <span class="Math">A</span>. When not <code class="code">fail</code>, this list is the output of <code class="code">SetOfDefiningLinearRelationsOfLinearCategory</code> for the resulting algebroid; the constructor verifies that the relations hold in <span class="Math">A</span> but not that they generate all relations among the generating morphisms. When <code class="code">fail</code> or omitted, <code class="code">SetOfDefiningLinearRelationsOfLinearCategory</code> computes a (in general not minimal) set of defining linear relations from the remaining data tables.</p>
@@ -372,7 +372,7 @@
 
 
 <ul>
-<li><p>The generating morphism <span class="Math">m_j</span> equals <span class="Math">\mathrm{id}_{s_j} \cdot m_j</span>. Hence, if <span class="Math">s_j = v_i</span>, the list of coefficients of <span class="Math">m_j</span> is the row of the matrix <var class="Arg">data_tables</var>[4][<span class="Math">i</span>][<span class="Math">j</span>] which belongs to the identity of <span class="Math">v_i</span>, i.e., the row at the position of the empty word in <var class="Arg">data_tables</var>[3][<span class="Math">i</span>][<span class="Math">i</span>]. In particular, a generating morphism need not be a basis element: if <span class="Math">m_1</span> and <span class="Math">m_2</span> are parallel with <span class="Math">m_1 = 3 m_2</span> and <span class="Math">m_2</span> is the only basis element of their external hom, then this row is <code class="code">[ 3 ]</code> for <span class="Math">m_1</span> and <code class="code">[ 1 ]</code> for <span class="Math">m_2</span>.</p>
+<li><p>The generating morphism <span class="Math">m_j</span> equals <span class="Math">\mathrm{id}_{s_j} \cdot m_j</span>. Hence, if <span class="Math">s_j = v_i</span>, the list of coefficients of <span class="Math">m_j</span> is the row of the matrix <var class="Arg">data_tables</var>[4][<span class="Math">i</span>][<span class="Math">j</span>] which belongs to the identity of <span class="Math">v_i</span>, i.e., the row at the position of the empty word in <var class="Arg">data_tables</var>[3][<span class="Math">i</span>][<span class="Math">i</span>]. If <span class="Math">v_i</span> is a zero object, then <span class="Math">m_j</span> is zero. In particular, a generating morphism need not be a basis element: if <span class="Math">m_1</span> and <span class="Math">m_2</span> are parallel with <span class="Math">m_1 = 3 m_2</span> and <span class="Math">m_2</span> is the only basis element of their external hom, then this row is <code class="code">[ 3 ]</code> for <span class="Math">m_1</span> and <code class="code">[ 1 ]</code> for <span class="Math">m_2</span>.</p>
 
 </li>
 <li><p>If <span class="Math">b</span> is a basis element with the word <span class="Math">[ j_1, \ldots, j_n ]</span>, then the matrix of <span class="Math">x \mapsto x \cdot b</span> on <span class="Math">\mathrm{Hom}_{A}(v_i,-)</span> is the product of the matrices <var class="Arg">data_tables</var>[4][<span class="Math">i</span>][<span class="Math">j_1</span>], <span class="Math">\ldots</span>, <var class="Arg">data_tables</var>[4][<span class="Math">i</span>][<span class="Math">j_n</span>] in this order, and the matrix of <span class="Math">x \mapsto b \cdot x</span> on <span class="Math">\mathrm{Hom}_{A}(-,v_i)</span> is the product of the matrices <var class="Arg">data_tables</var>[5][<span class="Math">i</span>][<span class="Math">j_n</span>], <span class="Math">\ldots</span>, <var class="Arg">data_tables</var>[5][<span class="Math">i</span>][<span class="Math">j_1</span>] in the reversed order. By linearity this yields the composition of arbitrary morphisms.</p>
@@ -496,6 +496,9 @@ defined by 4 objects and 5 generating morphisms )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f := RandomMorphism( o1, o2, 20 );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">HomStructure( o1, o2, HomStructure( f ) ) = f;</span>
 true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">g := RandomMorphism( o2, o1, 20 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PreCompose( 2*f, PreCompose( 3*g, 4*f ) ) = PreCompose( PreCompose( 12*f, g ), 2*f );</span>
+true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZeroForMorphisms( PreCompose( f, WeakCokernelProjection( f ) ) );</span>
 true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZeroForMorphisms( PreCompose( WeakKernelEmbedding( f ), f ) );</span>
@@ -579,10 +582,181 @@ true
 
 <h5>1.4-2 DataTablesOfLinearCategory</h5>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; DataTablesOfLinearCategory</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; DataTablesOfLinearCategory</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
 <p>Returns: a list</p>
 
-<p>Returns the 7-tuple data tables of a linear category. The output can be passed to the constructor <code class="code">AlgebroidFromDataTables</code>. The 6th entry is <code class="code">true</code> or <code class="code">false</code> if <code class="code">HasIsAdmissibleAlgebroid</code> holds for the category, and <code class="code">fail</code> otherwise. The 7th entry consists of the defining linear relations of the category (see <code class="code">SetOfDefiningLinearRelationsOfLinearCategory</code>), rewritten in terms of the objects and generating morphisms which are not zero, if the category can compute them, and is <code class="code">fail</code> otherwise.</p>
+<p>Returns the 7-tuple data tables of a linear category. The output can be passed to the constructor <code class="code">AlgebroidFromDataTables</code>. By default the objects and the generating morphisms which are zero do not occur in the data tables. This can be changed by two options:</p>
+
+
+<ul>
+<li><p>If the option <code class="code">keep_zero_objects</code> is set to <code class="code">true</code>, then the objects which are zero are kept. The bases of all external homs from and into such an object are empty.</p>
+
+</li>
+<li><p>If the option <code class="code">keep_zero_generating_morphisms</code> is set to <code class="code">true</code>, then the generating morphisms which are zero are kept, except those starting or ending at an object which does not occur in the data tables.</p>
+
+</li>
+</ul>
+<p>If both options are set to <code class="code">true</code>, then the quiver in the data tables is the quiver of the category. The 6th entry is <code class="code">true</code> or <code class="code">false</code> if <code class="code">HasIsAdmissibleAlgebroid</code> holds for the category, and <code class="code">fail</code> otherwise. The 7th entry consists of the defining linear relations of the category (see <code class="code">SetOfDefiningLinearRelationsOfLinearCategory</code>), rewritten in terms of the objects and generating morphisms which occur in the data tables, if the category can compute them, and is <code class="code">fail</code> otherwise. Both options are also accepted by <code class="code">AlgebroidFromDataTables</code> when applied to a linear category.</p>
+
+<p>By default the generating morphisms which are zero do not occur in the data tables. In the following example the generating morphism <span class="Math">a</span> is zero:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FpLinearCategories", false );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">q := FinQuiver( "q(u,v,w)[a:u-&gt;v,b:u-&gt;v,c:v-&gt;w,d:w-&gt;w]" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">kC := k[PathCategory( q )];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := kC / [ kC.a, kC.d^2 ];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfGeneratingMorphisms( B ), IsZero );</span>
+[ true, false, false, false ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables := DataTablesOfLinearCategory( B );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[2];</span>
+FinQuiver( "q(u,v,w)[b:u→v,c:v→w,d:w→w]" )
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[7];</span>
+[ [ 2, 2, [ 1 ], [ [ 2, 2 ] ] ] ]
+</pre></div>
+
+<p>With the option <code class="code">keep_zero_generating_morphisms</code> the generating morphism <span class="Math">a</span> is kept. Then the quiver in the data tables is the quiver of <span class="Math">B</span> and the defining linear relations of <span class="Math">B</span> need not be rewritten. The matrices of <span class="Math">\mathrm{Hom}(o,a)</span> and <span class="Math">\mathrm{Hom}(a,o)</span> are zero matrices:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables :=</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">  DataTablesOfLinearCategory( B : keep_zero_generating_morphisms := true );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[2];</span>
+FinQuiver( "q(u,v,w)[a:u→v,b:u→v,c:v→w,d:w→w]" )
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[7] = SetOfDefiningLinearRelationsOfLinearCategory( B );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[7];</span>
+[ [ 0, 1, [ 1 ], [ [ 0 ] ] ], [ 2, 2, [ 1 ], [ [ 3, 3 ] ] ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Display( data_tables[4][1] );</span>
+[ [ [ 0 ] ], [ [ 1 ] ], [ [ 1, 0 ] ], [ [ 0, 1 ], [ 0, 0 ] ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">DataTablesOfLinearCategory( B )[2];</span>
+FinQuiver( "q(u,v,w)[b:u→v,c:v→w,d:w→w]" )
+</pre></div>
+
+<p>The option is also accepted by <code class="code">AlgebroidFromDataTables</code>:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( B : keep_zero_generating_morphisms := true );</span>
+Q-algebroid( {u,v,w}[a:u→v,b:u→v,c:v→w,d:w→w] ) defined by
+3 objects and 4 generating morphisms
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Perform( SetOfGeneratingMorphisms( A ), Display );</span>
+&lt;0:(u) → (v)&gt;
+&lt;1*b:(u) → (v)&gt;
+&lt;1*c:(v) → (w)&gt;
+&lt;1*d:(w) → (w)&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PreCompose( A.a, A.c );</span>
+&lt;0:(u) → (w)&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PreCompose( A.b, A.c );</span>
+&lt;1*b⋅c:(u) → (w)&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">HomomorphismStructureOnObjectsRanks( A ) =</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">  HomomorphismStructureOnObjectsRanks( AlgebroidFromDataTables( B ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningLinearRelations( A ) =</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">  SetOfDefiningLinearRelationsOfLinearCategory( B );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A_fail := AlgebroidFromDataTables(</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                  Concatenation( data_tables{[ 1 .. 6 ]}, [ fail ] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Perform( SetOfDefiningLinearRelations( A_fail ), Display );</span>
+[ 0, 1, [ 1 ], [ [ 0 ] ] ]
+[ 0, 2, [ 1 ], [ [ 1, 2, 3, 3 ] ] ]
+[ 1, 2, [ 1 ], [ [ 2, 3, 3 ] ] ]
+[ 2, 2, [ 1 ], [ [ 3, 3 ] ] ]
+</pre></div>
+
+<p>By default the objects which are zero do not occur in the data tables either, hence neither do the generating morphisms starting or ending at such an object. In the following example the object <span class="Math">w</span> is zero, so <span class="Math">c</span> and <span class="Math">d</span> are removed even if the option <code class="code">keep_zero_generating_morphisms</code> is set:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := kC / [ kC.a, kC.id_w ];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfObjects( B ), IsZero );</span>
+[ false, false, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfGeneratingMorphisms( B ), IsZero );</span>
+[ true, false, true, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">DataTablesOfLinearCategory( B )[2];</span>
+FinQuiver( "q(u,v)[b:u→v]" )
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables :=</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">  DataTablesOfLinearCategory( B : keep_zero_generating_morphisms := true );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[2];</span>
+FinQuiver( "q(u,v)[a:u→v,b:u→v]" )
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[7];</span>
+[ [ 0, 1, [ 1 ], [ [ 0 ] ] ] ]
+</pre></div>
+
+<p>With the option <code class="code">keep_zero_objects</code> the object <span class="Math">w</span> is kept. The bases of all external homs from and into <span class="Math">w</span> are empty and the defining linear relations contain the relation <span class="Math">\mathrm{id}_w = 0</span>, which is encoded by the empty word:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables := DataTablesOfLinearCategory( B : keep_zero_objects := true );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[2];</span>
+FinQuiver( "q(u,v,w)[b:u→v]" )
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Display( data_tables[3] );</span>
+[ [ [ [  ] ], [ [ 1 ] ], [  ] ], [ [  ], [ [  ] ], [  ] ], [ [  ], [  ], [  ] ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[7];</span>
+[ [ 2, 2, [ 1 ], [ [  ] ] ] ]
+</pre></div>
+
+<p>If both options are set, then the quiver in the data tables is the quiver of <span class="Math">B</span> and the defining linear relations of <span class="Math">B</span> need not be rewritten:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables := DataTablesOfLinearCategory( B :</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                       keep_zero_objects := true,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                       keep_zero_generating_morphisms := true );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[2];</span>
+FinQuiver( "q(u,v,w)[a:u→v,b:u→v,c:v→w,d:w→w]" )
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[7] = SetOfDefiningLinearRelationsOfLinearCategory( B );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[7];</span>
+[ [ 0, 1, [ 1 ], [ [ 0 ] ] ], [ 2, 2, [ 1 ], [ [  ] ] ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( B :</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">              keep_zero_objects := true,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">              keep_zero_generating_morphisms := true );</span>
+Q-algebroid( {u,v,w}[a:u→v,b:u→v,c:v→w,d:w→w] ) defined by
+3 objects and 4 generating morphisms
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfObjects( A ), IsZero );</span>
+[ false, false, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IdentityMorphism( A.w );</span>
+&lt;0:(w) → (w)&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Perform( SetOfGeneratingMorphisms( A ), Display );</span>
+&lt;0:(u) → (v)&gt;
+&lt;1*b:(u) → (v)&gt;
+&lt;0:(v) → (w)&gt;
+&lt;0:(w) → (w)&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Display( HomomorphismStructureOnObjectsRanks( A ) );</span>
+[ [ 1, 1, 0 ], [ 0, 1, 0 ], [ 0, 0, 0 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[6];</span>
+fail
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">HasIsAdmissibleAlgebroid( A );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsAdmissibleAlgebroid( A );</span>
+false
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">add_A := AdditiveClosure( A );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZero( A.w / add_A );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZero( DirectSum( A.u / add_A, A.w / add_A ) );</span>
+false
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A_op := OppositeOfObjectFiniteCategory( A );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfObjects( A_op ), IsZero );</span>
+[ false, false, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningLinearRelations( A_op );</span>
+[ [ 1, 0, [ 1 ], [ [ 0 ] ] ], [ 2, 2, [ 1 ], [ [  ] ] ] ]
+</pre></div>
+
+<p>If the defining linear relations are not part of the data tables, then the computed relations contain the relation <span class="Math">\mathrm{id}_w = 0</span> as well:</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A_fail := AlgebroidFromDataTables(</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                  Concatenation( data_tables{[ 1 .. 6 ]}, [ fail ] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Perform( SetOfDefiningLinearRelations( A_fail ), Display );</span>
+[ 2, 2, [ 1 ], [ [  ] ] ]
+[ 0, 1, [ 1 ], [ [ 0 ] ] ]
+[ 0, 2, [ 1 ], [ [ 1, 2 ] ] ]
+[ 1, 2, [ 1 ], [ [ 2 ] ] ]
+</pre></div>
 
 <p><a id="X7D03633A7D98026B" name="X7D03633A7D98026B"></a></p>
 
