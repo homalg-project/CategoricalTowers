@@ -39,7 +39,7 @@
     [4X[28XProsetOfCategory( PathCategory( FinQuiver( "q(a,b)[f:a→b,g:b→a]" ) )[128X[104X
     [4X[28X/ [ f⋅g = id(a), g⋅f = id(b) ] ):[128X[104X
     [4X[28X[128X[104X
-    [4X[28X12 primitive operations were used to derive 86 operations for this category[128X[104X
+    [4X[28X12 primitive operations were used to derive 96 operations for this category[128X[104X
     [4X[28Xwhich algorithmically[128X[104X
     [4X[28X* IsThinCategory[128X[104X
     [4X[28X* IsCategoryWithDecidableColifts[128X[104X
@@ -95,7 +95,7 @@
     [4X[28XPosetOfCategory( PathCategory( FinQuiver( "q(a,b)[f:a→b,g:b→a]" ) )[128X[104X
     [4X[28X/ [ f⋅g = id(a), g⋅f = id(b) ] ):[128X[104X
     [4X[28X[128X[104X
-    [4X[28X9 primitive operations were used to derive 88 operations for this category[128X[104X
+    [4X[28X9 primitive operations were used to derive 98 operations for this category[128X[104X
     [4X[28Xwhich algorithmically[128X[104X
     [4X[28X* IsCategoryWithDecidableColifts[128X[104X
     [4X[28X* IsCategoryWithDecidableLifts[128X[104X
@@ -343,7 +343,7 @@
     [4X[28XA CAP category with name[128X[104X
     [4X[28XPosetOfCategory( SliceCategoryOverTensorUnit( Rows( Q[x,y] ) ) ):[128X[104X
     [4X[28X[128X[104X
-    [4X[28X17 primitive operations were used to derive 297 operations for this category[128X[104X
+    [4X[28X17 primitive operations were used to derive 298 operations for this category[128X[104X
     [4X[28Xwhich algorithmically[128X[104X
     [4X[28X* IsCategoryWithDecidableColifts[128X[104X
     [4X[28X* IsCategoryWithDecidableLifts[128X[104X
@@ -469,7 +469,7 @@
     [4X[28XA CAP category with name[128X[104X
     [4X[28XPosetOfCategory( SliceCategoryOverTensorUnit( Rows( Q[x,y] ) ) ):[128X[104X
     [4X[28X[128X[104X
-    [4X[28X17 primitive operations were used to derive 297 operations for this category[128X[104X
+    [4X[28X17 primitive operations were used to derive 298 operations for this category[128X[104X
     [4X[28Xwhich algorithmically[128X[104X
     [4X[28X* IsCategoryWithDecidableColifts[128X[104X
     [4X[28X* IsCategoryWithDecidableLifts[128X[104X
@@ -483,7 +483,7 @@
     [4X[28XStablePosetOfCategory( PosetOfCategory([128X[104X
     [4X[28XSliceCategoryOverTensorUnit( Rows( Q[x,y] ) ) ) ):[128X[104X
     [4X[28X[128X[104X
-    [4X[28X16 primitive operations were used to derive 359 operations for this category[128X[104X
+    [4X[28X16 primitive operations were used to derive 360 operations for this category[128X[104X
     [4X[28Xwhich algorithmically[128X[104X
     [4X[28X* IsCategoryWithDecidableColifts[128X[104X
     [4X[28X* IsCategoryWithDecidableLifts[128X[104X

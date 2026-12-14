@@ -10,9 +10,9 @@ SetPackageInfo( rec(
 
 PackageName := "LocalesForCAP",
 Subtitle := "Locales, frames, coframes, meet semi-lattices of locally closed subsets, and Boolean algebras of constructible sets",
-Version := "2026.12-12",
-Date := "2026-12-12",
-Date := "2026-12-12",
+Version := "2026.12-13",
+Date := "2026-12-14",
+Date := "2026-12-14",
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -102,7 +102,7 @@ Dependencies := rec(
   NeededOtherPackages := [
                 [ "GAPDoc", ">= 1.5" ],
                 [ "ToolsForHomalg", ">= 2021.12-02" ],
-                [ "CAP", ">= 2026.12-15" ],
+                [ "CAP", ">= 2026.12-17" ],
                 [ "CompilerForCAP", ">= 2022.08-10" ],
                 [ "MonoidalCategories", ">= 2026.06-01" ],
                 [ "CartesianCategories", ">= 2026.06-01" ],
