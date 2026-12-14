@@ -385,6 +385,40 @@ true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">m1 = m2;</span>
 true
 #@fi
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B_a := kF / [ kF.e^3, kF.a ];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AlgebroidFromDataTables( B_a );</span>
+Q-algebroid( {0,1,2,3}[b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
+4 objects and 4 generating morphisms
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A_a := AlgebroidFromDataTables( B_a : keep_zero_generating_morphisms := true );</span>
+Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
+4 objects and 5 generating morphisms
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Perform( SetOfGeneratingMorphisms( A_a ), Display );</span>
+&lt;0:(0) → (1)&gt;
+&lt;1*b:(1) → (3)&gt;
+&lt;1*c:(0) → (2)&gt;
+&lt;1*d:(2) → (3)&gt;
+&lt;1*e:(3) → (3)&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">U_a := IsomorphismOntoAlgebroidFromDataTables( B_a, A_a );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfGeneratingMorphisms( B_a ), m -&gt; ApplyFunctor( U_a, m ) ) =</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">  SetOfGeneratingMorphisms( A_a );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningLinearRelations( A_a );</span>
+[ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ], [ 0, 1, [ 1 ], [ [ 0 ] ] ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B_0 := kF / [ kF.e^3, IdentityMorphism( kF.("0") ) ];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AlgebroidFromDataTables( B_0 );</span>
+Q-algebroid( {1,2,3}[b:1→3,d:2→3,e:3→3] ) defined by
+3 objects and 3 generating morphisms
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A_0 := AlgebroidFromDataTables( B_0 :</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                keep_zero_objects := true,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                keep_zero_generating_morphisms := true );</span>
+Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
+4 objects and 5 generating morphisms
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfObjects( A_0 ), IsZero );</span>
+[ true, false, false, false ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfGeneratingMorphisms( A_0 ), IsZero );</span>
+[ true, false, true, false, false ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningLinearRelations( A_0 );</span>
+[ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ], [ 0, 0, [ 1 ], [ [  ] ] ] ]
 </pre></div>
 
 <p><a id="X7DE8E16C7C2D387B" name="X7DE8E16C7C2D387B"></a></p>
