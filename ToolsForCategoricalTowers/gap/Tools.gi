@@ -1031,22 +1031,6 @@ end );
 
 #= comment for Julia
 ##
-InstallGlobalFunction( INSTALL_DOT_METHOD,
-  function ( category_filter )
-    
-    ##
-    InstallMethod( \.,
-            [ category_filter, IsPosInt ],
-      
-      function ( cat, string_as_int )
-        
-        return NameRNam( string_as_int ) / cat;
-        
-    end );
-    
-end );
-
-##
 InstallValue( RECORD_OF_COMPACT_NAMES_OF_CATEGORICAL_OPERATIONS,
         rec(
             HomomorphismStructureOnObjects := "HomStructure\nOnObjects",
