@@ -10,8 +10,8 @@ SetPackageInfo( rec(
 
 PackageName := "QuotientCategories",
 Subtitle := "Quotient categories",
-Version := "2026.12-02",
-Date := "2026-12-07",
+Version := "2026.12-03",
+Date := "2026-12-14",
 License := "GPL-2.0-or-later",
 
 Persons := [
