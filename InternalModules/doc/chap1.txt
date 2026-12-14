@@ -109,6 +109,41 @@
   
   
   [1X1.1-3  [33X[0;0YThe  tensor  category  of finite dimensional Q-representations of the[101X
+  [1Xsymmetric group Sym(3).[133X[101X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "InternalModules" );;[127X[104X
+    [4X[25Xgap>[125X [27XG := SymmetricGroup( 3 );;[127X[104X
+    [4X[25Xgap>[125X [27XRepG := RepresentationCategory( G );;[127X[104X
+    [4X[25Xgap>[125X [27Xirr := Irr( G );;[127X[104X
+    [4X[25Xgap>[125X [27Xone := RepresentationCategoryObject( irr[3], RepG, "1" );;[127X[104X
+    [4X[25Xgap>[125X [27Xsigma := RepresentationCategoryObject( irr[1], RepG, "sigma" );;[127X[104X
+    [4X[25Xgap>[125X [27Xrho := RepresentationCategoryObject( irr[2], RepG, "rho" );;[127X[104X
+    [4X[25Xgap>[125X [27Xv := DirectSum( one, rho );;[127X[104X
+    [4X[25Xgap>[125X [27XZRepG := FinitelyZGradedClosureCategory( RepG );[127X[104X
+    [4X[28XFinitelyZGradedClosureCategory( The representation category of[128X[104X
+    [4X[28XSymmetricGroup( [ 1 .. 3 ] ) )[128X[104X
+    [4X[25Xgap>[125X [27XV := ObjectInZGradedClosureCategoryWithBounds( ZRepG, v, 1 );;[127X[104X
+    [4X[25Xgap>[125X [27XExtVMod := CategoryOfLeftEModules( v );[127X[104X
+    [4X[28XAbelian category of left modules over the internal exterior algebra of[128X[104X
+    [4X[28X1*(rho) + 1*(1)[128X[104X
+    [4X[25Xgap>[125X [27XModExtV := CategoryOfRightEModules( v );;[127X[104X
+    [4X[25Xgap>[125X [27XExtV := UnderlyingActingObject( ExtVMod );[127X[104X
+    [4X[28X<An object in FinitelyZGradedClosureCategory( The representation category of[128X[104X
+    [4X[28X SymmetricGroup( [ 1 .. 3 ] ) )>[128X[104X
+    [4X[25Xgap>[125X [27Xext := ExteriorAlgebraAsLeftModule( v );[127X[104X
+    [4X[28X<An object in Abelian category of[128X[104X
+    [4X[28X left modules over the internal exterior algebra of 1*(rho) + 1*(1)>[128X[104X
+    [4X[25Xgap>[125X [27Xu := DirectSum( one, rho );;[127X[104X
+    [4X[25Xgap>[125X [27XU := ObjectInZGradedClosureCategoryWithBounds( ZRepG, u, 3 );;[127X[104X
+    [4X[25Xgap>[125X [27XF := FreeInternalModule( U, ExtVMod );[127X[104X
+    [4X[28X<An object in Abelian category of[128X[104X
+    [4X[28X left modules over the internal exterior algebra of 1*(rho) + 1*(1)>[128X[104X
+    [4X[25Xgap>[125X [27XH := FreeInternalModule( U, ModExtV );;[127X[104X
+  [4X[32X[104X
+  
+  
+  [1X1.1-4  [33X[0;0YThe  tensor  category  of finite dimensional Q-representations of the[101X
   [1Xsymmetric group Sym(4).[133X[101X
   
   [4X[32X  Example  [32X[104X
@@ -218,8 +253,40 @@
     [4X[28X------------------------[128X[104X
   [4X[32X[104X
   
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XG := SymmetricGroup( 4 );;[127X[104X
+    [4X[25Xgap>[125X [27XRepG := RepresentationCategory( G );;[127X[104X
+    [4X[25Xgap>[125X [27Xirr := Irr( G );;[127X[104X
+    [4X[25Xgap>[125X [27Xone := RepresentationCategoryObject( irr[5], RepG, "1" );;[127X[104X
+    [4X[25Xgap>[125X [27Xsigma := RepresentationCategoryObject( irr[1], RepG, "sigma" );;[127X[104X
+    [4X[25Xgap>[125X [27Xrho := RepresentationCategoryObject( irr[3], RepG, "rho" );;[127X[104X
+    [4X[25Xgap>[125X [27Xnu := RepresentationCategoryObject( irr[4], RepG, "nu" );;[127X[104X
+    [4X[25Xgap>[125X [27Xchi := RepresentationCategoryObject( irr[2], RepG, "chi" );;[127X[104X
+    [4X[25Xgap>[125X [27Xv := DirectSum( one, rho, nu );;[127X[104X
+    [4X[25Xgap>[125X [27XZRepG := FinitelyZGradedClosureCategory( RepG );[127X[104X
+    [4X[28XFinitelyZGradedClosureCategory( The representation category of[128X[104X
+    [4X[28XSymmetricGroup( [ 1 .. 4 ] ) )[128X[104X
+    [4X[25Xgap>[125X [27XV := ObjectInZGradedClosureCategoryWithBounds( ZRepG, v, 1 );;[127X[104X
+    [4X[25Xgap>[125X [27XExtVMod := CategoryOfLeftEModules( v );[127X[104X
+    [4X[28XAbelian category of left modules over the internal exterior algebra of[128X[104X
+    [4X[28X1*(rho) + 1*(nu) + 1*(1)[128X[104X
+    [4X[25Xgap>[125X [27XModExtV := CategoryOfRightEModules( v );;[127X[104X
+    [4X[25Xgap>[125X [27XExtV := UnderlyingActingObject( ExtVMod );[127X[104X
+    [4X[28X<An object in FinitelyZGradedClosureCategory( The representation category of[128X[104X
+    [4X[28X SymmetricGroup( [ 1 .. 4 ] ) )>[128X[104X
+    [4X[25Xgap>[125X [27Xext := ExteriorAlgebraAsLeftModule( v );[127X[104X
+    [4X[28X<An object in Abelian category of[128X[104X
+    [4X[28X left modules over the internal exterior algebra of 1*(rho) + 1*(nu) + 1*(1)>[128X[104X
+    [4X[25Xgap>[125X [27Xu := nu;;[127X[104X
+    [4X[25Xgap>[125X [27XU := ObjectInZGradedClosureCategoryWithBounds( ZRepG, u, 3 );;[127X[104X
+    [4X[25Xgap>[125X [27XF := FreeInternalModule( U, ExtVMod );[127X[104X
+    [4X[28X<An object in Abelian category of[128X[104X
+    [4X[28X left modules over the internal exterior algebra of 1*(rho) + 1*(nu) + 1*(1)>[128X[104X
+    [4X[25Xgap>[125X [27XH := FreeInternalModule( U, ModExtV );;[127X[104X
+  [4X[32X[104X
   
-  [1X1.1-4  [33X[0;0YThe  tensor category of finite dimensional Z-graded Q-representations[101X
+  
+  [1X1.1-5  [33X[0;0YThe  tensor category of finite dimensional Z-graded Q-representations[101X
   [1Xof the symmetric group Sym(4).[133X[101X
   
   [4X[32X  Example  [32X[104X
@@ -333,7 +400,7 @@
   [4X[32X[104X
   
   
-  [1X1.1-5 [33X[0;0YFuther computations in the symmetric algebra[133X[101X
+  [1X1.1-6 [33X[0;0YFuther computations in the symmetric algebra[133X[101X
   
   [33X[0;0YThis  is  an  example  for  explicit  computations  in the symmetric algebra
   [23X\mathrm{S}W[123X  internal  to the positively graded closure [23X\mathrm{srep}_k(G)_+[123X
