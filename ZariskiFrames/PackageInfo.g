@@ -10,9 +10,9 @@ SetPackageInfo( rec(
 
 PackageName := "ZariskiFrames",
 Subtitle := "(Co)frames/Locales of Zariski closed/open subsets of affine, projective, or toric varieties",
-Version := "2026.12-02",
-Date := "2026-12-12",
-Date := "2026-12-12",
+Version := "2026.12-03",
+Date := "2026-12-14",
+Date := "2026-12-14",
 License := "GPL-2.0-or-later",
 
 Persons := [
