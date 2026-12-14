@@ -196,6 +196,40 @@ Q-algebroid( {3}[e:3→3] ) defined by 1 object and 1 generating morphism
 &lt;1*id(3):(3) → (3)&gt;
 &lt;1*e:(3) → (3)&gt;
 &lt;1*e^2:(3) → (3)&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D_0 := AlgebroidFromDataTables( qA : keep_zero_objects := true );</span>
+Q-algebroid( {0,1,2,3}[e:3→3] ) defined by 4 objects and 1 generating morphism
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfObjects( D_0 ), IsZero );</span>
+[ true, true, true, false ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D_0 := AlgebroidFromDataTables( qA :</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                keep_zero_objects := true,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                keep_zero_generating_morphisms := true );</span>
+Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
+4 objects and 5 generating morphisms
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfGeneratingMorphisms( D_0 ), IsZero );</span>
+[ true, true, true, true, false ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Perform( SetOfDefiningLinearRelations( D_0 ), Display );</span>
+[ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ]
+[ 0, 0, [ 1 ], [ [  ] ] ]
+[ 1, 1, [ 1 ], [ [  ] ] ]
+[ 2, 2, [ 1 ], [ [  ] ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PSh_0 := PreSheaves( D_0 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfObjects( D_0 ), o -&gt; RankOfObject( PSh_0.("3")( o ) ) );</span>
+[ 0, 0, 0, 3 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( PSh_0.("3") );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsAdmissibleAlgebroid( D_0 );</span>
+false
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">qA_a := QuotientCategory( A, [ A.a ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AlgebroidFromDataTables( qA_a );</span>
+Q-algebroid( {0,1,2,3}[b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
+4 objects and 4 generating morphisms
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D_a := AlgebroidFromDataTables( qA_a : keep_zero_generating_morphisms := true );</span>
+Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
+4 objects and 5 generating morphisms
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D_a.a;</span>
+&lt;0:(0) → (1)&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningLinearRelations( D_a );</span>
+[ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ], [ 0, 1, [ 1 ], [ [ 0 ] ] ] ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables := DataTablesOfLinearCategory( quo_kC );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables_Z := ShallowCopy( data_tables );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables_Z[1] := HomalgRingOfIntegers();;</span>
