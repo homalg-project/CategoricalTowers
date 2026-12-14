@@ -53,7 +53,7 @@
     [4X[25Xgap>[125X [27XDisplay( FinBouquets );[127X[104X
     [4X[28XA CAP category with name FinBouquets:[128X[104X
     [4X[28X[128X[104X
-    [4X[28X50 primitive operations were used to derive 377 operations for this category \[128X[104X
+    [4X[28X50 primitive operations were used to derive 378 operations for this category \[128X[104X
     [4X[28Xwhich algorithmically[128X[104X
     [4X[28X* IsCategoryWithDecidableColifts[128X[104X
     [4X[28X* IsCategoryWithDecidableLifts[128X[104X
@@ -75,7 +75,7 @@
     [4X[28XFiniteColimitCompletionWithStrictCoproducts([128X[104X
     [4X[28XPathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) ):[128X[104X
     [4X[28X[128X[104X
-    [4X[28X18 primitive operations were used to derive 71 operations for this category[128X[104X
+    [4X[28X19 primitive operations were used to derive 72 operations for this category[128X[104X
     [4X[28Xwhich algorithmically[128X[104X
     [4X[28X* IsCocartesianCategory[128X[104X
     [4X[28Xand not yet algorithmically[128X[104X
@@ -583,7 +583,7 @@
     [4X[28XA CAP category with name[128X[104X
     [4X[28XFiniteColimitCompletionWithStrictCoproducts( Opposite( SkeletalFinSets ) ):[128X[104X
     [4X[28X[128X[104X
-    [4X[28X23 primitive operations were used to derive 118 operations for this category[128X[104X
+    [4X[28X24 primitive operations were used to derive 119 operations for this category[128X[104X
     [4X[28Xwhich algorithmically[128X[104X
     [4X[28X* IsBicartesianCategory[128X[104X
     [4X[28Xand not yet algorithmically[128X[104X
@@ -599,7 +599,7 @@
     [4X[28XA CAP category with name[128X[104X
     [4X[28XFiniteStrictCoproductCompletion( Opposite( SkeletalFinSets ) ):[128X[104X
     [4X[28X[128X[104X
-    [4X[28X34 primitive operations were used to derive 174 operations for this category[128X[104X
+    [4X[28X34 primitive operations were used to derive 175 operations for this category[128X[104X
     [4X[28Xwhich algorithmically[128X[104X
     [4X[28X* IsCategoryWithDecidableColifts[128X[104X
     [4X[28X* IsCategoryWithDecidableLifts[128X[104X

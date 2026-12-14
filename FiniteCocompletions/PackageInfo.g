@@ -10,9 +10,9 @@ SetPackageInfo( rec(
 
 PackageName := "FiniteCocompletions",
 Subtitle := "Finite (co)product/(co)limit (co)completions",
-Version := "2026.12-07",
-Date := "2026-12-12",
-Date := "2026-12-12",
+Version := "2026.12-08",
+Date := "2026-12-14",
+Date := "2026-12-14",
 License := "GPL-2.0-or-later",
 
 Persons := [
