@@ -36,7 +36,7 @@ Display( C );
 #! PathCategory( FinQuiver( "Delta(C0,C1)[id:C1→C0,s:C0→C1,t:C0→C1]" ) )
 #! / [ s⋅id = id(C0), t⋅id = id(C0) ]:
 #! 
-#! 20 primitive operations were used to derive 57 operations for this category
+#! 20 primitive operations were used to derive 67 operations for this category
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts

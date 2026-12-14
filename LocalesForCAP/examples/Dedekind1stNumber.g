@@ -12,7 +12,7 @@ IntervalCategory;
 Display( IntervalCategory );
 #! A CAP category with name IntervalCategory:
 #! 
-#! 22 primitive operations were used to derive 354 operations for this category
+#! 22 primitive operations were used to derive 364 operations for this category
 #!  which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
@@ -32,7 +32,7 @@ PSh := PreSheaves( IntervalCategory );
 Display( PSh );
 #! A CAP category with name PreSheaves( IntervalCategory, IntervalCategory ):
 #! 
-#! 23 primitive operations were used to derive 311 operations for this category
+#! 23 primitive operations were used to derive 321 operations for this category
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts

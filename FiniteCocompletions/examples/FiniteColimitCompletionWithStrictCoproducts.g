@@ -8,7 +8,7 @@ FinBouquets;
 Display( FinBouquets );
 #! A CAP category with name FinBouquets:
 #! 
-#! 50 primitive operations were used to derive 377 operations for this category \
+#! 50 primitive operations were used to derive 378 operations for this category \
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
@@ -30,7 +30,7 @@ Display( C_hat );
 #! FiniteColimitCompletionWithStrictCoproducts(
 #! PathCategory( FinQuiver( "q(P,L)[b:P→L]" ) ) ):
 #! 
-#! 18 primitive operations were used to derive 71 operations for this category
+#! 19 primitive operations were used to derive 72 operations for this category
 #! which algorithmically
 #! * IsCocartesianCategory
 #! and not yet algorithmically

@@ -10,8 +10,12 @@ The following examples demonstrate the internalization of the symmetric algera a
 @Subsection The tensor category of finite dimensional Q-vector spaces
 @InsertChunk QvecInternalSymmetricAlgebraModules
 
+@Subsection The tensor category of finite dimensional Q-representations of the symmetric group Sym(3).
+@InsertChunk RepS3InternalExteriorAlgebraModules
+
 @Subsection The tensor category of finite dimensional Q-representations of the symmetric group Sym(4).
 @InsertChunk RepS4InternalSymmetricAlgebraModules
+@InsertChunk RepS4InternalExteriorAlgebraModules
 
 @Subsection The tensor category of finite dimensional Z-graded Q-representations of the symmetric group Sym(4).
 @InsertChunk ZRepS4InternalSymmetricAlgebraModules

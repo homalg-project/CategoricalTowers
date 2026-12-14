@@ -329,7 +329,6 @@ DeclareAttribute( "AssociatedMorphismIntoAlgebroidAsObjectInPreSheavesCategory",
 #! @Arguments A, i
 #! @Returns a list
 DeclareProperty( "IsAdmissibleAlgebroid", IsFpAlgebroidFromDataTables );
-#! @InsertChunk AdmissibleAlgebroidFromDataTables
 
 ####################################
 #

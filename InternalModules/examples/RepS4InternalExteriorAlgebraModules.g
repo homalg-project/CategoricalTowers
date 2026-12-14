@@ -17,24 +17,24 @@ chi := RepresentationCategoryObject( irr[2], RepG, "chi" );;
 v := DirectSum( one, rho, nu );;
 ZRepG := FinitelyZGradedClosureCategory( RepG );
 #! FinitelyZGradedClosureCategory( The representation category of
-#! ExteriorGroup( [ 1 .. 4 ] ) )
+#! SymmetricGroup( [ 1 .. 4 ] ) )
 V := ObjectInZGradedClosureCategoryWithBounds( ZRepG, v, 1 );;
 ExtVMod := CategoryOfLeftEModules( v );
 #! Abelian category of left modules over the internal exterior algebra of
-#! 1*(nu)
+#! 1*(rho) + 1*(nu) + 1*(1)
 ModExtV := CategoryOfRightEModules( v );;
 ExtV := UnderlyingActingObject( ExtVMod );
 #! <An object in FinitelyZGradedClosureCategory( The representation category of
-#!  ExteriorGroup( [ 1 .. 4 ] ) )>
+#!  SymmetricGroup( [ 1 .. 4 ] ) )>
 ext := ExteriorAlgebraAsLeftModule( v );
 #! <An object in Abelian category of
-#!  left modules over the internal exterior algebra of 1*(nu)>
+#!  left modules over the internal exterior algebra of 1*(rho) + 1*(nu) + 1*(1)>
 
 u := nu;;
 U := ObjectInZGradedClosureCategoryWithBounds( ZRepG, u, 3 );;
 F := FreeInternalModule( U, ExtVMod );
 #! <An object in Abelian category of
-#!  left modules over the internal exterior algebra of 1*(nu)>
+#!  left modules over the internal exterior algebra of 1*(rho) + 1*(nu) + 1*(1)>
 H := FreeInternalModule( U, ModExtV );;
 
 #! @EndExample

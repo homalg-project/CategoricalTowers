@@ -19,20 +19,20 @@ ZRepG := FinitelyZGradedClosureCategory( RepG );
 V := ObjectInZGradedClosureCategoryWithBounds( ZRepG, v, 1 );;
 ExtVMod := CategoryOfLeftEModules( v );
 #! Abelian category of left modules over the internal exterior algebra of
-#! 1*(rho)
+#! 1*(rho) + 1*(1)
 ModExtV := CategoryOfRightEModules( v );;
 ExtV := UnderlyingActingObject( ExtVMod );
 #! <An object in FinitelyZGradedClosureCategory( The representation category of
 #!  SymmetricGroup( [ 1 .. 3 ] ) )>
 ext := ExteriorAlgebraAsLeftModule( v );
 #! <An object in Abelian category of
-#!  left modules over the internal exterior algebra of 1*(rho)>
+#!  left modules over the internal exterior algebra of 1*(rho) + 1*(1)>
 
 u := DirectSum( one, rho );;
 U := ObjectInZGradedClosureCategoryWithBounds( ZRepG, u, 3 );;
 F := FreeInternalModule( U, ExtVMod );
 #! <An object in Abelian category of
-#!  left modules over the internal exterior algebra of 1*(rho)>
+#!  left modules over the internal exterior algebra of 1*(rho) + 1*(1)>
 H := FreeInternalModule( U, ModExtV );;
 
 #! @EndExample

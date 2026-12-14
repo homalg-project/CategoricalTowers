@@ -16,7 +16,7 @@ IsTerminalCategory( H );
 Display( T );
 #! A CAP category with name FiniteCompletion( InitialCategory( ) ):
 #! 
-#! 138 primitive operations were used to derive 675 operations for this category
+#! 138 primitive operations were used to derive 685 operations for this category
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts

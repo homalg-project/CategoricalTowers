@@ -20,7 +20,7 @@ Display( P );
 #! PosetOfCategory( PathCategory( FinQuiver( "q(a,b)[f:a→b,g:b→a]" ) )
 #! / [ f⋅g = id(a), g⋅f = id(b) ] ):
 #! 
-#! 9 primitive operations were used to derive 88 operations for this category
+#! 9 primitive operations were used to derive 98 operations for this category
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
