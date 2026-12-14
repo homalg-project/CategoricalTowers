@@ -37,22 +37,6 @@ DeclareGlobalFunction( "CAP_INTERNAL_COMPACT_NAME_OF_CATEGORICAL_OPERATION" );
 DeclareGlobalFunction( "INSTALL_DOT_METHOD" );
 
 #! @Description
-#!  The input are two categories <A>C</A> and <A>H</A>.
-#!  There is not output but the following side effects are applied to <A>C</A>:
-#!  * <C>SetRangeCategoryOfHomomorphismStructure</C>( <A>C</A>, <A>H</A> )
-#!  * <C>SetIsEquippedWithHomomorphismStructure</C>( <A>C</A>, <C>true</C> )
-#!  
-#!  Furthermore, if <C>IsCategoryWithDecidableLifts</C>( <A>H</A> ) then
-#!  * <C>SetIsCategoryWithDecidableLifts</C>( <A>C</A>, <C>true</C> )
-#!  * <C>SetIsCategoryWithDecidableColifts</C>( <A>C</A>, <C>true</C> )
-#!
-#!  An error is raised if <C>RangeCategoryOfHomomorphismStructure</C>( <A>C</A> )
-#!  is already set.
-#! @Arguments C, H
-DeclareOperation( "SET_RANGE_CATEGORY_Of_HOMOMORPHISM_STRUCTURE",
-        [ IsCapCategory, IsCapCategory ] );
-
-#! @Description
 #!  The function takes no arguments and returns the list of known doctrines.
 #! @Returns a list
 DeclareGlobalFunction( "ListKnownDoctrines" );
