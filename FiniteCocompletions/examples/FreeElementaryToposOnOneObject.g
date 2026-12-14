@@ -11,7 +11,7 @@ Display( FreeTopos1 );
 #! A CAP category with name
 #! FiniteColimitCompletionWithStrictCoproducts( Opposite( SkeletalFinSets ) ):
 #! 
-#! 23 primitive operations were used to derive 118 operations for this category
+#! 24 primitive operations were used to derive 119 operations for this category
 #! which algorithmically
 #! * IsBicartesianCategory
 #! and not yet algorithmically
@@ -27,7 +27,7 @@ Display( Poly );
 #! A CAP category with name
 #! FiniteStrictCoproductCompletion( Opposite( SkeletalFinSets ) ):
 #! 
-#! 34 primitive operations were used to derive 174 operations for this category
+#! 34 primitive operations were used to derive 175 operations for this category
 #! which algorithmically
 #! * IsCategoryWithDecidableColifts
 #! * IsCategoryWithDecidableLifts
