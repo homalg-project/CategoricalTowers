@@ -6,10 +6,10 @@
                             [1X Categories of functors [101X
   
   
-                                   2026.12-15
+                                   2026.12-17
   
   
-                                14 December 2026
+                                15 December 2026
   
   
                                 Mohamed Barakat
@@ -286,7 +286,8 @@
       11.3-3 IsObjectInFreeDistributiveCompletion
       11.3-4 IsMorphismInFreeDistributiveCompletion
     11.4 [33X[0;0YExamples[133X
-      11.4-1 [33X[0;0YSecond Dedekind number[133X
+      11.4-1 [33X[0;0YFirst Dedekind number[133X
+      11.4-2 [33X[0;0YSecond Dedekind number[133X
   12 [33X[0;0YFunctors between the various categories[133X
     12.1 [33X[0;0YIsbell adjunction[133X
       12.1-1 [33X[0;0YThe reflexive completion of the one object category [23XC 2[123X[133X
