@@ -41,12 +41,13 @@
       for IsCapCategory, IsFunction, IsInt 4.4-5 
   [2XAddUniqueMorphism[102X, for IsCapCategory, IsFunction 1.6-2 
       for IsCapCategory, IsFunction, IsInt 1.6-2 
+  [2XAllCoproducts[102X, for IsCapCategory, IsList 14.2-1 
   [2XAmbientCategory[102X, for IsProsetOrPosetOfCapCategory 8.3-1 
   [2XAreIsomorphicForObjectsIfIsHomSetInhabited[102X, for IsCapCategoryObject, IsCapCategoryObject 1.4-1 
   [2XAsMultipleDifference[102X 11.1-2 
   [2XAsSingleDifference[102X, for IsObjectInMeetSemilatticeOfMultipleDifferences 11.2-1 
   [2XAsUnionOfMultipleDifferences[102X, for IsDatastructureForConstructibleObjects 14.3-9 
-  [2XAttach[102X, for IsNodeInDatastructureOfConstructibleObjects, IsObjectInThinCategory, IsList 14.2-3 
+  [2XAttach[102X, for IsNodeInDatastructureOfConstructibleObjects, IsObjectInThinCategory, IsList 14.2-4 
   [2XBooleanAlgebraOfConstructibleObjectsAsUnionOfDifferences[102X, for IsCapCategory 12.1-3 
   [2XBooleanAlgebraOfConstructibleObjectsAsUnionOfMultipleDifferences[102X, for IsCapCategory 12.1-1 
   [2XCanonicalObject[102X, for IsConstructibleObject 12.3-3 
@@ -61,7 +62,7 @@
   [2XConegationOnObjects[102X, for IsCapCategoryObject 5.2-1 
   [2XCreateIntervalCategory[102X 13.1-1 
   [2XCreateProsetOrPosetOfCategory[102X, for IsCapCategory 8.2-1 
-  [2XDatastructureForConstructibleObject[102X 14.2-1 
+  [2XDatastructureForConstructibleObject[102X 14.2-2 
   [2XDigraphOfChildren[102X, for IsDatastructureForConstructibleObjects 14.3-11 
   [2XDigraphOfParents[102X, for IsDatastructureForConstructibleObjects 14.3-10 
   [2XDigraphOfPoset[102X, for IsThinCategory and IsFiniteCategory 16.1-1 
@@ -186,7 +187,7 @@
   [2XNegationOnMorphisms[102X, for IsCapCategoryMorphism 4.2-2 
   [2XNegationOnMorphismsWithGivenNegations[102X, for IsCapCategoryObject, IsCapCategoryMorphism, IsCapCategoryObject 4.2-3 
   [2XNegationOnObjects[102X, for IsCapCategoryObject 4.2-1 
-  [2XNodeInDatastructureOfConstructibleObject[102X, for IsDatastructureForConstructibleObjects, IsObjectInThinCategory, IsBool 14.2-2 
+  [2XNodeInDatastructureOfConstructibleObject[102X, for IsDatastructureForConstructibleObjects, IsObjectInThinCategory, IsBool 14.2-3 
   [2XNormalizedObject[102X, for IsConstructibleObject 12.3-5 
   [2XNormalizeObject[102X, for IsConstructibleObject 12.4-1 
       for IsObjectInMeetSemilatticeOfDifferences 9.3-1 

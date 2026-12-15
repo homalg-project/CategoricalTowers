@@ -33,9 +33,10 @@
 <div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap14_mj.html#X86EC0F0A78ECBC10">14.2 <span class="Heading">Constructors</span></a>
 </span>
 <div class="ContSSBlock">
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap14_mj.html#X85B819697CDE6C1D">14.2-1 DatastructureForConstructibleObject</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap14_mj.html#X7C08230B788464A7">14.2-2 NodeInDatastructureOfConstructibleObject</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap14_mj.html#X7D8C14BB7BAD0AA1">14.2-3 Attach</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap14_mj.html#X7D1D6DDB7E650BD2">14.2-1 AllCoproducts</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap14_mj.html#X85B819697CDE6C1D">14.2-2 DatastructureForConstructibleObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap14_mj.html#X7C08230B788464A7">14.2-3 NodeInDatastructureOfConstructibleObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap14_mj.html#X7D8C14BB7BAD0AA1">14.2-4 Attach</a></span>
 </div></div>
 <div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap14_mj.html#X7DE8E16C7C2D387B">14.3 <span class="Heading">Operations</span></a>
 </span>
@@ -77,9 +78,18 @@
 
 <h4>14.2 <span class="Heading">Constructors</span></h4>
 
+<p><a id="X7D1D6DDB7E650BD2" name="X7D1D6DDB7E650BD2"></a></p>
+
+<h5>14.2-1 AllCoproducts</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AllCoproducts</code>( <var class="Arg">cat</var>, <var class="Arg">objs</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Returns: a list of objects</p>
+
+<p>The input is a cocartesian category <var class="Arg">cat</var> and a list <var class="Arg">objs</var> of objects therein of length <span class="SimpleMath">\(l\)</span>, such that the list of all possible finite coproducts is finite. The output is a list of lists of pairs. Each pair consists of a sublist <span class="SimpleMath">\(I\)</span> of <code class="code">[ 1 .. l ]</code> and the coproduct of the sublist objs{I}.</p>
+
 <p><a id="X85B819697CDE6C1D" name="X85B819697CDE6C1D"></a></p>
 
-<h5>14.2-1 DatastructureForConstructibleObject</h5>
+<h5>14.2-2 DatastructureForConstructibleObject</h5>
 
 <div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; DatastructureForConstructibleObject</code>( <var class="Arg">none</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
 <p>Returns: an empty datastructure of a constructible object</p>
@@ -88,7 +98,7 @@
 
 <p><a id="X7C08230B788464A7" name="X7C08230B788464A7"></a></p>
 
-<h5>14.2-2 NodeInDatastructureOfConstructibleObject</h5>
+<h5>14.2-3 NodeInDatastructureOfConstructibleObject</h5>
 
 <div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; NodeInDatastructureOfConstructibleObject</code>( <var class="Arg">C</var>, <var class="Arg">A</var>, <var class="Arg">d</var>, <var class="Arg">b</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
 <p>Returns: a datastructure of a node in a constructible object</p>
@@ -97,7 +107,7 @@
 
 <p><a id="X7D8C14BB7BAD0AA1" name="X7D8C14BB7BAD0AA1"></a></p>
 
-<h5>14.2-3 Attach</h5>
+<h5>14.2-4 Attach</h5>
 
 <div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; Attach</code>( <var class="Arg">N</var>, <var class="Arg">pos_node</var>, <var class="Arg">L</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
 <p>Returns: a list</p>

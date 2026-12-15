@@ -7,10 +7,10 @@
                   and Boolean algebras of constructible sets [101X
   
   
-                                   2026.12-13
+                                   2026.12-15
   
   
-                                14 December 2026
+                                15 December 2026
   
   
                                 Mohamed Barakat
@@ -304,9 +304,10 @@
     14.1 [33X[0;0YInfo Class[133X
       14.1-1 InfoSquashDatastructureForConstructibleObjects
     14.2 [33X[0;0YConstructors[133X
-      14.2-1 DatastructureForConstructibleObject
-      14.2-2 NodeInDatastructureOfConstructibleObject
-      14.2-3 Attach
+      14.2-1 AllCoproducts
+      14.2-2 DatastructureForConstructibleObject
+      14.2-3 NodeInDatastructureOfConstructibleObject
+      14.2-4 Attach
     14.3 [33X[0;0YOperations[133X
       14.3-1 IsDone
       14.3-2 MinimalLevelOfPreNodes

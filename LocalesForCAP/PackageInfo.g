@@ -10,9 +10,9 @@ SetPackageInfo( rec(
 
 PackageName := "LocalesForCAP",
 Subtitle := "Locales, frames, coframes, meet semi-lattices of locally closed subsets, and Boolean algebras of constructible sets",
-Version := "2026.12-13",
-Date := "2026-12-14",
-Date := "2026-12-14",
+Version := "2026.12-15",
+Date := "2026-12-15",
+Date := "2026-12-15",
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -106,7 +106,6 @@ Dependencies := rec(
                 [ "CompilerForCAP", ">= 2022.08-10" ],
                 [ "MonoidalCategories", ">= 2026.06-01" ],
                 [ "CartesianCategories", ">= 2026.06-01" ],
-                [ "ToolsForCategoricalTowers", ">= 2026.09-01" ],
                 [ "Toposes", ">= 2025.03-02" ],
                 ],
   SuggestedOtherPackages := [
@@ -114,6 +113,17 @@ Dependencies := rec(
                    ],
   ExternalConditions := [ ],
 ),
+
+Extensions := [
+  rec(
+    needed := [ [ "Digraphs", ">= 1.3.1" ] ],
+    filename := "gap/ToolsUsingDigraphs.gi",
+  ),
+  rec(
+    needed := [ [ "JuliaInterface", ">= 0.2" ], [ "Digraphs", ">= 1.3.1" ] ],
+    filename := "gap/JuliaWithDigraphs.gi",
+  ),
+],
 
 AvailabilityTest := function()
         return true;
