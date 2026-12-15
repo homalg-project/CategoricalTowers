@@ -766,3 +766,40 @@
     [4X[25Xgap>[125X [27X# @drop_example_in_Julia (was moved manually)[127X[104X
   [4X[32X[104X
   
+  
+  [1X1.1-8 [33X[0;0YFiberMorphisms in the skeletal category of finite sets[133X[101X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FinSetsForCAP", false );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xa := FinSet( 2 );[127X[104X
+    [4X[28X|2|[128X[104X
+    [4X[25Xgap>[125X [27Xb := FinSet( 3 );[127X[104X
+    [4X[28X|3|[128X[104X
+    [4X[25Xgap>[125X [27Xleft := LeftFiberMorphism( a, b );[127X[104X
+    [4X[28X|128| → |8|[128X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "LazyCategories", false );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XL := LazyCategory( SkeletalFinSets : primitive_operations := true );[127X[104X
+    [4X[28XLazyCategory( SkeletalFinSets )[128X[104X
+    [4X[25Xgap>[125X [27Xlazy_left := LeftFiberMorphism( a / L, b / L );[127X[104X
+    [4X[28X<A morphism in LazyCategory( SkeletalFinSets )>[128X[104X
+  [4X[32X[104X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FinSetsForCAP", false );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xa := FinSet( 3 );[127X[104X
+    [4X[28X|3|[128X[104X
+    [4X[25Xgap>[125X [27Xb := FinSet( 2 );[127X[104X
+    [4X[28X|2|[128X[104X
+    [4X[25Xgap>[125X [27Xright := RightFiberMorphism( a, b );[127X[104X
+    [4X[28X|128| → |8|[128X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "LazyCategories", false );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XL := LazyCategory( SkeletalFinSets : primitive_operations := true );[127X[104X
+    [4X[28XLazyCategory( SkeletalFinSets )[128X[104X
+    [4X[25Xgap>[125X [27Xlazy_right := RightFiberMorphism( a / L, b / L );[127X[104X
+    [4X[28X<A morphism in LazyCategory( SkeletalFinSets )>[128X[104X
+  [4X[32X[104X
+  

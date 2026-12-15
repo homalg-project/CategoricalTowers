@@ -39,6 +39,8 @@
 </span>
 <span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X85437B167FAF2F76">1.1-7 <span class="Heading">Lazy terminal category with multiple objects</span></a>
 </span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X7EAE553586865916">1.1-8 <span class="Heading">FiberMorphisms in the skeletal category of finite sets</span></a>
+</span>
 </div></div>
 </div>
 
@@ -819,6 +821,46 @@ ZeroMorphism(
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">id = z;</span>
 true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># @drop_example_in_Julia (was moved manually)</span>
+</pre></div>
+
+<p><a id="X7EAE553586865916" name="X7EAE553586865916"></a></p>
+
+<h5>1.1-8 <span class="Heading">FiberMorphisms in the skeletal category of finite sets</span></h5>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FinSetsForCAP", false );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a := FinSet( 2 );</span>
+|2|
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b := FinSet( 3 );</span>
+|3|
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">left := LeftFiberMorphism( a, b );</span>
+|128| → |8|
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "LazyCategories", false );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">L := LazyCategory( SkeletalFinSets : primitive_operations := true );</span>
+LazyCategory( SkeletalFinSets )
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lazy_left := LeftFiberMorphism( a / L, b / L );</span>
+&lt;A morphism in LazyCategory( SkeletalFinSets )&gt;
+</pre></div>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FinSetsForCAP", false );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a := FinSet( 3 );</span>
+|3|
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b := FinSet( 2 );</span>
+|2|
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">right := RightFiberMorphism( a, b );</span>
+|128| → |8|
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "LazyCategories", false );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">L := LazyCategory( SkeletalFinSets : primitive_operations := true );</span>
+LazyCategory( SkeletalFinSets )
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">lazy_right := RightFiberMorphism( a / L, b / L );</span>
+&lt;A morphism in LazyCategory( SkeletalFinSets )&gt;
 </pre></div>
 
 

@@ -6,10 +6,10 @@
          [1X Construct an equivalent lazy category out of a CAP category [101X
   
   
-                                   2026.12-03
+                                   2026.12-04
   
   
-                                14 December 2026
+                                15 December 2026
   
   
                                 Mohamed Barakat
@@ -42,6 +42,7 @@
       1.1-6 [33X[0;0YDisassembling the snake in an underlying additive category (only
       lift primitve operations)[133X
       1.1-7 [33X[0;0YLazy terminal category with multiple objects[133X
+      1.1-8 [33X[0;0YFiberMorphisms in the skeletal category of finite sets[133X
   2 [33X[0;0YCreate lazy hulls of a category[133X
     2.1 [33X[0;0YGAP categories[133X
       2.1-1 IsLazyCategory

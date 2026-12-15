@@ -10,9 +10,9 @@ SetPackageInfo( rec(
 
 PackageName := "LazyCategories",
 Subtitle := "Construct an equivalent lazy category out of a CAP category",
-Version := "2026.12-03",
-Date := "2026-12-14",
-Date := "2026-12-14",
+Version := "2026.12-04",
+Date := "2026-12-15",
+Date := "2026-12-15",
 License := "GPL-2.0-or-later",
 
 Persons := [
