@@ -10,9 +10,9 @@ SetPackageInfo( rec(
 
 PackageName := "Toposes",
 Subtitle := "Elementary toposes",
-Version := "2026.12-01",
-Date := "2026-12-01",
-Date := "2026-12-01",
+Version := "2026.12-02",
+Date := "2026-12-15",
+Date := "2026-12-15",
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -117,8 +117,7 @@ Dependencies := rec(
                    [ "CartesianCategories", ">= 2025.05-01" ],
                    ],
   SuggestedOtherPackages := [
-                   [ "ToolsForCategoricalTowers", ">= 2025.03-02" ],
-                   [ "Digraphs", ">= 1.3.1" ], ## needed for DigraphOfSubobjects in Tools.gi
+                   [ "Digraphs", ">= 1.3.1" ], ## see Extensions
                    ],
   ExternalConditions := [ ],
 ),
