@@ -23,6 +23,10 @@
 @Subsection Lazy terminal category with multiple objects
 @InsertChunk LazyTerminalCategory
 
+@Subsection FiberMorphisms in the skeletal category of finite sets
+@InsertChunk LeftFiberMorphism
+@InsertChunk RightFiberMorphism
+
 @Section GAP categories
 @Section Global variables
 @Section Attributes

@@ -84,30 +84,6 @@ InstallMethod( DummyCategoryInDoctrines,
     
 end ) );
 
-##
-InstallMethod( SET_RANGE_CATEGORY_Of_HOMOMORPHISM_STRUCTURE,
-        "for two CAP categories",
-        [ IsCapCategory, IsCapCategory ],
-        
-  function( C, H )
-    
-    if HasRangeCategoryOfHomomorphismStructure( C ) then
-        Error( "the range category of the homomorphism structure is already set for the category `C`\n" );
-    fi;
-    
-    SetRangeCategoryOfHomomorphismStructure( C, H );
-    SetIsEquippedWithHomomorphismStructure( C, true );
-    
-    ## be sure the above assignment succeeded:
-    Assert( 0, IsIdenticalObj( H, RangeCategoryOfHomomorphismStructure( C ) ) );
-    
-    if MissingOperationsForConstructivenessOfCategory( H, "IsCategoryWithDecidableLifts" ) = [ ] then
-        SetIsCategoryWithDecidableLifts( C, true );
-        SetIsCategoryWithDecidableColifts( C, true );
-    fi;
-    
-end );
-
 #= comment for Julia
 ##
 InstallMethod( SetOfObjects,
@@ -1054,55 +1030,6 @@ InstallGlobalFunction( PositionsOfSublist,
 end );
 
 #= comment for Julia
-##
-InstallGlobalFunction( INSTALL_DOT_METHOD,
-  function ( category_filter )
-    
-    ##
-    InstallMethod( \.,
-            [ category_filter, IsPosInt ],
-      
-      function ( cat, string_as_int )
-        
-        return NameRNam( string_as_int ) / cat;
-        
-    end );
-    
-end );
-
-##
-InstallMethod( \.,
-        "for an opposite category and a positive integer",
-        [ IsCapCategory and WasCreatedAsOppositeCategory, IsPosInt ],
-        
-  function( op_cat, string_as_int )
-    local name, cat, c;
-    
-    name := NameRNam( string_as_int );
-    
-    cat := OppositeCategory( op_cat );
-    
-    c := cat.(name);
-    
-    if IsCapCategoryObject( c ) and IsIdenticalObj( CapCategory( c ), cat ) then
-        
-        return ObjectConstructor( op_cat, c );
-        
-    elif IsCapCategoryMorphism( c ) and IsIdenticalObj( CapCategory( c ), cat ) then
-        
-        return MorphismConstructor( op_cat,
-                       ObjectConstructor( op_cat, Target( c ) ),
-                       c,
-                       ObjectConstructor( op_cat, Source( c ) ) );
-        
-    else
-        
-        Error( "`c` is neither an object nor a morphism in the category `cat := OppositeCategory( op_cat )`\n" );
-        
-    fi;
-    
-end );
-
 ##
 InstallValue( RECORD_OF_COMPACT_NAMES_OF_CATEGORICAL_OPERATIONS,
         rec(

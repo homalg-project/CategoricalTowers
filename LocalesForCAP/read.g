@@ -49,13 +49,3 @@ ReadPackage( "LocalesForCAP", "gap/ConstructibleObjectsAsUnionOfMultipleDifferen
 ReadPackage( "LocalesForCAP", "gap/IntervalCategory.gi");
 
 ReadPackage( "LocalesForCAP", "gap/ProsetAsCategory.gi");
-
-#= comment for Julia
-if IsPackageMarkedForLoading( "Digraphs", ">= 1.3.1" ) then
-    ReadPackage( "LocalesForCAP", "gap/ToolsUsingDigraphs.gi");
-fi;
-
-if IsPackageMarkedForLoading( "JuliaInterface", ">= 0.2" ) and IsPackageMarkedForLoading( "Digraphs", ">= 1.3.1" ) then
-    ReadPackage( "LocalesForCAP", "gap/JuliaWithDigraphs.gi");
-fi;
-# =#

@@ -31,28 +31,6 @@ DeclareGlobalFunction( "CAP_INTERNAL_CORRESPONDING_WITH_GIVEN_OBJECTS_METHOD" );
 DeclareGlobalFunction( "CAP_INTERNAL_COMPACT_NAME_OF_CATEGORICAL_OPERATION" );
 
 #! @Description
-#! When applied on a filter <A>gap_filter</A>, then for any instance <C>C</C> of <A>gap_filter</A>
-#! <C>C.string</C> falls back to <C>"string" / C</C>.
-#! @Arguments gap_filter
-DeclareGlobalFunction( "INSTALL_DOT_METHOD" );
-
-#! @Description
-#!  The input are two categories <A>C</A> and <A>H</A>.
-#!  There is not output but the following side effects are applied to <A>C</A>:
-#!  * <C>SetRangeCategoryOfHomomorphismStructure</C>( <A>C</A>, <A>H</A> )
-#!  * <C>SetIsEquippedWithHomomorphismStructure</C>( <A>C</A>, <C>true</C> )
-#!  
-#!  Furthermore, if <C>IsCategoryWithDecidableLifts</C>( <A>H</A> ) then
-#!  * <C>SetIsCategoryWithDecidableLifts</C>( <A>C</A>, <C>true</C> )
-#!  * <C>SetIsCategoryWithDecidableColifts</C>( <A>C</A>, <C>true</C> )
-#!
-#!  An error is raised if <C>RangeCategoryOfHomomorphismStructure</C>( <A>C</A> )
-#!  is already set.
-#! @Arguments C, H
-DeclareOperation( "SET_RANGE_CATEGORY_Of_HOMOMORPHISM_STRUCTURE",
-        [ IsCapCategory, IsCapCategory ] );
-
-#! @Description
 #!  The function takes no arguments and returns the list of known doctrines.
 #! @Returns a list
 DeclareGlobalFunction( "ListKnownDoctrines" );
@@ -222,30 +200,6 @@ DeclareOperation( "MorphismBetweenDirectProducts",
 #! @Arguments S, diagram_S, F, diagram_T, T
 DeclareOperation( "MorphismBetweenDirectProductsWithGivenDirectProducts",
                   [ IsCapCategoryObject, IsList, IsList, IsList, IsCapCategoryObject ] );
-
-###################################
-##
-#! @Section IsWeakTerminal and IsWeakInitial
-##
-###################################
-
-#! @Description
-#! The argument is an object $a$ of a category $\mathbf{C}$.
-#! The output is <C>true</C> if $a$ is weak terminal $\mathbf{C}$,
-#! otherwise the output is <C>false</C>.
-#! @Returns a boolean
-#! @Arguments a
-DeclareProperty( "IsWeakTerminal",
-                 IsCapCategoryObject );
-
-#! @Description
-#! The argument is an object $a$ of a category $\mathbf{C}$.
-#! The output is <C>true</C> if $a$ is weak initial in $\mathbf{C}$,
-#! otherwise the output is <C>false</C>.
-#! @Returns a boolean
-#! @Arguments a
-DeclareProperty( "IsWeakInitial",
-                 IsCapCategoryObject );
 
 ###################################
 ##
@@ -602,31 +556,5 @@ DeclareAttribute( "CoYonedaEmbeddingData",
 #! @Arguments superlist, sublist [, from]
 #! @Returns a list of integers
 DeclareGlobalFunction( "PositionsOfSublist" );
-
-#= comment for Julia
-#! @Description
-#!  The input is a cocartesian category <A>cat</A> and a list <A>objs</A> of objects therein of length $l$,
-#!  such that the list of all possible finite coproducts is finite.
-#!  The output is a list of lists of pairs.
-#!  Each pair consists of a sublist $I$ of <C>[ 1 .. l ]</C> and the coproduct of the sublist objs{I}.
-#! @Arguments cat, objs
-#! @Returns a list of objects
-DeclareOperation( "AllCoproducts",
-        [ IsCapCategory, IsList ] );
-# =#
-#% G2J:julia-only @DeclareFilterDispatchedOperation( "AllCoproducts" )
-
-#= comment for Julia
-#! @Description
-#!  The arguments are a &CAP; category <A>A</A>, a list <A>imgs_of_objs</A> of the images of the objects of <A>A</A> in <A>C</A>,
-#!  a list <A>imgs_of_gmors</A> of the images of the generating morphisms of <A>A</A> in <A>C</A>, and a &CAP; category <A>C</A>.
-#!  The output is the functor <A>A</A> $\to$ <A>C</A> determined by these images.
-#!  Declared centrally here since it is installed on unrelated filters by several packages (e.g. LocalesForCAP, FpLinearCategories).
-#! @Arguments A, imgs_of_objs, imgs_of_gmors, C
-#! @Returns a &CAP; functor
-DeclareOperation( "CreateFunctor",
-        [ IsCapCategory, IsList, IsList, IsCapCategory ] );
-# =#
-#% G2J:julia-only @DeclareFilterDispatchedOperation( "CreateFunctor" )
 
 DeclareOperation( "OneMutable", [ IsCapCategoryMorphism ] );

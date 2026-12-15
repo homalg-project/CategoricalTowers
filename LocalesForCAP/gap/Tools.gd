@@ -25,6 +25,19 @@ DeclareCategory( "IsNodeInDatastructureOfConstructibleObjects",
 
 #! @Section Constructors
 
+#= comment for Julia
+#! @Description
+#!  The input is a cocartesian category <A>cat</A> and a list <A>objs</A> of objects therein of length $l$,
+#!  such that the list of all possible finite coproducts is finite.
+#!  The output is a list of lists of pairs.
+#!  Each pair consists of a sublist $I$ of <C>[ 1 .. l ]</C> and the coproduct of the sublist objs{I}.
+#! @Arguments cat, objs
+#! @Returns a list of objects
+DeclareOperation( "AllCoproducts",
+        [ IsCapCategory, IsList ] );
+# =#
+#% G2J:julia-only @DeclareFilterDispatchedOperation( "AllCoproducts" )
+
 #! @Description
 #!  Construct a datastructure of a constructible object.
 #! @Arguments none

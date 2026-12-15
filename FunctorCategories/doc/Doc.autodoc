@@ -180,6 +180,10 @@
 
 @Section Examples
 
+@Subsection First Dedekind number
+
+@InsertChunk Dedekind1stNumber
+
 @Subsection Second Dedekind number
 
 @InsertChunk Dedekind2ndNumber
