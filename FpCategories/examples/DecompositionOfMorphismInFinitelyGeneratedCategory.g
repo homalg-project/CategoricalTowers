@@ -12,12 +12,13 @@ q := FinQuiver( "q(o)[x:o->o,y:o->o]" );
 #! FinQuiver( "q(o)[x:o→o,y:o→o]" )
 C := PathCategory( q );
 #! PathCategory( FinQuiver( "q(o)[x:o→o,y:o→o]" ) )
-SetOfGeneratingMorphisms( C );
+ViewObj( SetOfGeneratingMorphisms( C ) );
 #! [ x:(o) → (o), y:(o) → (o) ]
 m := PreComposeList( C, C.o, [ C.x, C.x, C.y ], C.o );
 #! x^2⋅y:(o) → (o)
-w := DecompositionOfMorphismInFinitelyGeneratedCategory( m );
-#! [ 0, 0, 1 ]
+w := DecompositionOfMorphismInFinitelyGeneratedCategory( m );;
+w = [ 0, 0, 1 ];
+#! true
 gmors := SetOfGeneratingMorphisms( C );;
 IsEqualForMorphisms( m,
         PreComposeList( C, Source( m ), gmors{1 + w}, Target( m ) ) );
@@ -32,7 +33,7 @@ IsEqualForMorphisms( m,
 #! data which is indexed by the generating morphisms:
 
 #! @Example
-LabelsOfMorphisms( q ){1 + w};
+ViewObj( LabelsOfMorphisms( q ){1 + w} );
 #! [ "x", "x", "y" ]
 #! @EndExample
 
@@ -41,8 +42,8 @@ LabelsOfMorphisms( q ){1 + w};
 #! @Example
 id := IdentityMorphism( C, C.o );
 #! id(o):(o) → (o)
-DecompositionOfMorphismInFinitelyGeneratedCategory( id );
-#! [  ]
+DecompositionOfMorphismInFinitelyGeneratedCategory( id ) = [ ];
+#! true
 IsEqualForMorphisms( id, PreComposeList( C, C.o, [ ], C.o ) );
 #! true
 #! @EndExample
@@ -68,9 +69,11 @@ Size( qC );
 #! 4
 n := PreComposeList( qC, qC.o, [ qC.y, qC.x, qC.x ], qC.o );
 #! [x⋅y]:(o) → (o)
-v := DecompositionOfMorphismInFinitelyGeneratedCategory( n );
+v := DecompositionOfMorphismInFinitelyGeneratedCategory( n );;
+ViewObj( v );
 #! [ 1, 0, 0 ]
-gmors := SetOfGeneratingMorphisms( qC );
+gmors := SetOfGeneratingMorphisms( qC );;
+ViewObj( gmors );
 #! [ [x]:(o) → (o), [y]:(o) → (o) ]
 IsCongruentForMorphisms( n,
         PreComposeList( qC, Source( n ), gmors{1 + v}, Target( n ) ) );
@@ -81,8 +84,8 @@ IsEqualForMorphisms( n, r );
 #! false
 IsCongruentForMorphisms( n, r );
 #! true
-DecompositionOfMorphismInFinitelyGeneratedCategory( IdentityMorphism( qC, qC.o ) );
-#! [  ]
+DecompositionOfMorphismInFinitelyGeneratedCategory( IdentityMorphism( qC, qC.o ) ) = [ ];
+#! true
 #! @EndExample
 
 #! A functor on a category from data tables is given by
@@ -105,12 +108,12 @@ ForAll( SetOfMorphisms( D ), mor ->
                                 DecompositionOfMorphismInFinitelyGeneratedCategory( mor )},
                         Target( mor ) ) ) );
 #! true
-SetOfGeneratingMorphisms( D );
+ViewObj( SetOfGeneratingMorphisms( D ) );
 #! [ (u)-[(a)]->(v), (u)-[(b)]->(v), (v)-[(c)]->(w) ]
 ac := PreCompose( D.a, D.c );
 #! (u)-[(a*c)]->(w)
-DecompositionOfMorphismInFinitelyGeneratedCategory( ac );
-#! [ 0, 2 ]
+DecompositionOfMorphismInFinitelyGeneratedCategory( ac ) = [ 0, 2 ];
+#! true
 F := CreateFunctor( D, SetOfObjects( P ), [ P.b, P.a, P.c ], P );;
 IsEqualForMorphisms( ApplyFunctor( F, ac ), PreCompose( P.b, P.c ) );
 #! true
