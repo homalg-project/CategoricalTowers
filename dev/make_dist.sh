@@ -142,13 +142,6 @@ git subtree split --prefix=ToolsForCategoricalTowers -b ToolsForCategoricalTower
 git push https://homalg-project:$SUBSPLIT_PUSH_SECRET@github.com/homalg-project/ToolsForCategoricalTowers ToolsForCategoricalTowers-split:master
 echo ""
 
-# Toposes
-echo "Release Toposes"
-GAP_PKG_RELEASE_DATE=$(date -I) ./dev/release-gap-package --skip-existing-release --srcdir "$PWD/Toposes" --webdir "$PWD/gh-pages/Toposes" --update-script "$PWD/gh-pages/update.g" --release-script "$PWD/dev/.release"
-git subtree split --prefix=Toposes -b Toposes-split
-git push https://homalg-project:$SUBSPLIT_PUSH_SECRET@github.com/homalg-project/Toposes Toposes-split:master
-echo ""
-
 # ZariskiFrames
 echo "Release ZariskiFrames"
 GAP_PKG_RELEASE_DATE=$(date -I) ./dev/release-gap-package --skip-existing-release --srcdir "$PWD/ZariskiFrames" --webdir "$PWD/gh-pages/ZariskiFrames" --update-script "$PWD/gh-pages/update.g" --release-script "$PWD/dev/.release"

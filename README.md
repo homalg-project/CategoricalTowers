@@ -32,7 +32,6 @@
 | [SliceCategories](SliceCategories#readme) | Slice categories | [![HTML stable documentation][html-SliceCategories-img]][html-SliceCategories-url] [![PDF stable documentation][pdf-SliceCategories-img]][pdf-SliceCategories-url] |
 | [SubcategoriesForCAP](SubcategoriesForCAP#readme) | Subcategory and other related constructors for CAP categories | [![HTML stable documentation][html-SubcategoriesForCAP-img]][html-SubcategoriesForCAP-url] [![PDF stable documentation][pdf-SubcategoriesForCAP-img]][pdf-SubcategoriesForCAP-url] |
 | [ToolsForCategoricalTowers](ToolsForCategoricalTowers#readme) | Tools for CategoricalTowers | [![HTML stable documentation][html-ToolsForCategoricalTowers-img]][html-ToolsForCategoricalTowers-url] [![PDF stable documentation][pdf-ToolsForCategoricalTowers-img]][pdf-ToolsForCategoricalTowers-url] |
-| [Toposes](Toposes#readme) | Elementary toposes | [![HTML stable documentation][html-Toposes-img]][html-Toposes-url] [![PDF stable documentation][pdf-Toposes-img]][pdf-Toposes-url] |
 | [ZariskiFrames](ZariskiFrames#readme) | (Co)frames/Locales of Zariski closed/open subsets of affine, projective, or toric varieties | [![HTML stable documentation][html-ZariskiFrames-img]][html-ZariskiFrames-url] [![PDF stable documentation][pdf-ZariskiFrames-img]][pdf-ZariskiFrames-url] |
 
 [html-Algebroids-img]: https://img.shields.io/badge/🔗%20HTML-stable-blue.svg
@@ -173,13 +172,6 @@
 
 [pdf-ToolsForCategoricalTowers-img]: https://img.shields.io/badge/🔗%20PDF-stable-blue.svg
 [pdf-ToolsForCategoricalTowers-url]: https://homalg-project.github.io/CategoricalTowers/ToolsForCategoricalTowers/download_pdf.html
-
-
-[html-Toposes-img]: https://img.shields.io/badge/🔗%20HTML-stable-blue.svg
-[html-Toposes-url]: https://homalg-project.github.io/CategoricalTowers/Toposes/doc/chap0_mj.html
-
-[pdf-Toposes-img]: https://img.shields.io/badge/🔗%20PDF-stable-blue.svg
-[pdf-Toposes-url]: https://homalg-project.github.io/CategoricalTowers/Toposes/download_pdf.html
 
 
 [html-ZariskiFrames-img]: https://img.shields.io/badge/🔗%20HTML-stable-blue.svg
