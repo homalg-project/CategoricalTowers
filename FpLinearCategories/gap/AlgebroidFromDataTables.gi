@@ -523,7 +523,7 @@ InstallMethod( AlgebroidFromDataTables,
                              
                              support := IndicesOfSupportMorphisms( product );
                              
-                             if Length( support ) = 1 and IsOne( coeffs[support[1]] ) and dec[s][u][support[1]] = word then
+                             if Length( support ) = 1 and coeffs[support[1]] = one and dec[s][u][support[1]] = word then
                                  return [ ];
                              fi;
                              
