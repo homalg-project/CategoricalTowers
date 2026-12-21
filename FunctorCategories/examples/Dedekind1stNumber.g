@@ -26,7 +26,7 @@ SetOfGeneratingMorphisms( IntervalCategory );
 #! [ (⊥)-[(⇒)]->(⊤) ]
 Display( List( SetOfMorphisms( IntervalCategory ),
       DecompositionOfMorphismInFinitelyGeneratedCategory ) );
-#! [ [  ], [  ], [ 0 ] ]
+#! [ [  ], [ 0 ], [  ] ]
 PSh := PreSheaves( IntervalCategory );
 #! PreSheaves( IntervalCategory, IntervalCategory )
 Display( PSh );
@@ -121,4 +121,5 @@ List( coYgens, IsWellDefined );
 Display( List( SetOfMorphisms( PSh ),
         DecompositionOfMorphismInFinitelyGeneratedCategory ) );
 #! [ [  ], [ 0 ], [  ], [ 0, 1 ], [ 1 ], [  ] ]
+# @drop_example_in_Julia (was moved manually: This example requires the "Limit" operation whose derivation lives in ToolsForCategoricalTowers which is not a dependency of LocalesForCAP)
 #! @EndExample

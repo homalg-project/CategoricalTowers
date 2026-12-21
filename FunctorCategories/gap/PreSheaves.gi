@@ -2329,6 +2329,8 @@ end ) );
 fi; # IsPackageMarkedForLoading( "Algebroids", ">= 2026.07-04" )
 # =#
 
+#% G2J:julia-only @FilterIntersection( IsCapCategory, IsFinitelyPresentedCategory )
+
 ##
 InstallMethodWithCache( PreSheaves,
         "for a path category and a category",
@@ -3059,7 +3061,7 @@ InstallMethod( ApplyObjectInPreSheafCategoryOfFpEnrichedCategoryToMorphism,
     B := Source( PSh );
     D := Target( PSh );
     
-    pos := Position( SetOfGeneratingMorphisms( B ), morB );
+    pos := PositionProperty( SetOfGeneratingMorphisms( B ), gm -> IsEqualForMorphismsOnMor( B, gm, morB ) );
     
     if IsInt( pos ) then
         return ValuesOfPreSheaf( F )[2][pos];
@@ -3507,10 +3509,11 @@ InstallMethod( CoYonedaLemmaOnMorphisms,
         
   function ( phi )
     
-    return CoYonedaLemmaOnMorphisms( CapCategory( phi ),
+    return CallFuncListAtRuntime( CoYonedaLemmaOnMorphisms,
+                 [ CapCategory( phi ),
                    CoYonedaLemmaOnObjects( Source( phi ) ),
                    phi,
-                   CoYonedaLemmaOnObjects( Target( phi ) ) );
+                   CoYonedaLemmaOnObjects( Target( phi ) ) ] );
     
 end );
 

@@ -52,22 +52,22 @@ Perform( BasisOfExternalHom( D.("3"), D.("3") ), Display );
 #! <1*e^2:(3) → (3)>
 D_0 := AlgebroidFromDataTables( qA : keep_zero_objects := true );
 #! Q-algebroid( {0,1,2,3}[e:3→3] ) defined by 4 objects and 1 generating morphism
-List( SetOfObjects( D_0 ), IsZero );
-#! [ true, true, true, false ]
+List( SetOfObjects( D_0 ), IsZeroForObjects ) = [ true, true, true, false ];
+#! true
 D_0 := AlgebroidFromDataTables( qA :
                 keep_zero_objects := true,
                 keep_zero_generating_morphisms := true );
 #! Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
 #! 4 objects and 5 generating morphisms
-List( SetOfGeneratingMorphisms( D_0 ), IsZero );
-#! [ true, true, true, true, false ]
+List( SetOfGeneratingMorphisms( D_0 ), IsZeroForMorphisms ) = [ true, true, true, true, false ];
+#! true
 Perform( SetOfDefiningLinearRelations( D_0 ), Display );
 #! [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ]
 #! [ 0, 0, [ 1 ], [ [  ] ] ]
 #! [ 1, 1, [ 1 ], [ [  ] ] ]
 #! [ 2, 2, [ 1 ], [ [  ] ] ]
 PSh_0 := PreSheaves( D_0 );;
-List( SetOfObjects( D_0 ), o -> RankOfObject( PSh_0.("3")( o ) ) );
+ViewObj( List( SetOfObjects( D_0 ), o -> RankOfObject( PSh_0.("3")( o ) ) ) );
 #! [ 0, 0, 0, 3 ]
 IsWellDefined( PSh_0.("3") );
 #! true
@@ -82,11 +82,19 @@ D_a := AlgebroidFromDataTables( qA_a : keep_zero_generating_morphisms := true );
 #! 4 objects and 5 generating morphisms
 D_a.a;
 #! <0:(0) → (1)>
-SetOfDefiningLinearRelations( D_a );
+ViewObj( SetOfDefiningLinearRelations( D_a ) );
 #! [ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ], [ 0, 1, [ 1 ], [ [ 0 ] ] ] ]
 data_tables := DataTablesOfLinearCategory( quo_kC );;
 data_tables_Z := ShallowCopy( data_tables );;
 data_tables_Z[1] := HomalgRingOfIntegers();;
+data_tables_Z[4] := List( data_tables[4], matrices -> List( matrices,
+    mat -> List( mat, row -> List( row, c -> c / data_tables_Z[1] ) ) ) );;
+
+data_tables_Z[5] := List( data_tables[5], matrices -> List( matrices,
+    mat -> List( mat, row -> List( row, c -> c / data_tables_Z[1] ) ) ) );;
+
+data_tables_Z[7] := List( data_tables[7],
+    r -> [ r[1], r[2], List( r[3], c -> c / data_tables_Z[1] ), r[4] ] );;
 B := AlgebroidFromDataTables( data_tables_Z );
 #! Z-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
 #! 4 objects and 5 generating morphisms
