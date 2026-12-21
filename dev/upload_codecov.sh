@@ -66,7 +66,6 @@ for pkg in \
   SliceCategories \
   SubcategoriesForCAP \
   ToolsForCategoricalTowers \
-  Toposes \
   ZariskiFrames \
 ; do
   while ! ./codecov -v upload-coverage -s ../ -F "$pkg" "${TOKEN_ARGS[@]}" "${EXTRA_ARGS[@]}"; do
