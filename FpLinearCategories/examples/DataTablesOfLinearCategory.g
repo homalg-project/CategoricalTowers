@@ -10,12 +10,12 @@ k := HomalgFieldOfRationals( );;
 q := FinQuiver( "q(u,v,w)[a:u->v,b:u->v,c:v->w,d:w->w]" );;
 kC := k[PathCategory( q )];;
 B := kC / [ kC.a, kC.d^2 ];;
-List( SetOfGeneratingMorphisms( B ), IsZero );
+ViewObj( List( SetOfGeneratingMorphisms( B ), IsZeroForMorphisms ) );
 #! [ true, false, false, false ]
 data_tables := DataTablesOfLinearCategory( B );;
 data_tables[2];
 #! FinQuiver( "q(u,v,w)[b:u→v,c:v→w,d:w→w]" )
-data_tables[7];
+ViewObj( data_tables[7] );
 #! [ [ 2, 2, [ 1 ], [ [ 2, 2 ] ] ] ]
 #! @EndExample
 
@@ -31,7 +31,7 @@ data_tables[2];
 #! FinQuiver( "q(u,v,w)[a:u→v,b:u→v,c:v→w,d:w→w]" )
 data_tables[7] = SetOfDefiningLinearRelationsOfLinearCategory( B );
 #! true
-data_tables[7];
+ViewObj( data_tables[7] );
 #! [ [ 0, 1, [ 1 ], [ [ 0 ] ] ], [ 2, 2, [ 1 ], [ [ 3, 3 ] ] ] ]
 Display( data_tables[4][1] );
 #! [ [ [ 0 ] ], [ [ 1 ] ], [ [ 1, 0 ] ], [ [ 0, 1 ], [ 0, 0 ] ] ]
@@ -54,11 +54,9 @@ PreCompose( A.a, A.c );
 #! <0:(u) → (w)>
 PreCompose( A.b, A.c );
 #! <1*b⋅c:(u) → (w)>
-HomomorphismStructureOnObjectsRanks( A ) =
-  HomomorphismStructureOnObjectsRanks( AlgebroidFromDataTables( B ) );
+HomomorphismStructureOnObjectsRanks( A ) = HomomorphismStructureOnObjectsRanks( AlgebroidFromDataTables( B ) );
 #! true
-SetOfDefiningLinearRelations( A ) =
-  SetOfDefiningLinearRelationsOfLinearCategory( B );
+SetOfDefiningLinearRelations( A ) = SetOfDefiningLinearRelationsOfLinearCategory( B );
 #! true
 A_fail := AlgebroidFromDataTables(
                   Concatenation( data_tables{[ 1 .. 6 ]}, [ fail ] ) );;
@@ -76,9 +74,9 @@ Perform( SetOfDefiningLinearRelations( A_fail ), Display );
 
 #! @Example
 B := kC / [ kC.a, kC.id_w ];;
-List( SetOfObjects( B ), IsZero );
+ViewObj( List( SetOfObjects( B ), IsZeroForObjects ) );
 #! [ false, false, true ]
-List( SetOfGeneratingMorphisms( B ), IsZero );
+ViewObj( List( SetOfGeneratingMorphisms( B ), IsZeroForMorphisms ) );
 #! [ true, false, true, true ]
 DataTablesOfLinearCategory( B )[2];
 #! FinQuiver( "q(u,v)[b:u→v]" )
@@ -86,7 +84,7 @@ data_tables :=
   DataTablesOfLinearCategory( B : keep_zero_generating_morphisms := true );;
 data_tables[2];
 #! FinQuiver( "q(u,v)[a:u→v,b:u→v]" )
-data_tables[7];
+ViewObj( data_tables[7] );
 #! [ [ 0, 1, [ 1 ], [ [ 0 ] ] ] ]
 #! @EndExample
 
@@ -101,7 +99,7 @@ data_tables[2];
 #! FinQuiver( "q(u,v,w)[b:u→v]" )
 Display( data_tables[3] );
 #! [ [ [ [  ] ], [ [ 1 ] ], [  ] ], [ [  ], [ [  ] ], [  ] ], [ [  ], [  ], [  ] ] ]
-data_tables[7];
+ViewObj( data_tables[7] );
 #! [ [ 2, 2, [ 1 ], [ [  ] ] ] ]
 #! @EndExample
 
@@ -116,14 +114,14 @@ data_tables[2];
 #! FinQuiver( "q(u,v,w)[a:u→v,b:u→v,c:v→w,d:w→w]" )
 data_tables[7] = SetOfDefiningLinearRelationsOfLinearCategory( B );
 #! true
-data_tables[7];
+ViewObj( data_tables[7] );
 #! [ [ 0, 1, [ 1 ], [ [ 0 ] ] ], [ 2, 2, [ 1 ], [ [  ] ] ] ]
 A := AlgebroidFromDataTables( B :
               keep_zero_objects := true,
               keep_zero_generating_morphisms := true );
 #! Q-algebroid( {u,v,w}[a:u→v,b:u→v,c:v→w,d:w→w] ) defined by
 #! 3 objects and 4 generating morphisms
-List( SetOfObjects( A ), IsZero );
+ViewObj( List( SetOfObjects( A ), IsZeroForObjects ) );
 #! [ false, false, true ]
 IdentityMorphism( A.w );
 #! <0:(w) → (w)>
@@ -141,14 +139,14 @@ HasIsAdmissibleAlgebroid( A );
 IsAdmissibleAlgebroid( A );
 #! false
 add_A := AdditiveClosure( A );;
-IsZero( A.w / add_A );
+IsZeroForObjects( A.w / add_A );
 #! true
-IsZero( DirectSum( A.u / add_A, A.w / add_A ) );
+IsZeroForObjects( DirectSum( A.u / add_A, A.w / add_A ) );
 #! false
 A_op := OppositeOfObjectFiniteCategory( A );;
-List( SetOfObjects( A_op ), IsZero );
+ViewObj( List( SetOfObjects( A_op ), IsZeroForObjects ) );
 #! [ false, false, true ]
-SetOfDefiningLinearRelations( A_op );
+ViewObj( SetOfDefiningLinearRelations( A_op ) );
 #! [ [ 1, 0, [ 1 ], [ [ 0 ] ] ], [ 2, 2, [ 1 ], [ [  ] ] ] ]
 #! @EndExample
 
