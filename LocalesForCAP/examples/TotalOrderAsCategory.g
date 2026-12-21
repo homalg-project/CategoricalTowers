@@ -50,6 +50,9 @@ HomStructure( two, one );
 #! <(⊥)>
 IsHomSetInhabited( two, one );
 #! false
+ViewObj( List( SetOfMorphisms( IntervalCategory ),
+      DecompositionOfMorphismInFinitelyGeneratedCategory ) );
+#! [ [  ], [ 0 ], [  ] ]
 DirectProduct( [ one, two ] ) = one;
 #! true
 Coproduct( [ one, two ] ) = two;
