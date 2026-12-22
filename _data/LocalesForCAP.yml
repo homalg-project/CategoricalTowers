@@ -1,7 +1,7 @@
 name: LocalesForCAP
-version: "2026.12-15"
+version: "2026.12-16"
 license: "GPL-2.0-or-later"
-date: 2026-12-15
+date: 2026-12-22
 description: |
     Locales, frames, coframes, meet semi-lattices of locally closed subsets, and Boolean algebras of constructible sets
 
@@ -55,11 +55,11 @@ packageinfo: https://homalg-project.github.io/CategoricalTowers/LocalesForCAP/Pa
 
 downloads:
     - name: .tar.gz
-      url: https://github.com/homalg-project/CategoricalTowers/releases/download/LocalesForCAP-2026.12-15/LocalesForCAP-2026.12-15.tar.gz
+      url: https://github.com/homalg-project/CategoricalTowers/releases/download/LocalesForCAP-2026.12-16/LocalesForCAP-2026.12-16.tar.gz
     - name: .zip
-      url: https://github.com/homalg-project/CategoricalTowers/releases/download/LocalesForCAP-2026.12-15/LocalesForCAP-2026.12-15.zip
+      url: https://github.com/homalg-project/CategoricalTowers/releases/download/LocalesForCAP-2026.12-16/LocalesForCAP-2026.12-16.zip
 
-pdf: https://github.com/homalg-project/CategoricalTowers/releases/download/LocalesForCAP-2026.12-15/LocalesForCAP-2026.12-15-manual.pdf
+pdf: https://github.com/homalg-project/CategoricalTowers/releases/download/LocalesForCAP-2026.12-16/LocalesForCAP-2026.12-16-manual.pdf
 
 abstract: |
 
@@ -70,10 +70,10 @@ keywords: |
     locale, frame, coframe, locally closed, constructible.
 citeas: |
     <p class='BibEntry'>
-    [<span class='BibKey'>BLK15</span>]   <b class='BibAuthor'>Barakat, M., Lange-Hegermann, M. and Kuhmichel, T.</b>,
+    [<span class='BibKey'>BLK22</span>]   <b class='BibAuthor'>Barakat, M., Lange-Hegermann, M. and Kuhmichel, T.</b>,
      <i class='BibTitle'>LocalesForCAP, Locales, frames, coframes, meet semi-lattices of locally closed subsets, and Boolean algebras of constructible sets,
-             Version 2026.12-15</i>
-     (<span class='BibYear'>2-15</span>)<br />
+             Version 2026.12-16</i>
+     (<span class='BibYear'>2-22</span>)<br />
     (<span class='BibNote'>GAP package</span>),
     <span class='BibHowpublished'><a href="https://homalg-project.github.io/pkg/LocalesForCAP">https://homalg-project.github.io/pkg/LocalesForCAP</a></span>.
     </p>
@@ -86,9 +86,9 @@ bibtex: |
       title =            {{LocalesForCAP},   {Locales,  frames,  coframes,  meet
                           semi\texttt{\symbol{45}}lattices   of  locally  closed
                           subsets,  and Boolean algebras of constructible sets},
-                          {V}ersion 2026.12\texttt{\symbol{45}}15},
+                          {V}ersion 2026.12\texttt{\symbol{45}}16},
       month =            {6\texttt{\symbol{45}}},
-      year =             {2\texttt{\symbol{45}}15},
+      year =             {2\texttt{\symbol{45}}22},
       note =             {GAP package},
       howpublished =     {\href
                           {https://homalg-project.github.io/pkg/LocalesForCAP}
@@ -96,6 +96,6 @@ bibtex: |
                           {}{}{}\texttt{pkg/}\discretionary
                           {}{}{}\texttt{LocalesForCAP}}},
       keywords =         {locale, frame, coframe, locally closed, constructible},
-      printedkey =       {BLK15}
+      printedkey =       {BLK22}
     }
 

@@ -10,9 +10,9 @@ SetPackageInfo( rec(
 
 PackageName := "LocalesForCAP",
 Subtitle := "Locales, frames, coframes, meet semi-lattices of locally closed subsets, and Boolean algebras of constructible sets",
-Version := "2026.12-15",
-Date := "2026-12-15",
-Date := "2026-12-15",
+Version := "2026.12-16",
+Date := "2026-12-22",
+Date := "2026-12-22",
 License := "GPL-2.0-or-later",
 
 Persons := [
