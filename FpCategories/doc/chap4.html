@@ -190,12 +190,13 @@ true
 FinQuiver( "q(o)[x:o→o,y:o→o]" )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := PathCategory( q );</span>
 PathCategory( FinQuiver( "q(o)[x:o→o,y:o→o]" ) )
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfGeneratingMorphisms( C );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( SetOfGeneratingMorphisms( C ) );</span>
 [ x:(o) → (o), y:(o) → (o) ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">m := PreComposeList( C, C.o, [ C.x, C.x, C.y ], C.o );</span>
 x^2⋅y:(o) → (o)
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">w := DecompositionOfMorphismInFinitelyGeneratedCategory( m );</span>
-[ 0, 0, 1 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">w := DecompositionOfMorphismInFinitelyGeneratedCategory( m );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">w = [ 0, 0, 1 ];</span>
+true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">gmors := SetOfGeneratingMorphisms( C );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsEqualForMorphisms( m,</span>
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">        PreComposeList( C, Source( m ), gmors{1 + w}, Target( m ) ) );</span>
@@ -210,7 +211,7 @@ false
 
 
 <div class="example"><pre>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LabelsOfMorphisms( q ){1 + w};</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( LabelsOfMorphisms( q ){1 + w} );</span>
 [ "x", "x", "y" ]
 </pre></div>
 
@@ -220,8 +221,8 @@ false
 <div class="example"><pre>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">id := IdentityMorphism( C, C.o );</span>
 id(o):(o) → (o)
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">DecompositionOfMorphismInFinitelyGeneratedCategory( id );</span>
-[  ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">DecompositionOfMorphismInFinitelyGeneratedCategory( id ) = [ ];</span>
+true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsEqualForMorphisms( id, PreComposeList( C, C.o, [ ], C.o ) );</span>
 true
 </pre></div>
@@ -247,9 +248,11 @@ PathCategory( FinQuiver( "q(o)[x:o→o,y:o→o]" ) )
 4
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">n := PreComposeList( qC, qC.o, [ qC.y, qC.x, qC.x ], qC.o );</span>
 [x⋅y]:(o) → (o)
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">v := DecompositionOfMorphismInFinitelyGeneratedCategory( n );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">v := DecompositionOfMorphismInFinitelyGeneratedCategory( n );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( v );</span>
 [ 1, 0, 0 ]
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">gmors := SetOfGeneratingMorphisms( qC );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">gmors := SetOfGeneratingMorphisms( qC );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( gmors );</span>
 [ [x]:(o) → (o), [y]:(o) → (o) ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( n,</span>
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">        PreComposeList( qC, Source( n ), gmors{1 + v}, Target( n ) ) );</span>
@@ -260,8 +263,8 @@ true
 false
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( n, r );</span>
 true
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">DecompositionOfMorphismInFinitelyGeneratedCategory( IdentityMorphism( qC, qC.o ) );</span>
-[  ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">DecompositionOfMorphismInFinitelyGeneratedCategory( IdentityMorphism( qC, qC.o ) ) = [ ];</span>
+true
 </pre></div>
 
 <p>A functor on a category from data tables is given by its values on the objects and on the generating morphisms. It is evaluated on an arbitrary morphism by looking up the values at the positions listed in its word. The following functor swaps the two parallel generating morphisms <code class="code">a</code> and <code class="code">b</code>:</p>
@@ -280,12 +283,12 @@ PathCategory( FinQuiver( "q(u,v,w)[a:u→v,b:u→v,c:v→w]" ) )
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">                                DecompositionOfMorphismInFinitelyGeneratedCategory( mor )},</span>
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">                        Target( mor ) ) ) );</span>
 true
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfGeneratingMorphisms( D );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( SetOfGeneratingMorphisms( D ) );</span>
 [ (u)-[(a)]-&gt;(v), (u)-[(b)]-&gt;(v), (v)-[(c)]-&gt;(w) ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ac := PreCompose( D.a, D.c );</span>
 (u)-[(a*c)]-&gt;(w)
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">DecompositionOfMorphismInFinitelyGeneratedCategory( ac );</span>
-[ 0, 2 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">DecompositionOfMorphismInFinitelyGeneratedCategory( ac ) = [ 0, 2 ];</span>
+true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">F := CreateFunctor( D, SetOfObjects( P ), [ P.b, P.a, P.c ], P );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsEqualForMorphisms( ApplyFunctor( F, ac ), PreCompose( P.b, P.c ) );</span>
 true

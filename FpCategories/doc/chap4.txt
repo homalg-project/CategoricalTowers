@@ -135,12 +135,13 @@
     [4X[28XFinQuiver( "q(o)[x:o→o,y:o→o]" )[128X[104X
     [4X[25Xgap>[125X [27XC := PathCategory( q );[127X[104X
     [4X[28XPathCategory( FinQuiver( "q(o)[x:o→o,y:o→o]" ) )[128X[104X
-    [4X[25Xgap>[125X [27XSetOfGeneratingMorphisms( C );[127X[104X
+    [4X[25Xgap>[125X [27XViewObj( SetOfGeneratingMorphisms( C ) );[127X[104X
     [4X[28X[ x:(o) → (o), y:(o) → (o) ][128X[104X
     [4X[25Xgap>[125X [27Xm := PreComposeList( C, C.o, [ C.x, C.x, C.y ], C.o );[127X[104X
     [4X[28Xx^2⋅y:(o) → (o)[128X[104X
-    [4X[25Xgap>[125X [27Xw := DecompositionOfMorphismInFinitelyGeneratedCategory( m );[127X[104X
-    [4X[28X[ 0, 0, 1 ][128X[104X
+    [4X[25Xgap>[125X [27Xw := DecompositionOfMorphismInFinitelyGeneratedCategory( m );;[127X[104X
+    [4X[25Xgap>[125X [27Xw = [ 0, 0, 1 ];[127X[104X
+    [4X[28Xtrue[128X[104X
     [4X[25Xgap>[125X [27Xgmors := SetOfGeneratingMorphisms( C );;[127X[104X
     [4X[25Xgap>[125X [27XIsEqualForMorphisms( m,[127X[104X
     [4X[25X>[125X [27X        PreComposeList( C, Source( m ), gmors{1 + w}, Target( m ) ) );[127X[104X
@@ -155,7 +156,7 @@
   generating morphisms:[133X
   
   [4X[32X  Example  [32X[104X
-    [4X[25Xgap>[125X [27XLabelsOfMorphisms( q ){1 + w};[127X[104X
+    [4X[25Xgap>[125X [27XViewObj( LabelsOfMorphisms( q ){1 + w} );[127X[104X
     [4X[28X[ "x", "x", "y" ][128X[104X
   [4X[32X[104X
   
@@ -164,8 +165,8 @@
   [4X[32X  Example  [32X[104X
     [4X[25Xgap>[125X [27Xid := IdentityMorphism( C, C.o );[127X[104X
     [4X[28Xid(o):(o) → (o)[128X[104X
-    [4X[25Xgap>[125X [27XDecompositionOfMorphismInFinitelyGeneratedCategory( id );[127X[104X
-    [4X[28X[  ][128X[104X
+    [4X[25Xgap>[125X [27XDecompositionOfMorphismInFinitelyGeneratedCategory( id ) = [ ];[127X[104X
+    [4X[28Xtrue[128X[104X
     [4X[25Xgap>[125X [27XIsEqualForMorphisms( id, PreComposeList( C, C.o, [ ], C.o ) );[127X[104X
     [4X[28Xtrue[128X[104X
   [4X[32X[104X
@@ -191,9 +192,11 @@
     [4X[28X4[128X[104X
     [4X[25Xgap>[125X [27Xn := PreComposeList( qC, qC.o, [ qC.y, qC.x, qC.x ], qC.o );[127X[104X
     [4X[28X[x⋅y]:(o) → (o)[128X[104X
-    [4X[25Xgap>[125X [27Xv := DecompositionOfMorphismInFinitelyGeneratedCategory( n );[127X[104X
+    [4X[25Xgap>[125X [27Xv := DecompositionOfMorphismInFinitelyGeneratedCategory( n );;[127X[104X
+    [4X[25Xgap>[125X [27XViewObj( v );[127X[104X
     [4X[28X[ 1, 0, 0 ][128X[104X
-    [4X[25Xgap>[125X [27Xgmors := SetOfGeneratingMorphisms( qC );[127X[104X
+    [4X[25Xgap>[125X [27Xgmors := SetOfGeneratingMorphisms( qC );;[127X[104X
+    [4X[25Xgap>[125X [27XViewObj( gmors );[127X[104X
     [4X[28X[ [x]:(o) → (o), [y]:(o) → (o) ][128X[104X
     [4X[25Xgap>[125X [27XIsCongruentForMorphisms( n,[127X[104X
     [4X[25X>[125X [27X        PreComposeList( qC, Source( n ), gmors{1 + v}, Target( n ) ) );[127X[104X
@@ -204,8 +207,8 @@
     [4X[28Xfalse[128X[104X
     [4X[25Xgap>[125X [27XIsCongruentForMorphisms( n, r );[127X[104X
     [4X[28Xtrue[128X[104X
-    [4X[25Xgap>[125X [27XDecompositionOfMorphismInFinitelyGeneratedCategory( IdentityMorphism( qC, qC.o ) );[127X[104X
-    [4X[28X[  ][128X[104X
+    [4X[25Xgap>[125X [27XDecompositionOfMorphismInFinitelyGeneratedCategory( IdentityMorphism( qC, qC.o ) ) = [ ];[127X[104X
+    [4X[28Xtrue[128X[104X
   [4X[32X[104X
   
   [33X[0;0YA  functor  on  a  category  from  data tables is given by its values on the
@@ -226,12 +229,12 @@
     [4X[25X>[125X [27X                                DecompositionOfMorphismInFinitelyGeneratedCategory( mor )},[127X[104X
     [4X[25X>[125X [27X                        Target( mor ) ) ) );[127X[104X
     [4X[28Xtrue[128X[104X
-    [4X[25Xgap>[125X [27XSetOfGeneratingMorphisms( D );[127X[104X
+    [4X[25Xgap>[125X [27XViewObj( SetOfGeneratingMorphisms( D ) );[127X[104X
     [4X[28X[ (u)-[(a)]->(v), (u)-[(b)]->(v), (v)-[(c)]->(w) ][128X[104X
     [4X[25Xgap>[125X [27Xac := PreCompose( D.a, D.c );[127X[104X
     [4X[28X(u)-[(a*c)]->(w)[128X[104X
-    [4X[25Xgap>[125X [27XDecompositionOfMorphismInFinitelyGeneratedCategory( ac );[127X[104X
-    [4X[28X[ 0, 2 ][128X[104X
+    [4X[25Xgap>[125X [27XDecompositionOfMorphismInFinitelyGeneratedCategory( ac ) = [ 0, 2 ];[127X[104X
+    [4X[28Xtrue[128X[104X
     [4X[25Xgap>[125X [27XF := CreateFunctor( D, SetOfObjects( P ), [ P.b, P.a, P.c ], P );;[127X[104X
     [4X[25Xgap>[125X [27XIsEqualForMorphisms( ApplyFunctor( F, ac ), PreCompose( P.b, P.c ) );[127X[104X
     [4X[28Xtrue[128X[104X
