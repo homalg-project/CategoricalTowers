@@ -828,7 +828,7 @@ InstallMethod( ViewString,
             pos := labels[1][pos];
         else
             pos := JoinStringsWithSeparator(
-                           List( DecompositionOfMorphismInFinitelyGeneratedCategory( C, mor ), i -> labels[2][1 + i] ),
+                           List( CallFuncListAtRuntime( DecompositionOfMorphismInFinitelyGeneratedCategory, [ C, mor ] ), i -> labels[2][1 + i] ),
                            "*" );
         fi;
     fi;

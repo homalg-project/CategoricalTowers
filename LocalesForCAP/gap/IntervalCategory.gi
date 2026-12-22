@@ -190,8 +190,12 @@ InstallGlobalFunction( "CreateIntervalCategory",
     ##
     AddDecompositionOfMorphismInFinitelyGeneratedCategory( IntervalCategory,
       function( cat, mor )
-        
-        return MorphismDatum( cat, mor );
+
+        if IsEndomorphism( mor ) then
+            return [ ];
+        else
+            return [ 0 ];
+        fi;
         
     end, 1 );
     

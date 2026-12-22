@@ -91,7 +91,7 @@ data_tables[6];
 #! fail
 data_tables[7] = SetOfDefiningLinearRelationsOfLinearCategory( B );
 #! true
-data_tables[7];
+ViewObj( data_tables[7] );
 #! [ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ] ]
 A := AlgebroidFromDataTables( data_tables );
 #! Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
@@ -193,10 +193,9 @@ T := DirectSum( List( SetOfObjects( A ), o -> o / add_A ) );
 u := RandomMorphism( T, T, 5 );;
 v := RandomMorphism( T, T, 5 );;
 w := RandomMorphism( T, T, 5 );;
-HomStructure( PreCompose( [ u, v, w ] ) ) 
-    = PreCompose( HomStructure( v ), HomStructure( u, w ) );
+HomStructure( PreCompose( [ u, v, w ] ) ) = PreCompose( HomStructure( v ), HomStructure( u, w ) );
 #! true
-SetOfDefiningLinearRelations( A );
+ViewObj( SetOfDefiningLinearRelations( A ) );
 #! [ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ] ]
 A_fail := AlgebroidFromDataTables(
                   Concatenation( data_tables{[ 1 .. 6 ]}, [ fail ] ) );;
@@ -206,11 +205,11 @@ Perform( SetOfDefiningLinearRelations( A_fail ), Display );
 #! [ 1, 3, [ 1 ], [ [ 1, 4, 4, 4 ] ] ]
 #! [ 2, 3, [ 1 ], [ [ 3, 4, 4, 4 ] ] ]
 #! [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ]
-SetOfDefiningLinearRelations( OppositeOfObjectFiniteCategory( A ) );
+ViewObj( SetOfDefiningLinearRelations( OppositeOfObjectFiniteCategory( A ) ) );
 #! [ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ] ]
 A_5 := AlgebroidFromDataTables( data_tables{[ 1 .. 5 ]} );;
-CategoryDatum( A_5 ){[ 6, 7 ]};
-#! [ fail, fail ]
+CategoryDatum( A_5 ){[ 6, 7 ]} = [ fail, fail ];
+#! true
 OppositeOfObjectFiniteCategory( A_5 );
 #! Q-algebroid( {0,1,2,3}[a:1→0,b:3→1,c:2→0,d:3→2,e:3→3] ) defined by
 #! 4 objects and 5 generating morphisms
@@ -233,8 +232,7 @@ AA.("e⊗1");
 u := RandomMorphism( o, o, 15 );;
 v := RandomMorphism( o, o, 15 );;
 w := RandomMorphism( o, o, 15 );;
-HomStructure( PreCompose( [ u, v, w ] ) )
-    = PreCompose( HomStructure( v ), HomStructure( u, w ) );
+HomStructure( PreCompose( [ u, v, w ] ) ) = PreCompose( HomStructure( v ), HomStructure( u, w ) );
 #! true
 kC := k[PathCategory( FinQuiver( "q(u,v)[a:u->v,b:u->v]" ) )];;
 A_ab := AlgebroidFromDataTables( kC / [ kC.a - 3 * kC.b ] );
@@ -247,7 +245,7 @@ Perform( SetOfGeneratingMorphisms( A_ab ), Display );
 #! <1*b:(u) → (v)>
 A_ab.("a") = 3 * A_ab.("b");
 #! true
-SetOfDefiningLinearRelations( A_ab );
+ViewObj( SetOfDefiningLinearRelations( A_ab ) );
 #! [ [ 0, 1, [ 1, -3 ], [ [ 0 ], [ 1 ] ] ] ]
 #! @EndExample
 #! @EndChunk

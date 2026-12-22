@@ -43,8 +43,7 @@ IsWellDefined( G );
 #! true
 Display( G( PreComposeList( [ qC.f, qC.e, qC.a ] ) ) );
 #! { 0 } ⱶ[ 2 ]→ { 0, 1, 2 }
-k := HomalgFieldOfRationals( );
-#! Q
+k := HomalgFieldOfRationals( );;
 kqC := k[qC];
 #! Q-LinearClosure( PathCategory( FinQuiver( "q(u,v)[a:u→v,e:u→u,f:u→u]" ) )
 #! / [ e⋅f = f⋅e ] )
@@ -66,18 +65,9 @@ IsWellDefined( G );
 #! true
 m := 2 * PreCompose( kqC.e, kqC.a ) - 3 * PreCompose( kqC.f, kqC.a );
 #! 2*[e⋅a] + (-3)*[f⋅a]:(u) → (v)
-Display( G( m ) );
-#! Source: 
-#! A row module over Q of rank 1
-#! 
-#! Matrix: 
-#! [ [  -3,  -1 ] ]
-#! 
-#! Range: 
-#! A row module over Q of rank 2
-#! 
-#! A morphism in Rows( Q )
-IsZero( G( ZeroMorphism( kqC.u, kqC.v ) ) );
+IsEqualForMorphisms( G( m ), HomalgMatrix( [ [ -3, -1 ] ], 1, 2, k ) / rows );
+#! true
+IsZeroForMorphisms( G( ZeroMorphism( kqC.u, kqC.v ) ) );
 #! true
 A := kqC / [ PreCompose( kqC.e, kqC.e ) - kqC.e - IdentityMorphism( kqC.u ),
              kqC.f - kqC.e - IdentityMorphism( kqC.u ) ];;

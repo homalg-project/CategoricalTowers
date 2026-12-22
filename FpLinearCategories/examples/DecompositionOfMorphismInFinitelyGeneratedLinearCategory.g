@@ -13,16 +13,16 @@ LoadPackage( "FpLinearCategories", false );
 #! true
 C := PathCategory( FinQuiver( "q(X,Y,Z)[a:X->Y,b:Y->Z,c:X->Z]" ) );
 #! PathCategory( FinQuiver( "q(X,Y,Z)[a:X→Y,b:Y→Z,c:X→Z]" ) )
-k := HomalgFieldOfRationals( );
-#! Q
+k := HomalgFieldOfRationals( );;
 kC := k[C];
 #! Q-LinearClosure( PathCategory( FinQuiver(
 #! "q(X,Y,Z)[a:X→Y,b:Y→Z,c:X→Z]" ) ) )
-SetOfGeneratingMorphisms( kC );
+ViewObj( SetOfGeneratingMorphisms( kC ) );
 #! [ 1*a:(X) → (Y), 1*b:(Y) → (Z), 1*c:(X) → (Z) ]
 f := 2 * PreCompose( kC.a, kC.b ) + 3 * kC.c;
 #! 2*a⋅b + 3*c:(X) → (Z)
-L := DecompositionOfMorphismInFinitelyGeneratedLinearCategory( f );
+L := DecompositionOfMorphismInFinitelyGeneratedLinearCategory( f );;
+ViewObj( L );
 #! [ [ 2, 3 ], [ [ 0, 1 ], [ 2 ] ] ]
 #! @EndExample
 
@@ -46,13 +46,13 @@ IsCongruentForMorphisms( f, evaluate( kC, Source( f ), L, Target( f ) ) );
 #! @Example
 id := IdentityMorphism( kC, kC.X );
 #! 1*id(X):(X) → (X)
-DecompositionOfMorphismInFinitelyGeneratedLinearCategory( id );
+ViewObj( DecompositionOfMorphismInFinitelyGeneratedLinearCategory( id ) );
 #! [ [ 1 ], [ [  ] ] ]
 IsCongruentForMorphisms( id, evaluate( kC, kC.X, [ [ 1 ], [ [ ] ] ], kC.X ) );
 #! true
 z := ZeroMorphism( kC, kC.X, kC.Z );
 #! 0:(X) → (Z)
-DecompositionOfMorphismInFinitelyGeneratedLinearCategory( z );
+ViewObj( DecompositionOfMorphismInFinitelyGeneratedLinearCategory( z ) );
 #! [ [  ], [  ] ]
 IsCongruentForMorphisms( z, evaluate( kC, kC.X, [ [ ], [ ] ], kC.Z ) );
 #! true
@@ -75,18 +75,19 @@ quo := kC / [ PreCompose( kC.a, kC.b ) - kC.c ];
 #! "q(X,Y,Z)[a:X→Y,b:Y→Z,c:X→Z]" ) ) ) / [ 1*a⋅b + (-1)*c ]
 g := 2 * PreCompose( quo.a, quo.b ) + 3 * quo.c;
 #! [5*c]:(X) → (Z)
-M := DecompositionOfMorphismInFinitelyGeneratedLinearCategory( g );
+M := DecompositionOfMorphismInFinitelyGeneratedLinearCategory( g );;
+ViewObj( M );
 #! [ [ 5 ], [ [ 2 ] ] ]
 IsCongruentForMorphisms( g, evaluate( quo, Source( g ), M, Target( g ) ) );
 #! true
-N := [ [ 2, 3 ], [ [ 0, 1 ], [ 2 ] ] ];;
+N := [ [ 2 * One( k ), 3 * One( k ) ], [ [ 0, 1 ], [ 2 ] ] ];;
 IsCongruentForMorphisms( g, evaluate( quo, Source( g ), N, Target( g ) ) );
 #! true
 h := PreCompose( quo.a, quo.b ) - quo.c;
 #! [0]:(X) → (Z)
 IsZeroForMorphisms( h );
 #! true
-DecompositionOfMorphismInFinitelyGeneratedLinearCategory( h );
+ViewObj( DecompositionOfMorphismInFinitelyGeneratedLinearCategory( h ) );
 #! [ [  ], [  ] ]
 #! @EndExample
 
@@ -103,7 +104,8 @@ A := AlgebroidFromDataTables( kC );
 #! 3 objects and 3 generating morphisms
 alpha := 2 * PreCompose( A.a, A.b ) + 3 * A.c;
 #! <3*c + 2*a⋅b:(X) → (Z)>
-K := DecompositionOfMorphismInFinitelyGeneratedLinearCategory( alpha );
+K := DecompositionOfMorphismInFinitelyGeneratedLinearCategory( alpha );;
+ViewObj( K );
 #! [ [ 3, 2 ], [ [ 2 ], [ 0, 1 ] ] ]
 IsCongruentForMorphisms( alpha,
         evaluate( A, Source( alpha ), K, Target( alpha ) ) );

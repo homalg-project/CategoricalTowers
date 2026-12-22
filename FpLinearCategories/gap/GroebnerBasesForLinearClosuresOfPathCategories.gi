@@ -9,12 +9,14 @@ InstallMethod( ReductionOfMorphism,
           [ IsLinearClosure, IsLinearClosureMorphism, IsDenseList ],
   
   function ( kC, f, G )
-    local C, one, leading_coeffs_G, leading_morphs_G, leading_morphs_G_datum, leading_morphs_G_datum_i, r, leading_coeff_f, leading_morph_f, leading_morph_f_datum, i, p, c_i, u_i, v_i, t, leading_term_f;
+    local C, one, targets, leading_coeffs_G, leading_morphs_G, leading_morphs_G_datum, leading_morphs_G_datum_i, r, leading_coeff_f, leading_morph_f, leading_morph_f_datum, vertices, positions, i, p, c_i, u_i, v_i, t, leading_term_f;
     
     C := UnderlyingCategory( kC );
     
     one := One( UnderlyingRing( kC ) );
     
+    targets := IndicesOfTargets( UnderlyingQuiver( C ) );
+
     leading_coeffs_G := List( G, g -> CoefficientsList( g )[1] );
     leading_morphs_G := List( G, g -> SupportMorphisms( g )[1] );
     leading_morphs_G_datum := List( leading_morphs_G, m -> MorphismDatum( C, m ) );
@@ -28,16 +30,25 @@ InstallMethod( ReductionOfMorphism,
         
         leading_morph_f_datum := MorphismDatum( C, leading_morph_f );
         
-        i := PositionProperty( [ 1 .. Length( leading_morphs_G_datum ) ],
-                     j -> PositionSublist( leading_morph_f_datum[2], leading_morphs_G_datum[j][2] ) <> fail and
-                          ( leading_morphs_G_datum[j][2] <> [] or
-                            ObjectDatum( C, Source( leading_morphs_G[j] ) ) = ObjectDatum( C, Source( leading_morph_f ) ) ) );
+        vertices := Concatenation( [ ObjectDatum( C, Source( leading_morph_f ) ) ],
+                                   List( leading_morph_f_datum[2], j -> targets[j] ) );
+
+        positions := List( [ 1 .. Length( leading_morphs_G_datum ) ],
+                       function( j )
+                         if IsEmpty( leading_morphs_G_datum[j][2] ) then
+                             return Position( vertices, ObjectDatum( C, Source( leading_morphs_G[j] ) ) );
+                         fi;
+
+                         return PositionSublist( leading_morph_f_datum[2], leading_morphs_G_datum[j][2] );
+                       end );
+
+        i := PositionProperty( positions, p -> p <> fail );
         
         if i <> fail then
             
             leading_morphs_G_datum_i := leading_morphs_G_datum[i];
             
-            p := PositionSublist( leading_morph_f_datum[2], leading_morphs_G_datum_i[2] );
+            p := positions[i];
             
             c_i := leading_coeff_f / leading_coeffs_G[i];
             

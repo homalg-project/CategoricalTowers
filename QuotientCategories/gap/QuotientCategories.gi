@@ -237,11 +237,11 @@ InstallMethod( QuotientCategory,
                   
                   i_arg := NTuple( number_of_arguments, input_arguments... );
                   
-                  return MorphismConstructor( cat, top_source, operation_name( underlying_cat, sequence_of_arguments... ), top_range );
+                  return MorphismConstructor( cat, top_source, operation_name( sequence_of_arguments... ), top_range );
         
         end
         """,
-        rec( sequence_of_arguments :=
+        rec( sequence_of_arguments := Concatenation( [ "underlying_cat" ],
              List( [ 2 .. Length( info.filter_list ) ],
                    function( j )
                      local type;
@@ -260,7 +260,7 @@ InstallMethod( QuotientCategory,
                          Error( "can only deal with \"integer\", \"object\", \"morphism\", \"list_of_objects\", \"list_of_morphisms\"" );
                      fi;
                      
-                  end ) ) ), OperationWeight( ambient_cat, name ) );
+                  end ) ) ) ), OperationWeight( ambient_cat, name ) );
     
     end;
     
