@@ -10,9 +10,9 @@ SetPackageInfo( rec(
 
 PackageName := "FunctorCategories",
 Subtitle := "Categories of functors",
-Version := "2026.12-17",
-Date := "2026-12-15",
-Date := "2026-12-15",
+Version := "2026.12-18",
+Date := "2026-12-22",
+Date := "2026-12-22",
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -97,7 +97,7 @@ Dependencies := rec(
                    [ "ToolsForCategoricalTowers", ">= 2026.09-01" ],
                    [ "Toposes", ">= 2025.12-02" ],
                    [ "FinSetsForCAP", ">= 2026.12-02" ],
-                   [ "LocalesForCAP", ">= 2026.12-09" ],
+                   [ "LocalesForCAP", ">= 2026.12-16" ],
                    [ "FpCategories", ">= 2026.12-08" ],
                    [ "PresheafCategories", ">= 2026.12-03" ],
                    [ "FiniteCocompletions", ">= 2026.12-03" ],

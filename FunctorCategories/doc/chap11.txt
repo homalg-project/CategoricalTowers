@@ -87,7 +87,7 @@
     [4X[28X[ (⊥)-[(⇒)]->(⊤) ][128X[104X
     [4X[25Xgap>[125X [27XDisplay( List( SetOfMorphisms( IntervalCategory ),[127X[104X
     [4X[25X>[125X [27X      DecompositionOfMorphismInFinitelyGeneratedCategory ) );[127X[104X
-    [4X[28X[ [  ], [  ], [ 0 ] ][128X[104X
+    [4X[28X[ [  ], [ 0 ], [  ] ][128X[104X
     [4X[25Xgap>[125X [27XPSh := PreSheaves( IntervalCategory );[127X[104X
     [4X[28XPreSheaves( IntervalCategory, IntervalCategory )[128X[104X
     [4X[25Xgap>[125X [27XDisplay( PSh );[127X[104X
@@ -182,6 +182,7 @@
     [4X[25Xgap>[125X [27XDisplay( List( SetOfMorphisms( PSh ),[127X[104X
     [4X[25X>[125X [27X        DecompositionOfMorphismInFinitelyGeneratedCategory ) );[127X[104X
     [4X[28X[ [  ], [ 0 ], [  ], [ 0, 1 ], [ 1 ], [  ] ][128X[104X
+    [4X[25Xgap>[125X [27X# @drop_example_in_Julia (was moved manually: This example requires the "Limit" operation whose derivation lives in ToolsForCategoricalTowers which is not a dependency of LocalesForCAP)[127X[104X
   [4X[32X[104X
   
   

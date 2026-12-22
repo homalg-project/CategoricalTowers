@@ -160,8 +160,7 @@ false
 true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Display( G( PreComposeList( [ qC.f, qC.e, qC.a ] ) ) );</span>
 { 0 } ⱶ[ 2 ]→ { 0, 1, 2 }
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );</span>
-Q
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">kqC := k[qC];</span>
 Q-LinearClosure( PathCategory( FinQuiver( "q(u,v)[a:u→v,e:u→u,f:u→u]" ) )
 / [ e⋅f = f⋅e ] )
@@ -183,18 +182,9 @@ false
 true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">m := 2 * PreCompose( kqC.e, kqC.a ) - 3 * PreCompose( kqC.f, kqC.a );</span>
 2*[e⋅a] + (-3)*[f⋅a]:(u) → (v)
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Display( G( m ) );</span>
-Source: 
-A row module over Q of rank 1
-
-Matrix: 
-[ [  -3,  -1 ] ]
-
-Range: 
-A row module over Q of rank 2
-
-A morphism in Rows( Q )
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZero( G( ZeroMorphism( kqC.u, kqC.v ) ) );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsEqualForMorphisms( G( m ), HomalgMatrix( [ [ -3, -1 ] ], 1, 2, k ) / rows );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZeroForMorphisms( G( ZeroMorphism( kqC.u, kqC.v ) ) );</span>
 true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := kqC / [ PreCompose( kqC.e, kqC.e ) - kqC.e - IdentityMorphism( kqC.u ),</span>
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">             kqC.f - kqC.e - IdentityMorphism( kqC.u ) ];;</span>
@@ -2040,6 +2030,7 @@ given by the above data
 An object in FiniteStrictCoproductCompletion( PosetOfCategory( PathCategory(
 FinQuiver( "q(a,l,r,i,c,b)[ac:a→c,lc:l→c,ri:r→i,ic:i→c,cb:c→b]" ) ) ) )
 given by the above data
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># @drop_example_in_Julia (PosetOfCategory uses the IntervalCategory, which Julia finalizes before ToolsForCategoricalTowers registers the Limit derivation.)</span>
 </pre></div>
 
 <p><a id="X84C4B0777C30C29B" name="X84C4B0777C30C29B"></a></p>

@@ -195,22 +195,22 @@ Q-algebroid( {3}[e:3→3] ) defined by 1 object and 1 generating morphism
 &lt;1*e^2:(3) → (3)&gt;
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D_0 := AlgebroidFromDataTables( qA : keep_zero_objects := true );</span>
 Q-algebroid( {0,1,2,3}[e:3→3] ) defined by 4 objects and 1 generating morphism
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfObjects( D_0 ), IsZero );</span>
-[ true, true, true, false ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfObjects( D_0 ), IsZeroForObjects ) = [ true, true, true, false ];</span>
+true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D_0 := AlgebroidFromDataTables( qA :</span>
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">                keep_zero_objects := true,</span>
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">                keep_zero_generating_morphisms := true );</span>
 Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
 4 objects and 5 generating morphisms
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfGeneratingMorphisms( D_0 ), IsZero );</span>
-[ true, true, true, true, false ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfGeneratingMorphisms( D_0 ), IsZeroForMorphisms ) = [ true, true, true, true, false ];</span>
+true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Perform( SetOfDefiningLinearRelations( D_0 ), Display );</span>
 [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ]
 [ 0, 0, [ 1 ], [ [  ] ] ]
 [ 1, 1, [ 1 ], [ [  ] ] ]
 [ 2, 2, [ 1 ], [ [  ] ] ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PSh_0 := PreSheaves( D_0 );;</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfObjects( D_0 ), o -&gt; RankOfObject( PSh_0.("3")( o ) ) );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( List( SetOfObjects( D_0 ), o -&gt; RankOfObject( PSh_0.("3")( o ) ) ) );</span>
 [ 0, 0, 0, 3 ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( PSh_0.("3") );</span>
 true
@@ -225,11 +225,17 @@ Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
 4 objects and 5 generating morphisms
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D_a.a;</span>
 &lt;0:(0) → (1)&gt;
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningLinearRelations( D_a );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( SetOfDefiningLinearRelations( D_a ) );</span>
 [ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ], [ 0, 1, [ 1 ], [ [ 0 ] ] ] ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables := DataTablesOfLinearCategory( quo_kC );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables_Z := ShallowCopy( data_tables );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables_Z[1] := HomalgRingOfIntegers();;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables_Z[4] := List( data_tables[4], matrices -&gt; List( matrices,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    mat -&gt; List( mat, row -&gt; List( row, c -&gt; c / data_tables_Z[1] ) ) ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables_Z[5] := List( data_tables[5], matrices -&gt; List( matrices,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    mat -&gt; List( mat, row -&gt; List( row, c -&gt; c / data_tables_Z[1] ) ) ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables_Z[7] := List( data_tables[7],</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    r -&gt; [ r[1], r[2], List( r[3], c -&gt; c / data_tables_Z[1] ), r[4] ] );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := AlgebroidFromDataTables( data_tables_Z );</span>
 Z-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
 4 objects and 5 generating morphisms
