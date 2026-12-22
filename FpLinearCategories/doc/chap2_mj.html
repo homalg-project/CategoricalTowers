@@ -338,16 +338,16 @@ Q-LinearClosure( PathCategory( FinQuiver( "q(o)[x:o→o,y:o→o]" ) ) )
 true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := PathCategory( FinQuiver( "q(X,Y,Z)[a:X-&gt;Y,b:Y-&gt;Z,c:X-&gt;Z]" ) );</span>
 PathCategory( FinQuiver( "q(X,Y,Z)[a:X→Y,b:Y→Z,c:X→Z]" ) )
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );</span>
-Q
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">kC := k[C];</span>
 Q-LinearClosure( PathCategory( FinQuiver(
 "q(X,Y,Z)[a:X→Y,b:Y→Z,c:X→Z]" ) ) )
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfGeneratingMorphisms( kC );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( SetOfGeneratingMorphisms( kC ) );</span>
 [ 1*a:(X) → (Y), 1*b:(Y) → (Z), 1*c:(X) → (Z) ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f := 2 * PreCompose( kC.a, kC.b ) + 3 * kC.c;</span>
 2*a⋅b + 3*c:(X) → (Z)
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">L := DecompositionOfMorphismInFinitelyGeneratedLinearCategory( f );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">L := DecompositionOfMorphismInFinitelyGeneratedLinearCategory( f );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( L );</span>
 [ [ 2, 3 ], [ [ 0, 1 ], [ 2 ] ] ]
 </pre></div>
 
@@ -372,13 +372,13 @@ true
 <div class="example"><pre>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">id := IdentityMorphism( kC, kC.X );</span>
 1*id(X):(X) → (X)
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">DecompositionOfMorphismInFinitelyGeneratedLinearCategory( id );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( DecompositionOfMorphismInFinitelyGeneratedLinearCategory( id ) );</span>
 [ [ 1 ], [ [  ] ] ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( id, evaluate( kC, kC.X, [ [ 1 ], [ [ ] ] ], kC.X ) );</span>
 true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">z := ZeroMorphism( kC, kC.X, kC.Z );</span>
 0:(X) → (Z)
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">DecompositionOfMorphismInFinitelyGeneratedLinearCategory( z );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( DecompositionOfMorphismInFinitelyGeneratedLinearCategory( z ) );</span>
 [ [  ], [  ] ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( z, evaluate( kC, kC.X, [ [ ], [ ] ], kC.Z ) );</span>
 true
@@ -401,18 +401,19 @@ Q-LinearClosure( PathCategory( FinQuiver(
 "q(X,Y,Z)[a:X→Y,b:Y→Z,c:X→Z]" ) ) ) / [ 1*a⋅b + (-1)*c ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">g := 2 * PreCompose( quo.a, quo.b ) + 3 * quo.c;</span>
 [5*c]:(X) → (Z)
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">M := DecompositionOfMorphismInFinitelyGeneratedLinearCategory( g );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">M := DecompositionOfMorphismInFinitelyGeneratedLinearCategory( g );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( M );</span>
 [ [ 5 ], [ [ 2 ] ] ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( g, evaluate( quo, Source( g ), M, Target( g ) ) );</span>
 true
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">N := [ [ 2, 3 ], [ [ 0, 1 ], [ 2 ] ] ];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">N := [ [ 2 * One( k ), 3 * One( k ) ], [ [ 0, 1 ], [ 2 ] ] ];;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( g, evaluate( quo, Source( g ), N, Target( g ) ) );</span>
 true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">h := PreCompose( quo.a, quo.b ) - quo.c;</span>
 [0]:(X) → (Z)
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZeroForMorphisms( h );</span>
 true
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">DecompositionOfMorphismInFinitelyGeneratedLinearCategory( h );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( DecompositionOfMorphismInFinitelyGeneratedLinearCategory( h ) );</span>
 [ [  ], [  ] ]
 </pre></div>
 
@@ -425,7 +426,8 @@ Q-algebroid( {X,Y,Z}[a:X→Y,b:Y→Z,c:X→Z] ) defined by
 3 objects and 3 generating morphisms
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">alpha := 2 * PreCompose( A.a, A.b ) + 3 * A.c;</span>
 &lt;3*c + 2*a⋅b:(X) → (Z)&gt;
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">K := DecompositionOfMorphismInFinitelyGeneratedLinearCategory( alpha );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">K := DecompositionOfMorphismInFinitelyGeneratedLinearCategory( alpha );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( K );</span>
 [ [ 3, 2 ], [ [ 2 ], [ 0, 1 ] ] ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( alpha,</span>
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">        evaluate( A, Source( alpha ), K, Target( alpha ) ) );</span>
@@ -455,19 +457,18 @@ true
 PathCategory( FinQuiver( "q(X,Y)[a:X→Y,b:X→Y,e:Y→Y]" ) )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">quo_C := C / [ [ PreCompose( C.e, C.e ), C.e ] ];</span>
 PathCategory( FinQuiver( "q(X,Y)[a:X→Y,b:X→Y,e:Y→Y]" ) ) / [ e^2 = e ]
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningRelationsOfCategory( quo_C );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( SetOfDefiningRelationsOfCategory( quo_C ) );</span>
 [ [ 1, 1, [ 2, 2 ], [ 2 ] ] ]
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );</span>
-Q
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">kC := k[C];</span>
 Q-LinearClosure( PathCategory( FinQuiver(
 "q(X,Y)[a:X→Y,b:X→Y,e:Y→Y]" ) ) )
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningLinearRelationsOfLinearCategory( kC );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( SetOfDefiningLinearRelationsOfLinearCategory( kC ) );</span>
 [  ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k_quo_C := k[quo_C];</span>
 Q-LinearClosure( PathCategory( FinQuiver(
 "q(X,Y)[a:X→Y,b:X→Y,e:Y→Y]" ) ) / [ e^2 = e ] )
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningLinearRelationsOfLinearCategory( k_quo_C );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( SetOfDefiningLinearRelationsOfLinearCategory( k_quo_C ) );</span>
 [ [ 1, 1, [ 1, -1 ], [ [ 2, 2 ], [ 2 ] ] ] ]
 </pre></div>
 
@@ -479,11 +480,11 @@ Q-LinearClosure( PathCategory( FinQuiver(
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">                 PreCompose( kC.a, kC.e ) - 3 * PreCompose( kC.b, kC.e ) ];</span>
 Q-LinearClosure( PathCategory( FinQuiver(
 "q(X,Y)[a:X→Y,b:X→Y,e:Y→Y]" ) ) ) / [ 1*e^2 + (-1)*e, 1*a⋅e + (-3)*b⋅e ]
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">relations := SetOfDefiningLinearRelationsOfLinearCategory( quo_kC );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">relations := SetOfDefiningLinearRelationsOfLinearCategory( quo_kC );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( relations );</span>
 [ [ 1, 1, [ 1, -1 ], [ [ 2, 2 ], [ 2 ] ] ],
   [ 0, 1, [ 1, -3 ], [ [ 0, 2 ], [ 1, 2 ] ] ] ]
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">quo_k_quo_C := k_quo_C / [ PreCompose( k_quo_C.a, k_quo_C.e )</span>
-<span class="GAPprompt">&gt;</span> <span class="GAPinput">                           - 3 * PreCompose( k_quo_C.b, k_quo_C.e ) ];</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">quo_k_quo_C := k_quo_C / [ PreCompose( k_quo_C.a, k_quo_C.e ) - 3 * PreCompose( k_quo_C.b, k_quo_C.e ) ];</span>
 Q-LinearClosure( PathCategory( FinQuiver(
 "q(X,Y)[a:X→Y,b:X→Y,e:Y→Y]" ) ) / [ e^2 = e ] ) / [ 1*[a⋅e] + (-3)*[b⋅e] ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningLinearRelationsOfLinearCategory( quo_k_quo_C ) = relations;</span>
@@ -503,7 +504,7 @@ true
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">                           SetOfGeneratingMorphisms( cat ){1 + w},</span>
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">                           SetOfObjects( cat )[1 + relation[2]] ) ),</span>
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">                   SetOfObjects( cat )[1 + relation[2]] );;</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( relations, relation -&gt; value( kC, relation ) );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( List( relations, relation -&gt; value( kC, relation ) ) );</span>
 [ 1*e^2 + (-1)*e:(Y) → (Y), 1*a⋅e + (-3)*b⋅e:(X) → (Y) ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ForAll( relations, relation -&gt;</span>
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">        IsZeroForMorphisms( value( quo_kC, relation ) ) );</span>

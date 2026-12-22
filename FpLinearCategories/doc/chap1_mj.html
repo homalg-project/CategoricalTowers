@@ -421,7 +421,7 @@ FinQuiver( "q(0,1,2,3)[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3]" )
 fail
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[7] = SetOfDefiningLinearRelationsOfLinearCategory( B );</span>
 true
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[7];</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( data_tables[7] );</span>
 [ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ] ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( data_tables );</span>
 Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
@@ -523,10 +523,9 @@ by 4 underlying objects&gt;
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">u := RandomMorphism( T, T, 5 );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">v := RandomMorphism( T, T, 5 );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">w := RandomMorphism( T, T, 5 );;</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">HomStructure( PreCompose( [ u, v, w ] ) ) </span>
-<span class="GAPprompt">&gt;</span> <span class="GAPinput">    = PreCompose( HomStructure( v ), HomStructure( u, w ) );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">HomStructure( PreCompose( [ u, v, w ] ) ) = PreCompose( HomStructure( v ), HomStructure( u, w ) );</span>
 true
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningLinearRelations( A );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( SetOfDefiningLinearRelations( A ) );</span>
 [ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ] ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A_fail := AlgebroidFromDataTables(</span>
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">                  Concatenation( data_tables{[ 1 .. 6 ]}, [ fail ] ) );;</span>
@@ -536,11 +535,11 @@ true
 [ 1, 3, [ 1 ], [ [ 1, 4, 4, 4 ] ] ]
 [ 2, 3, [ 1 ], [ [ 3, 4, 4, 4 ] ] ]
 [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ]
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningLinearRelations( OppositeOfObjectFiniteCategory( A ) );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( SetOfDefiningLinearRelations( OppositeOfObjectFiniteCategory( A ) ) );</span>
 [ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ] ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A_5 := AlgebroidFromDataTables( data_tables{[ 1 .. 5 ]} );;</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">CategoryDatum( A_5 ){[ 6, 7 ]};</span>
-[ fail, fail ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">CategoryDatum( A_5 ){[ 6, 7 ]} = [ fail, fail ];</span>
+true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">OppositeOfObjectFiniteCategory( A_5 );</span>
 Q-algebroid( {0,1,2,3}[a:1→0,b:3→1,c:2→0,d:3→2,e:3→3] ) defined by
 4 objects and 5 generating morphisms
@@ -563,8 +562,7 @@ by 16 objects and 40 generating morphisms
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">u := RandomMorphism( o, o, 15 );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">v := RandomMorphism( o, o, 15 );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">w := RandomMorphism( o, o, 15 );;</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">HomStructure( PreCompose( [ u, v, w ] ) )</span>
-<span class="GAPprompt">&gt;</span> <span class="GAPinput">    = PreCompose( HomStructure( v ), HomStructure( u, w ) );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">HomStructure( PreCompose( [ u, v, w ] ) ) = PreCompose( HomStructure( v ), HomStructure( u, w ) );</span>
 true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">kC := k[PathCategory( FinQuiver( "q(u,v)[a:u-&gt;v,b:u-&gt;v]" ) )];;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A_ab := AlgebroidFromDataTables( kC / [ kC.a - 3 * kC.b ] );</span>
@@ -577,7 +575,7 @@ Q-algebroid( {u,v}[a:u→v,b:u→v] ) defined by
 &lt;1*b:(u) → (v)&gt;
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A_ab.("a") = 3 * A_ab.("b");</span>
 true
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningLinearRelations( A_ab );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( SetOfDefiningLinearRelations( A_ab ) );</span>
 [ [ 0, 1, [ 1, -3 ], [ [ 0 ], [ 1 ] ] ] ]
 </pre></div>
 
@@ -611,12 +609,12 @@ true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">q := FinQuiver( "q(u,v,w)[a:u-&gt;v,b:u-&gt;v,c:v-&gt;w,d:w-&gt;w]" );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">kC := k[PathCategory( q )];;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := kC / [ kC.a, kC.d^2 ];;</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfGeneratingMorphisms( B ), IsZero );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( List( SetOfGeneratingMorphisms( B ), IsZeroForMorphisms ) );</span>
 [ true, false, false, false ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables := DataTablesOfLinearCategory( B );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[2];</span>
 FinQuiver( "q(u,v,w)[b:u→v,c:v→w,d:w→w]" )
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[7];</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( data_tables[7] );</span>
 [ [ 2, 2, [ 1 ], [ [ 2, 2 ] ] ] ]
 </pre></div>
 
@@ -630,7 +628,7 @@ FinQuiver( "q(u,v,w)[b:u→v,c:v→w,d:w→w]" )
 FinQuiver( "q(u,v,w)[a:u→v,b:u→v,c:v→w,d:w→w]" )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[7] = SetOfDefiningLinearRelationsOfLinearCategory( B );</span>
 true
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[7];</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( data_tables[7] );</span>
 [ [ 0, 1, [ 1 ], [ [ 0 ] ] ], [ 2, 2, [ 1 ], [ [ 3, 3 ] ] ] ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Display( data_tables[4][1] );</span>
 [ [ [ 0 ] ], [ [ 1 ] ], [ [ 1, 0 ] ], [ [ 0, 1 ], [ 0, 0 ] ] ]
@@ -654,11 +652,9 @@ Q-algebroid( {u,v,w}[a:u→v,b:u→v,c:v→w,d:w→w] ) defined by
 &lt;0:(u) → (w)&gt;
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PreCompose( A.b, A.c );</span>
 &lt;1*b⋅c:(u) → (w)&gt;
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">HomomorphismStructureOnObjectsRanks( A ) =</span>
-<span class="GAPprompt">&gt;</span> <span class="GAPinput">  HomomorphismStructureOnObjectsRanks( AlgebroidFromDataTables( B ) );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">HomomorphismStructureOnObjectsRanks( A ) = HomomorphismStructureOnObjectsRanks( AlgebroidFromDataTables( B ) );</span>
 true
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningLinearRelations( A ) =</span>
-<span class="GAPprompt">&gt;</span> <span class="GAPinput">  SetOfDefiningLinearRelationsOfLinearCategory( B );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningLinearRelations( A ) = SetOfDefiningLinearRelationsOfLinearCategory( B );</span>
 true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A_fail := AlgebroidFromDataTables(</span>
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">                  Concatenation( data_tables{[ 1 .. 6 ]}, [ fail ] ) );;</span>
@@ -674,9 +670,9 @@ true
 
 <div class="example"><pre>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := kC / [ kC.a, kC.id_w ];;</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfObjects( B ), IsZero );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( List( SetOfObjects( B ), IsZeroForObjects ) );</span>
 [ false, false, true ]
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfGeneratingMorphisms( B ), IsZero );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( List( SetOfGeneratingMorphisms( B ), IsZeroForMorphisms ) );</span>
 [ true, false, true, true ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">DataTablesOfLinearCategory( B )[2];</span>
 FinQuiver( "q(u,v)[b:u→v]" )
@@ -684,7 +680,7 @@ FinQuiver( "q(u,v)[b:u→v]" )
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">  DataTablesOfLinearCategory( B : keep_zero_generating_morphisms := true );;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[2];</span>
 FinQuiver( "q(u,v)[a:u→v,b:u→v]" )
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[7];</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( data_tables[7] );</span>
 [ [ 0, 1, [ 1 ], [ [ 0 ] ] ] ]
 </pre></div>
 
@@ -697,7 +693,7 @@ FinQuiver( "q(u,v)[a:u→v,b:u→v]" )
 FinQuiver( "q(u,v,w)[b:u→v]" )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Display( data_tables[3] );</span>
 [ [ [ [  ] ], [ [ 1 ] ], [  ] ], [ [  ], [ [  ] ], [  ] ], [ [  ], [  ], [  ] ] ]
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[7];</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( data_tables[7] );</span>
 [ [ 2, 2, [ 1 ], [ [  ] ] ] ]
 </pre></div>
 
@@ -712,14 +708,14 @@ FinQuiver( "q(u,v,w)[b:u→v]" )
 FinQuiver( "q(u,v,w)[a:u→v,b:u→v,c:v→w,d:w→w]" )
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[7] = SetOfDefiningLinearRelationsOfLinearCategory( B );</span>
 true
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">data_tables[7];</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( data_tables[7] );</span>
 [ [ 0, 1, [ 1 ], [ [ 0 ] ] ], [ 2, 2, [ 1 ], [ [  ] ] ] ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( B :</span>
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">              keep_zero_objects := true,</span>
 <span class="GAPprompt">&gt;</span> <span class="GAPinput">              keep_zero_generating_morphisms := true );</span>
 Q-algebroid( {u,v,w}[a:u→v,b:u→v,c:v→w,d:w→w] ) defined by
 3 objects and 4 generating morphisms
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfObjects( A ), IsZero );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( List( SetOfObjects( A ), IsZeroForObjects ) );</span>
 [ false, false, true ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IdentityMorphism( A.w );</span>
 &lt;0:(w) → (w)&gt;
@@ -737,14 +733,14 @@ true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsAdmissibleAlgebroid( A );</span>
 false
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">add_A := AdditiveClosure( A );;</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZero( A.w / add_A );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZeroForObjects( A.w / add_A );</span>
 true
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZero( DirectSum( A.u / add_A, A.w / add_A ) );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZeroForObjects( DirectSum( A.u / add_A, A.w / add_A ) );</span>
 false
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A_op := OppositeOfObjectFiniteCategory( A );;</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( SetOfObjects( A_op ), IsZero );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( List( SetOfObjects( A_op ), IsZeroForObjects ) );</span>
 [ false, false, true ]
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetOfDefiningLinearRelations( A_op );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ViewObj( SetOfDefiningLinearRelations( A_op ) );</span>
 [ [ 1, 0, [ 1 ], [ [ 0 ] ] ], [ 2, 2, [ 1 ], [ [  ] ] ] ]
 </pre></div>
 
