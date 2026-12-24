@@ -11,9 +11,9 @@ SetPackageInfo( rec(
 PackageName := "IntrinsicGradedModules",
 Subtitle := "Finitely presented graded modules over computable graded rings allowing multiple presentations and the notion of elements",
 
-Version := "2026.12-02",
-Date := "2026-12-14",
-Date := "2026-12-14",
+Version := "2026.12-03",
+Date := "2026-12-24",
+Date := "2026-12-24",
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -93,7 +93,7 @@ Dependencies := rec(
                    [ "MonoidalCategories", ">= 2026.06-01" ],
                    [ "CartesianCategories", ">= 2026.06-01" ],
                    [ "GeneralizedMorphismsForCAP", ">= 2017.03.15" ],
-                   [ "FreydCategoriesForCAP", ">= 2026.04-01" ],
+                   [ "FreydCategoriesForCAP", ">= 2026.12-03" ],
                    [ "CategoriesWithAmbientObjects", ">= 2026.04-01" ],
                    [ "ToolsForCategoricalTowers", ">= 2024.03-02" ],
                    [ "IntrinsicCategories", ">= 2026.04-01" ],

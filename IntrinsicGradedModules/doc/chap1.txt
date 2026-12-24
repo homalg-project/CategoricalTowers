@@ -222,7 +222,7 @@
     [4X[28XIntrinsicCategory( CategoryWithAmbientObjects([128X[104X
     [4X[28XFreyd( GradedRows( Q[x,y,z] (with weights [ 1, 1, 1 ]) ) ) ) ):[128X[104X
     [4X[28X[128X[104X
-    [4X[28X194 primitive operations were used to derive 406 operations for this category[128X[104X
+    [4X[28X196 primitive operations were used to derive 412 operations for this category[128X[104X
     [4X[28Xwhich algorithmically[128X[104X
     [4X[28X* IsEquippedWithHomomorphismStructure[128X[104X
     [4X[28X* IsSymmetricClosedMonoidalCategory[128X[104X
@@ -719,6 +719,21 @@
         EmbeddingOfEqualizerWithGivenEqualizer     for    IsCapCategoryObject,
         IsList, IsCapCategoryObject[114X)[133X
   
+  [30X    [33X[0;6Y[2XEmbeddingOfIntersectionSubobject[102X                             ([14XToposes:
+        EmbeddingOfIntersectionSubobject       for      IsCapCategoryMorphism,
+        IsCapCategoryMorphism[114X)[133X
+  
+  [30X    [33X[0;6Y[2XEmbeddingOfIntersectionSubobjectWithGivenIntersection[102X        ([14XToposes:
+        EmbeddingOfIntersectionSubobjectWithGivenIntersection              for
+        IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryObject[114X)[133X
+  
+  [30X    [33X[0;6Y[2XEmbeddingOfUnionSubobject[102X   ([14XToposes:   EmbeddingOfUnionSubobject  for
+        IsCapCategoryMorphism, IsCapCategoryMorphism[114X)[133X
+  
+  [30X    [33X[0;6Y[2XEmbeddingOfUnionSubobjectWithGivenUnion[102X                      ([14XToposes:
+        EmbeddingOfUnionSubobjectWithGivenUnion   for   IsCapCategoryMorphism,
+        IsCapCategoryMorphism, IsCapCategoryObject[114X)[133X
+  
   [30X    [33X[0;6Y[2XEpimorphismFromSomeProjectiveObject[102X                              ([14XCAP:
         EpimorphismFromSomeProjectiveObject for IsCapCategoryObject[114X)[133X
   
@@ -910,6 +925,9 @@
         ([14XCAP:
         InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism
         for IsCapCategoryObject, IsCapCategoryObject, IsCapCategoryMorphism[114X)[133X
+  
+  [30X    [33X[0;6Y[2XIntersectionSubobject[102X      ([14XToposes:     IntersectionSubobject     for
+        IsCapCategoryMorphism, IsCapCategoryMorphism[114X)[133X
   
   [30X    [33X[0;6Y[2XInverseForMorphisms[102X        ([14XCAP:        InverseForMorphisms        for
         IsCapCategoryMorphism[114X)[133X
@@ -1569,6 +1587,9 @@
   [30X    [33X[0;6Y[2XTerminalObjectFunctorialWithGivenTerminalObjects[102X                 ([14XCAP:
         TerminalObjectFunctorialWithGivenTerminalObjects                   for
         IsCapCategoryObject, IsCapCategoryObject[114X)[133X
+  
+  [30X    [33X[0;6Y[2XUnionSubobject[102X  ([14XToposes:  UnionSubobject  for  IsCapCategoryMorphism,
+        IsCapCategoryMorphism[114X)[133X
   
   [30X    [33X[0;6Y[2XUniversalMorphismFromBiasedWeakPushout[102X        ([14XAdditiveClosuresForCAP:
         UniversalMorphismFromBiasedWeakPushout    for   IsCapCategoryMorphism,
