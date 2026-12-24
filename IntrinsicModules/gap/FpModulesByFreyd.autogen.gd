@@ -125,6 +125,10 @@
 #! * <Ref BookName="MonoidalCategories" Func="DualOnObjects" Label="for Is" />
 #! * <Ref BookName="CAP" Func="EmbeddingOfEqualizer" Label="for Is" />
 #! * <Ref BookName="CAP" Func="EmbeddingOfEqualizerWithGivenEqualizer" Label="for Is" />
+#! * <Ref BookName="Toposes" Func="EmbeddingOfIntersectionSubobject" Label="for Is" />
+#! * <Ref BookName="Toposes" Func="EmbeddingOfIntersectionSubobjectWithGivenIntersection" Label="for Is" />
+#! * <Ref BookName="Toposes" Func="EmbeddingOfUnionSubobject" Label="for Is" />
+#! * <Ref BookName="Toposes" Func="EmbeddingOfUnionSubobjectWithGivenUnion" Label="for Is" />
 #! * <Ref BookName="CAP" Func="EpimorphismFromSomeProjectiveObject" Label="for Is" />
 #! * <Ref BookName="FreydCategoriesForCAP" Func="EpimorphismFromSomeProjectiveObjectForKernelObject" Label="for Is" />
 #! * <Ref BookName="FreydCategoriesForCAP" Func="EpimorphismFromSomeProjectiveObjectForKernelObjectWithGivenSomeProjectiveObjectForKernelObject" Label="for Is" />
@@ -176,6 +180,7 @@
 #! * <Ref BookName="CAP" Func="InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure" Label="for Is" />
 #! * <Ref BookName="CAP" Func="InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructureWithGivenObjects" Label="for Is" />
 #! * <Ref BookName="CAP" Func="InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism" Label="for Is" />
+#! * <Ref BookName="Toposes" Func="IntersectionSubobject" Label="for Is" />
 #! * <Ref BookName="CAP" Func="InverseForMorphisms" Label="for Is" />
 #! * <Ref BookName="CAP" Func="InverseOfMorphismFromCoimageToImage" Label="for Is" />
 #! * <Ref BookName="CAP" Func="InverseOfMorphismFromCoimageToImageWithGivenObjects" Label="for Is" />
@@ -364,6 +369,7 @@
 #! * <Ref BookName="CAP" Func="TerminalObject" Label="for Is" />
 #! * <Ref BookName="CAP" Func="TerminalObjectFunctorial" Label="for Is" />
 #! * <Ref BookName="CAP" Func="TerminalObjectFunctorialWithGivenTerminalObjects" Label="for Is" />
+#! * <Ref BookName="Toposes" Func="UnionSubobject" Label="for Is" />
 #! * <Ref BookName="AdditiveClosuresForCAP" Func="UniversalMorphismFromBiasedWeakPushout" Label="for Is" />
 #! * <Ref BookName="AdditiveClosuresForCAP" Func="UniversalMorphismFromBiasedWeakPushoutWithGivenBiasedWeakPushout" Label="for Is" />
 #! * <Ref BookName="CAP" Func="UniversalMorphismFromCoequalizer" Label="for Is" />
